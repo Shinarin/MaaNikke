@@ -878,6 +878,121 @@ class NextBurst(CustomAction):
         return CustomAction.RunResult(success=True)
 
 
+# =====================================================================
+# Action 13: NodeChecklist —— 顺序识别清单，未命中项本次任务内跳过
+# =====================================================================
+@AgentServer.custom_action("NodeChecklist")
+class NodeChecklist(CustomAction):
+    """
+    按 nodes 顺序识别节点，每项默认最多 5 次、每次重截图，第 2 试起间隔
+    500ms。识别直接调用 run_recognition(name, img)，不传 pipeline_override，
+    完整继承原节点当前的 recognition / roi / threshold 等定义。
+
+    参数：
+    {
+        "nodes": ["A", "B"],  # 必填，非空节点名列表
+        "finish": "Done",    # 必填，清单全部处理完后进入的节点
+        "tries": 5,           # 可选，每项最多识别次数，默认 5
+        "delay": 500          # 可选，第 2 试起等待毫秒，默认 500
+    }
+
+    初始 enabled=false 的节点直接跳过，不截图、不消耗次数。连续 tries 次
+    未命中后，通过当前 Context 将该节点覆盖为 enabled=false；再次进入本
+    Action 时自动跳过。覆盖仅影响本次任务，不修改 Interface 或资源 JSON。
+
+    命中时只 override_next(本节点, [命中节点])，由框架原生跳转并执行该节点
+    自己的 action / next；本 Action 不执行道具动作。全部节点禁用或标记跳过
+    后，override_next(本节点, [finish])。
+
+    Pipeline JSON：
+    "scan_node": {
+        "action": {"type": "Custom", "param": {
+            "custom_action": "NodeChecklist",
+            "custom_action_param": {
+                "nodes": ["item_a", "item_b"],
+                "tries": 5,
+                "delay": 500,
+                "finish": "scan_done"
+            }
+        }}
+    }
+    """
+
+    def run(
+        self,
+        context: Context,
+        argv: CustomAction.RunArg,
+    ) -> CustomAction.RunResult:
+        try:
+            params = parse_params(argv.custom_action_param, "nodes", "finish")
+            tries = max(1, int(params.get("tries", 5)))
+            delay = max(0, int(params.get("delay", 500)))
+        except (TypeError, ValueError) as e:
+            print(f"[NodeChecklist] 参数解析失败: {e}")
+            return CustomAction.RunResult(success=False)
+
+        nodes = params.get("nodes")
+        finish = params.get("finish")
+        if (
+            not isinstance(nodes, list)
+            or not nodes
+            or any(not isinstance(name, str) or not name for name in nodes)
+        ):
+            print("[NodeChecklist] nodes 必填，且必须是非空节点名列表")
+            return CustomAction.RunResult(success=False)
+        if not isinstance(finish, str) or not finish:
+            print("[NodeChecklist] finish 必填，且必须是非空节点名")
+            return CustomAction.RunResult(success=False)
+        if context.tasker.stopping:
+            print("[NodeChecklist] 任务停止中，提前返回")
+            return CustomAction.RunResult(success=True)
+
+        # 扫描前预检全部引用，避免前项命中掩盖后段节点或 finish 的配置错误。
+        node_data = {}
+        for name in nodes:
+            data = context.get_node_data(name)
+            if data is None:
+                print(f"[NodeChecklist] ❌ 节点不存在: {name}")
+                return CustomAction.RunResult(success=False)
+            node_data[name] = data
+        if context.get_node_data(finish) is None:
+            print(f"[NodeChecklist] ❌ finish 节点不存在: {finish}")
+            return CustomAction.RunResult(success=False)
+
+        print(f"[NodeChecklist] 清单: {', '.join(nodes)}")
+        for name in nodes:
+            data = node_data[name]
+            if data.get("enabled", True) is False:
+                print(f"[NodeChecklist] 跳过已禁用节点: {name}")
+                continue
+
+            for i in range(1, tries + 1):
+                if context.tasker.stopping:
+                    print("[NodeChecklist] 任务停止中，提前返回")
+                    return CustomAction.RunResult(success=True)
+                if i > 1 and delay > 0:
+                    time.sleep(delay / 1000)
+                controller = context.tasker.controller
+                try:
+                    controller.post_screencap().wait()
+                    img = controller.cached_image
+                except RuntimeError as e:
+                    print(f"[NodeChecklist] ⚠ {name} 第 {i}/{tries} 试截图失败: {e}")
+                    continue
+                detail = context.run_recognition(name, img)
+                if detail is not None and detail.hit and detail.box is not None:
+                    context.override_next(argv.node_name, [name])
+                    print(f"[NodeChecklist] 命中(第 {i}/{tries} 试): {name}，交还原生 next")
+                    return CustomAction.RunResult(success=True)
+
+            context.override_pipeline({name: {"enabled": False}})
+            print(f"[NodeChecklist] {name} {tries} 试全空，本次任务内标记跳过")
+
+        context.override_next(argv.node_name, [finish])
+        print(f"[NodeChecklist] 清单全部处理完，进入: {finish}")
+        return CustomAction.RunResult(success=True)
+
+
 def _resolve_next_entry(context: Context, entry) -> str | None:
     """把 next 条目解析成可识别的节点名；解析不出（如未设置的 [Anchor]）返回 None。"""
     if isinstance(entry, str):
@@ -897,7 +1012,7 @@ def _resolve_next_entry(context: Context, entry) -> str | None:
 
 
 # =====================================================================
-# Action 13: esc —— 发送一次真实 ESC 按键（Seize 通道，瞬时前台）
+# Action 14: esc —— 发送一次真实 ESC 按键（Seize 通道，瞬时前台）
 # =====================================================================
 @AgentServer.custom_action("esc")
 class Esc(CustomAction):

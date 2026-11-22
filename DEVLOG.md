@@ -14,6 +14,8 @@
 
 ## [未发布]
 
+- 2026-11-22 [新增] 新增 NodeChecklist custom action：按 nodes 顺序完整继承原节点识别，默认每项识别 5 次、间隔 500ms；初始禁用项直接跳过，未命中项在本次任务内禁用并在重入时跳过，命中交还原生 next，全部结束进入 finish；附离线单元测试（涉及：agent/custom/action/my_actions.py、tools/nodechecklist_test/test_nodechecklist_units.py、DEVELOPMENT.md、docs/superpowers/plans/2026-11-22-nodechecklist.md）
+
 ---
 
 ## v2.4.2 - 2026-11-18

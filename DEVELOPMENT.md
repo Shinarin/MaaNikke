@@ -302,7 +302,7 @@ class MyReco(CustomRecognition):
 
 ## 10. 本项目已注册 custom 组件清单
 
-### 10.1 Actions（`custom/action/my_actions.py`，共 12 个）
+### 10.1 Actions（`custom/action/my_actions.py`，共 14 个）
 
 | 名称 | 作用 | 关键参数 | 实际使用处 |
 |---|---|---|---|
@@ -318,8 +318,25 @@ class MyReco(CustomRecognition):
 | `addrecodatebase` | 日期临时字段日部分 +1（唯独 1-12 改为 -1 得 1-11；缺省视为 1-1，+1 得 1-2） | 无 | — |
 | `clearrecodatebase` | 日期临时字段重置为默认值 1-1（重置非删除，不留空缺） | 无 | — |
 | `NextBurst` | 挂在父节点 action 槽位的 next 突发扫描：next1 连试 `tries` 次（每次重截图）全空再扫 next2…；命中即把命中者提到 next 队首交还框架原生进入，一轮全空不 override、交还原生轮巡 | `tries`(5), `delay`(200), `nodes`(可选，默认读本节点 next) | 某试截图抛 RuntimeError 按当次未命中 continue，不掀桌 |
+| `NodeChecklist` | 按 `nodes` 顺序逐项识别，每次重截图；初始 `enabled=false` 直接跳过，连续未命中后本次任务内临时禁用并在重入时跳过；命中交还原生 next 跳转，全部处理完进入 `finish`。识别不传 override，完整继承原节点当前定义 | `nodes`、`finish`（必填），`tries`(5)、`delay`(500ms) | — |
 
 | `esc` | 发送一次真实 ESC：AgentServer 进程内创建 Controller 不可用（绑定被路由到 stub 库，§13 第 16 条），故用 ctypes 独立 WinDLL 加载真实 MaaFramework.dll（pip maafw `maa/bin/` 优先，回退 `runtimes/win-x64/native/`）直调 C API 建 keyboard=Seize 控制器发 click_key(27)（框架自动强拉前台、发送带扫描码真实按键），发键后 AttachThreadInput 挂载法切回原前台窗口；游戏客户端更新后消息注入键盘全失效，仅 Seize 通道有效（排查与修复过程见 DEVLOG 2026-10-01） | 无 | 游戏瞬时前台（<1s）即发即回；找不到窗口/库加载失败/创建、连接或按键失败返回 False |
+
+`NodeChecklist` 接线示例（扫描节点只负责调度，命中后的点击和后续链仍由道具节点自己执行）：
+
+```jsonc
+"shop_scan": {
+    "action": {"type": "Custom", "param": {
+        "custom_action": "NodeChecklist",
+        "custom_action_param": {
+            "nodes": ["shop_item_a", "shop_item_b"],
+            "tries": 5,
+            "delay": 500,
+            "finish": "shop_scan_done"
+        }
+    }}
+}
+```
 
 共同约定：返回 `CustomAction.RunResult(success=...)`；掐断任务线统一用 `context.override_next(argv.node_name, [])`。
 
