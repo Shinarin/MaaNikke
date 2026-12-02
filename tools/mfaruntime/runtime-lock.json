@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mfaa_version": "2.16.6",
+  "maafw_version": "5.14.3",
+  "agent_protocol": 8,
+  "artifact": {
+    "filename": "MFAAvalonia-v2.16.6-win-x64.zip",
+    "url": "https://github.com/MaaXYZ/MFAAvalonia/releases/download/v2.16.6/MFAAvalonia-v2.16.6-win-x64.zip",
+    "sha256": "01c5bd3747c50e1d302a69e4c5b728b956e4b3ede5eedfdb19afe546de072313"
+  },
+  "components": [
+    {
+      "source": "runtimes/win-x64/native",
+      "destination": "runtimes/win-x64/native",
+      "type": "directory"
+    },
+    {
+      "source": "libs/MaaAgentBinary",
+      "destination": "libs/MaaAgentBinary",
+      "type": "directory"
+    },
+    {
+      "source": "libs/MaaFramework.Binding.dll",
+      "destination": "libs/MaaFramework.Binding.dll",
+      "type": "file"
+    },
+    {
+      "source": "libs/MaaFramework.Binding.Native.dll",
+      "destination": "libs/MaaFramework.Binding.Native.dll",
+      "type": "file"
+    }
+  ],
+  "required_files": [
+    "runtimes/win-x64/native/MaaFramework.dll",
+    "runtimes/win-x64/native/MaaAgentClient.dll",
+    "runtimes/win-x64/native/MaaAgentServer.dll",
+    "runtimes/win-x64/native/MaaUtils.dll",
+    "libs/MaaAgentBinary/maatouch/universal/maatouch",
+    "libs/MaaFramework.Binding.dll",
+    "libs/MaaFramework.Binding.Native.dll"
+  ]
+}

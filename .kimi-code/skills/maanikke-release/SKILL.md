@@ -1,6 +1,6 @@
 ---
 name: maanikke-release
-description: MaaNikke 发版流程。当用户明确要求 push/发版/打包上传时执行完整流程（先从 git 记录补全 DEVLOG 未发布区缺失条目；changelog = 用户给的内容优先 + DEVLOG 未发布区条目过滤改写合并，用户没给就只用 DEVLOG 总结 → 写入 Changelog.md → DEVLOG 封存新版本线、版本号 +1 → 复制模板打包 zip → 同步三件套到 C:\other\MaaNikke → git push → 创建 GitHub Release 并上传 zip → 备好 QQ 群发送材料：changelog 纯文本复制到剪贴板、告知 zip 路径，由用户自行粘贴发送）；用户只说 push 而无发版意图时，只做普通 git push，不触发本流程（DEVLOG 也不动）。
+description: MaaNikke 发版流程。当用户明确要求 push/发版/打包上传时执行完整流程（先从 git 记录补全 DEVLOG 未发布区缺失条目；changelog = 用户给的内容优先 + DEVLOG 未发布区条目过滤改写合并，用户没给就只用 DEVLOG 总结 → 写入 Changelog.md → DEVLOG 封存新版本线、版本号 +1 → 复制模板、更新 MFAA 框架并注入内置 python/ 打包 zip → 同步完整运行时与三件套到 C:\other\MaaNikke → git push → 创建 GitHub Release 并上传 zip → 备好 QQ 群发送材料：changelog 纯文本复制到剪贴板、告知 zip 路径，由用户自行粘贴发送）；用户只说 push 而无发版意图时，只做普通 git push，不触发本流程（DEVLOG 也不动）。
 whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、发版、release、打包上传时触发
 ---
 
@@ -17,11 +17,13 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 - changelog 文件：`resource/announcement/Changelog.md`（用户向），**最新版本条目置顶**。
 - 开发留痕文件：`DEVLOG.md`（开发向），结构为：头部规则说明 → `## [未发布]` 区 → `---` → 各版本线（新上旧下）。平时每次改动由会话随手记录在未发布区；本流程负责发版时的合并与封存。
 - 版本字段：`interface.json` 的 `"version"`。注意 `"interface_version": 2` 是协议号，**绝不要动**。
-- 模板文件夹：`F:\MaaNikke历史版本备份\MaaNikke-win-x86_64-v2.x.x`（完整程序：exe、libs、runtimes、plugins、MaaAgentBinary、Assets、autoMaaNikke.bat/.py 等，唯独缺 agent/resource/interface.json）。
+- 模板文件夹：`F:\MaaNikke历史版本备份\MaaNikke-win-x86_64-v3.x.x`（完整程序：exe、libs、runtimes、plugins、MaaAgentBinary、Assets、autoMaaNikke.bat/.py 等；已包含 agent/resource/interface.json 和完整 `python/`。构建时仍须用当前项目刷新三件套，并按锁文件重新构建、校验 `python/`）。
+- 内置 Agent 分界：**v3.0.0 起（所有 3.x 及后续版本）安装包一律内置 Python Agent**，模板和构建产物必须保留完整 `python/`，包括 Python 解释器、依赖、`MaaAgentServer.dll` 与 `maanikke-runtime.json`；不得退回系统 Python、只附带 Python 安装器或首次启动联网下载依赖。
+- MFAA 框架基线：`tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 Windows x64 包，MaaFramework 5.14.3 / Agent 协议 8。模板即使是旧版，也必须在构建目录先运行更新器，不能直接打包模板旧 DLL。
 - 构建与产物位置：构建文件夹和 zip 都直接生成在 `F:\MaaNikke历史版本备份\` 内（与 v2.1.0~v2.1.6 的存放习惯一致），**不要放在项目根目录**。
-- 同步目录：`C:\other\MaaNikke`（打包时把 agent/resource/interface.json 也复制一份到这里，**只复制，不做任何其他操作**）。
+- 同步目录：`C:\other\MaaNikke`（打包时同步构建好的 python/ 与 agent/resource/interface.json。三件套只复制；python/ 必须整体替换，不能把不同版本运行时混合覆盖）。
 - zip 命名：`MaaNikke-win-x86_64-v<新版本>.zip`（连字符、win-x86_64，与历史一致）。
-- zip 结构：根目录直接平铺 interface.json、agent、resource、MaaNikke.exe、libs 等共 17 个顶层条目，**含目录条目**（保留空目录），不多套一层文件夹。参照物：`F:\MaaNikke历史版本备份\MaaNikke-win-x86_64-v2.1.5.zip`。
+- zip 结构：根目录直接平铺 interface.json、agent、resource、python、MaaNikke.exe、libs 等共 18 个顶层条目，**含目录条目**（保留空目录），不多套一层文件夹。v3.0.0 起 `python/python.exe` 与 `python/maanikke-runtime.json` 必须存在。
 - 打包工具：Git Bash 的 tar 是 GNU tar，**造不了 zip**；用 Python zipfile（已实测）。
 - `.gitignore` 已含 `MaaNikke-win-x86_64-v*/` 排除规则（兜底，防止构建产物误入项目被提交）。
 - GitHub：仓库 `Shinarin/MaaNikke`，本机**无 gh CLI**；用 `git credential fill` 取 token 调 REST API（token 已验证有 `repo` scope，可建 Release）。token 严禁打印/写文件。
@@ -29,7 +31,7 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 
 ## 第一步：changelog + DEVLOG 封存 + 版本号
 
-1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。
+1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。v3.0.0 起的 Release 说明必须明确“更新需重新下载完整安装包，不再支持只替换三件套”。
 2. **DEVLOG 未发布区补全（从 git 记录，2026-10-13 定案）**：用户自己改项目时往往不会随手记 DEVLOG，发版时先从 git 记录补齐：
    ```bash
    git log -1 --format=%H --grep="chore: release"   # 上个发版 commit
@@ -51,23 +53,33 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 4. DEVLOG.md 封存：把 `## [未发布]` 标题改为 `## vX.Y.Z - YYYY-MM-DD`（条目原样保留在线下，不删不改），并在头部规则说明之后重建空的 `## [未发布]` 区（保留 `---` 分隔结构，新上旧下）。
 5. `interface.json` 的 `version` 同步改为新版本号。
 
-## 第二步：在 F 盘备份目录复制模板并改名
+## 第二步：在 F 盘备份目录复制 v3.x.x 模板并改名
 
 ```bash
-cp -r "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v2.x.x" "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>"
+cp -r "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v3.x.x" "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>"
 ```
 
-## 第三步：补足三件套、同步到 C:\other\MaaNikke、打包
+## 第三步：更新 MFAA 框架、构建内置运行时、补足三件套、同步与打包
 
 ```bash
+set -euo pipefail
+# 先用官方 MFAA 包更新框架，防止旧模板重新引入协议 7
+python -B tools/mfaruntime/update_mfa_runtime.py --target "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>" --backup-dir "temp/mfaruntime-backup-v<新版本>-build"
+python -B tools/pyruntime/build_python_runtime.py --target "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>"
 cp -r agent resource "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>/"
-cp interface.json "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>/"
+cp interface.json "DependencySetup_依赖库安装_win.bat" "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>/"
 find "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>" -type d -name __pycache__ -prune -exec rm -rf {} +
+# 更新器 staging 位于构建目录 temp/；备份已在项目 temp/，打包前移除临时目录，避免改变顶层结构
+rm -rf "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>/temp"
 
-# 同样的三件套同步一份到 C:\other\MaaNikke（只复制，不做删除、打包等任何其他操作）
-cp -r agent resource "C:/other/MaaNikke/"
-cp interface.json "C:/other/MaaNikke/"
+# 三件套、MFAA 框架与 python/ 作为一个事务同步，任一失败均恢复旧组件
+python -B tools/mfaruntime/sync_release_runtime.py \
+  --source "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>" \
+  --target "C:/other/MaaNikke" \
+  --backup-dir "C:/other/MaaNikke/temp/release-sync-backup-v<新版本>"
 ```
+
+MFAA 更新器使用 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 包及 SHA256，只替换原生框架、AgentBinary 与 managed Binding，暂存自检 MaaFramework 5.14.3 / 协议 8 后才安装；不得手工混配 DLL。Python 构建脚本使用 `tools/pyruntime/runtime-lock.json` 校验每个下载文件的 SHA256，并在内置解释器中自检后再产出 `python/`。同步目录使用 `tools/mfaruntime/sync_release_runtime.py`，先验证完整构建、暂存新文件并备份旧组件，再整体替换三件套、MFAA 框架和 Python；备份失败不触碰现有安装，替换失败逐项回滚。已有缓存时可用 `--offline`；缓存缺失必须停止，不能退回用户侧 pip。若同步目录已有任一备份目录，脚本会拒绝执行，先停下报告，不要覆盖旧备份。
 
 用 Python 打包（walk 时对 subdirs 也 z.write，以写入目录条目、保留空目录；zip 也生成在 F 盘备份目录）：
 
@@ -85,7 +97,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(p, os.path.relpath(p, src))
 ```
 
-打包后校验：`testzip()` 返回 None；顶层条目 17 个、无嵌套同名文件夹；体积约 110MB。参考值：v2.1.6 为 733 条目 / 116,558,718 字节。
+打包后校验：`testzip()` 返回 None；v3.0.0 起顶层条目 18 个、无嵌套同名文件夹；`python/python.exe`、`python/maanikke-runtime.json`、`python/Lib/site-packages/maa/bin/MaaAgentServer.dll`、`runtimes/win-x64/native/MaaFramework.dll` 与 `runtimes/win-x64/native/MaaAgentClient.dll` 必须存在，并用更新器确认原生版本为 5.14.3 / 协议 8。打印实际条目数和字节数作为发版记录，不用旧版固定文件数做断言；体积按本次实际构建报告。
 
 ## 第四步：push
 

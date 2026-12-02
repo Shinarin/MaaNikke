@@ -14,6 +14,33 @@
 
 ## [未发布]
 
+---
+
+## v3.0.0 - 2026-12-02
+
+- 2026-12-02 [优化] 竞技场退出增加 back2 返回模板；finishfight 等待冻结由 300000 调整为 2000、timeout 由 20000 调整为 300000，intoarenafight timeout 由 60000 调整为 300000（涉及：resource/base/pipeline/task/arena.json）
+- 2026-12-02 [优化] 咨询送礼扩大 checksendgift 与 highestaffinity 的 OCR ROI，调整 choosegift 模板顺序，gift 增加 post_wait_freezes 500（涉及：resource/base/pipeline/task/inquiryandgift.json）
+- 2026-12-02 [优化] 登录活动奖励领取链新增 loginrewards_claimrewards_juese 角色确认节点（涉及：resource/base/pipeline/task/loginrewards.json）
+- 2026-12-02 [优化] 前哨基地防御调整免费/钻石歼灭分支顺序、退出兜底与 spenddiamondstocleaning_return 重试上限（涉及：resource/base/pipeline/task/outpostdefense.json）
+- 2026-12-02 [优化] 启动游戏新增 stargame_checkinhomepage 主页组合识别分支，startgame_back 模板匹配 threshold 设为 0.75（涉及：resource/base/pipeline/task/startgame.json）
+- 2026-12-02 [优化] 协同作战退出增加 timeout 120000，模式选择与匹配节点增加 checkteambattle 异常回退（涉及：resource/base/pipeline/task/teambattle.json）
+- 2026-12-02 [优化] 每日免费招募扩大 OCR ROI，dailyfreecruit 的 max_hit 由 2 调整为 4（涉及：resource/base/pipeline/task/teamrecruit.json）
+- 2026-12-02 [优化] GoddessFall 更新 hard 入口与 story2 无权限模板，story2 重复关卡模板改用 repeat 命名，角色确认节点补充点击动作，移除重复 hard 入口模板引用（涉及：resource/base/pipeline/task/limitedevent/GoddessFall.json、resource/base/image/limitedevent/GoddessFall/）
+- 2026-12-02 [优化] CoinsInRush 的 2 张模板图文件名由 replace 更名为 repeat，并同步 CoinsInRush_into11_pic 的 template 引用，图片与路径一一对应（涉及：resource/base/image/limitedevent/CoinsInRush/、resource/base/pipeline/task/limitedevent/CoinsInRush.json）
+- 2026-12-02 [新增] 由 GoddessFall.json 派生 CoinsInRush.json：全量替换 268 处（含 claim 粘连节点名 9 处），同步 anchor/MPE/便签与模板路径，复制模板图 10 张，interface 同时保留 GoddessFall 与 CoinsInRush 限时活动注册，verify_pipeline 双文件验收全绿（83 节点、锚点 refs 一致）（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/、interface.json）
+- 2026-11-29 [文档] 历史打包模板由 v2.x.x 更名为 v3.x.x，发版 skill 明确 v3.0.0 起所有 3.x 及后续版本必须内置完整 Python Agent；v2.4.2 目录与 GitHub Release ZIP 的 516 个文件逐项一致，无需还原（涉及：.kimi-code/skills/maanikke-release/SKILL.md、F:\MaaNikke历史版本备份）
+- 2026-11-28 [优化] 历史打包模板与 C:\other\MaaNikke 同步注入完整 Python 和 MaaFramework 5.14.3 / 协议 8 组件，三件套逐项一致，发行目录 MFAA 实际握手成功；MPE 资源错误定位为自动扫描带入重复子路径、仅含 OCR 的旧目录和历史归档，两种模式显式保留 resource/base 并复检均为 0 错误、0 警告（涉及：MPEsimple.txt、历史打包模板、C:\other\MaaNikke）
+- 2026-11-28 [修复] 完善协议 8 安装与发版异常路径：目录安装兼容 Windows 跨父目录移动失败，MFAA 备份与替换分阶段且回滚逐项容错；发版启用 fail-fast，新增三件套/框架/Python 事务同步与真实干跑，外部 pip 安装校验兼容 v 前缀（涉及：tools/mfaruntime/、tools/pyruntime/、agent/main.py、.kimi-code/skills/maanikke-release/SKILL.md、docs/dev/embedded-python-plan.md）
+- 2026-11-28 [优化] Agent 与 MFAA 原生框架统一升级至 MaaFramework 5.14.3 / 协议 8，内置 maafw 与外部回滚基线同步更新；新增官方 MFAA 2.16.6 组件锁定更新、备份回滚和发版接线，MFAA 与 MPE 5.16.1 均通过真实握手及 custom 验收（涉及：tools/pyruntime/、tools/mfaruntime/、python/、agent/main.py、runtimes/win-x64/native、libs/、.kimi-code/skills/maanikke-release/SKILL.md、MPEsimple.txt、docs/）
+- 2026-11-28 [优化] 完成内置运行时离线验收：真实 Agent 握手 16 action/6 recognition、正式 Pipeline custom 映射、CheckDate 与 RotatedOCR 真实任务、中文空格路径、损坏失败态、esc DLL 回退及逐文件哈希离线重建均通过；独立审查后补充 MAAFW_BINARY_PATH 隔离、协议/全依赖严格校验和验收解释器身份断言（涉及：tools/pyruntime/、agent/main.py、agent/agent_runtime.py、docs/dev/embedded-python-plan.md）
+
+- 2026-11-28 [新增] v3.0.0 内置 Agent Python 运行时：新增带 SHA256 的依赖锁文件与构建脚本，生成隔离的 Python 3.14.7 + maafw 5.12.2 + numpy/Pillow/StrEnum + 3 个 Agent 原生 DLL；interface 改用 python/python.exe，内置模式严格校验清单且不联网安装，外部 Python 回滚仅接受协议 7 并保留显式安装开关（涉及：tools/pyruntime/、python/、agent/main.py、agent/agent_runtime.py、interface.json、.gitignore）
+- 2026-11-28 [文档] 明确 v3.0.0 及之后版本必须重新下载完整安装包，不再支持三件套升级；发版流程注入并同步完整 python/，同步依赖安装说明、启动链路、esc 原生库回退与内置运行时开发规范（涉及：README.md、DEVELOPMENT.md、AGENTS.md、DEVLOG.md、DependencySetup_依赖库安装_win.bat、.kimi-code/skills/maanikke-release/SKILL.md、agent/custom/）
+
+- 2026-11-27 [文档] 新增 Agent 运行时内置改动计划（docs/dev/embedded-python-plan.md）：便携 Python 3.14.7 + 精简依赖（maa 纯 py + 3 个原生 DLL + numpy + Pillow + strenum）全内置，实测包 121.8→≈156 MB、首启零联网，含构建脚本规格、4 个文件的代码改动、发版流程插入点、7 项验证清单与回滚路径；附录记录必须带/可不带的依赖清单、最小原生 DLL 集与 MFAA 侧 child_exec 源码依据（涉及：docs/dev/embedded-python-plan.md）
+
+- 2026-11-22 [修复] Agent 启动统一 stdout/stderr 为 UTF-8，正常就绪提示不再写入 stderr，避免 MPE 卡片中文乱码（涉及：agent/main.py、agent/agent_runtime.py、DEVELOPMENT.md）
+- 2026-11-22 [优化] limitedevent 商店总入口 limitedeventshop_claim 改用 NodeChecklist 顺序扫描五个道具，next 移除 return/return2 旧回扫分支引用，保留原有点击购买链与确认后锚点返回（涉及：resource/base/pipeline/task/example/limitedevent.json、DEVELOPMENT.md）
 - 2026-11-22 [新增] 新增 NodeChecklist custom action：按 nodes 顺序完整继承原节点识别，默认每项识别 5 次、间隔 500ms；初始禁用项直接跳过，未命中项在本次任务内禁用并在重入时跳过，命中交还原生 next，全部结束进入 finish；附离线单元测试（涉及：agent/custom/action/my_actions.py、tools/nodechecklist_test/test_nodechecklist_units.py、DEVELOPMENT.md、docs/superpowers/plans/2026-11-22-nodechecklist.md）
 
 ---

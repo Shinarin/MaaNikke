@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1790893552219,
+            "lastSyncTime": 1795605121300,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\loginrewards.json",
             "savedViewport": {
-                "x": 376,
-                "y": 390,
-                "zoom": 0.99
+                "x": 398,
+                "y": 472,
+                "zoom": 0.34
             },
             "filename": "loginrewards",
-            "version": "v2.0.6"
+            "version": "v2.1.3"
         }
     },
     "$__mpe_external_backtohomepage_loginrewards": {
@@ -51,8 +51,9 @@
                 "clickclaimreward",
                 "clicktoback",
                 "logineventreward",
+                "logineventreward_reset",
                 "logineventreward_return",
-                "logineventreward_reset"
+                "loginrewards_claimrewards_juese"
             ],
             "width": 1617,
             "height": 1014
@@ -75,6 +76,7 @@
         "post_wait_freezes": 1000,
         "next": [
             "clickclaimreward",
+            "[JumpBack]loginrewards_claimrewards_juese",
             "[JumpBack]logineventreward_return",
             "clicktoback"
         ],
@@ -174,8 +176,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1483,
-                "y": 551
+                "x": 1432,
+                "y": 477
             }
         }
     },
@@ -299,12 +301,35 @@
             }
         }
     },
+    "logineventreward_reset": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "logineventreward_return"
+                    ],
+                    "strict": false
+                }
+            }
+        },
+        "next": [
+            "loginrewardsreturn_reset"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1726,
+                "y": 479
+            }
+        }
+    },
     "logineventreward_return": {
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
-                "x": 984,
-                "y": -24
+                "x": 979,
+                "y": 61
             }
         }
     },
@@ -360,6 +385,26 @@
             }
         }
     },
+    "loginrewardsreturn_reset": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "loginrewardsreturn"
+                    ],
+                    "strict": false
+                }
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2554,
+                "y": 869
+            }
+        }
+    },
     "mooncard": {
         "doc": "检测到月卡奖励",
         "recognition": {
@@ -381,46 +426,22 @@
             }
         }
     },
-    "logineventreward_reset": {
-        "action": {
-            "type": "Custom",
+    "loginrewards_claimrewards_juese": {
+        "recognition": {
+            "type": "OCR",
             "param": {
-                "custom_action": "ResetCount",
-                "custom_action_param": {
-                    "nodes": [
-                        "logineventreward_return"
-                    ],
-                    "strict": false
-                }
+                "expected": [
+                    "确认"
+                ]
             }
         },
-        "next": [
-            "loginrewardsreturn_reset"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1760,
-                "y": 549
-            }
-        }
-    },
-    "loginrewardsreturn_reset": {
         "action": {
-            "type": "Custom",
-            "param": {
-                "custom_action": "ResetCount",
-                "custom_action_param": {
-                    "nodes": [
-                        "loginrewardsreturn"
-                    ],
-                    "strict": false
-                }
-            }
+            "type": "Click"
         },
         "$__mpe_code": {
             "position": {
-                "x": 2554,
-                "y": 869
+                "x": 1294,
+                "y": 41
             }
         }
     }

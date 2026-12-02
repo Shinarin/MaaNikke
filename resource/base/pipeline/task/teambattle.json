@@ -3,24 +3,24 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793524206457,
+            "lastSyncTime": 1795323838385,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\teambattle.json",
             "savedViewport": {
-                "x": -238,
-                "y": 335,
-                "zoom": 0.86
+                "x": 377,
+                "y": 423,
+                "zoom": 0.3
             },
             "filename": "teambattle",
-            "version": "v2.1.0"
+            "version": "v2.1.3"
         }
     },
     "$__mpe_anchor_teambattlestart_teambattle": {
         "$__mpe_code": {
             "position": {
-                "x": 3274,
-                "y": -452
+                "x": 3332,
+                "y": -444
             }
         }
     },
@@ -143,8 +143,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1317,
-                "y": -377
+                "x": 1310,
+                "y": -379
             }
         }
     },
@@ -169,6 +169,7 @@
         "action": {
             "type": "Click"
         },
+        "timeout": 120000,
         "next": [
             "[Anchor]teambattlestart",
             "exitteambattle"
@@ -400,10 +401,13 @@
         "next": [
             "teambattle_choosesimple"
         ],
+        "on_error": [
+            "checkteambattle"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 955,
-                "y": 355
+                "x": 968,
+                "y": 402
             }
         }
     },
@@ -558,8 +562,8 @@
         "post_wait_freezes": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 879,
-                "y": 635
+                "x": 898,
+                "y": 660
             }
         }
     },
@@ -581,10 +585,13 @@
         "next": [
             "confirmteambattlematching"
         ],
+        "on_error": [
+            "checkteambattle"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 988,
-                "y": -381
+                "x": 981,
+                "y": -394
             }
         }
     },

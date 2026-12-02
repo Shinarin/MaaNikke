@@ -3,40 +3,24 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1789808528973,
+            "lastSyncTime": 1795325520297,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\example\\limitedevent.json",
             "savedViewport": {
-                "x": -3806,
-                "y": 212,
-                "zoom": 0.46
+                "x": -9087,
+                "y": 347,
+                "zoom": 0.95
             },
             "filename": "limitedevent",
-            "version": "v1.10.1"
-        }
-    },
-    "$__mpe_anchor_limitedeventshop_claim_anchor_limitedevent": {
-        "$__mpe_code": {
-            "position": {
-                "x": 10771,
-                "y": -65
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_limitedevent": {
-        "$__mpe_code": {
-            "position": {
-                "x": 12318,
-                "y": -693
-            }
+            "version": "v2.1.3"
         }
     },
     "$__mpe_group_event_noteam_limitedevent": {
         "$__mpe_code": {
             "position": {
-                "x": 8927,
-                "y": 1291
+                "x": 8896,
+                "y": -1960
             },
             "color": "blue",
             "childrenLabels": [
@@ -56,8 +40,8 @@
     "$__mpe_group_limitedeventshop_claim_limitedevent": {
         "$__mpe_code": {
             "position": {
-                "x": 8936,
-                "y": -588
+                "x": 8895,
+                "y": -532
             },
             "color": "blue",
             "childrenLabels": [
@@ -69,24 +53,22 @@
                 "limitedeventshop_claim_claim2",
                 "limitedeventshop_claim_clickmax",
                 "limitedeventshop_claim_comfirm",
+                "limitedeventshop_claim_credit",
                 "limitedeventshop_claim_end",
                 "limitedeventshop_claim_nocoin",
                 "limitedeventshop_claim_premiumticket",
                 "limitedeventshop_claim_redeyes",
-                "limitedeventshop_claim_redeyesbox2h",
-                "limitedeventshop_claim_return",
-                "limitedeventshop_claim_return2",
-                "limitedeventshop_claim_credit"
+                "limitedeventshop_claim_redeyesbox2h"
             ],
-            "width": 2059,
-            "height": 1830
+            "width": 2472,
+            "height": 1954
         }
     },
     "$__mpe_group_反叛之路_limitedevent": {
         "$__mpe_code": {
             "position": {
-                "x": 8889,
-                "y": -1288
+                "x": 8879,
+                "y": -1294
             },
             "color": "blue",
             "childrenLabels": [
@@ -108,6 +90,22 @@
             "height": 657
         }
     },
+    "$__mpe_anchor_limitedeventshop_claim_anchor_limitedevent": {
+        "$__mpe_code": {
+            "position": {
+                "x": 11038,
+                "y": -163
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_limitedevent": {
+        "$__mpe_code": {
+            "position": {
+                "x": 12318,
+                "y": -693
+            }
+        }
+    },
     "checkclaimrewards_rebelroad": {
         "recognition": {
             "type": "OCR",
@@ -122,8 +120,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 10531,
-                "y": -1182
+                "x": 10521,
+                "y": -1188
             }
         }
     },
@@ -133,8 +131,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9118,
-                "y": 1510
+                "x": 9087,
+                "y": -1741
             }
         }
     },
@@ -155,8 +153,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9699,
-                "y": 1511
+                "x": 9668,
+                "y": -1740
             }
         }
     },
@@ -177,8 +175,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9982,
-                "y": 1513
+                "x": 9951,
+                "y": -1738
             }
         }
     },
@@ -199,8 +197,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10256,
-                "y": 1515
+                "x": 10225,
+                "y": -1736
             }
         }
     },
@@ -221,8 +219,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10547,
-                "y": 1518
+                "x": 10516,
+                "y": -1733
             }
         }
     },
@@ -243,8 +241,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10847,
-                "y": 1521
+                "x": 10816,
+                "y": -1730
             }
         }
     },
@@ -266,8 +264,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9393,
-                "y": 1475
+                "x": 9362,
+                "y": -1776
             }
         }
     },
@@ -291,8 +289,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 11144,
-                "y": 1524
+                "x": 11113,
+                "y": -1727
             }
         }
     },
@@ -340,8 +338,8 @@
         "repeat_delay": 500,
         "$__mpe_code": {
             "position": {
-                "x": 11055,
-                "y": 409
+                "x": 8643,
+                "y": 136
             }
         }
     },
@@ -372,27 +370,35 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 11056,
-                "y": 165
+                "x": 8649,
+                "y": -113
             }
         }
     },
     "limitedeventshop_claim": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "NodeChecklist",
+                "custom_action_param": {
+                    "delay": 500,
+                    "finish": "limitedeventshop_claim_end",
+                    "nodes": [
+                        "limitedeventshop_claim_premiumticket",
+                        "limitedeventshop_claim_basicticket",
+                        "limitedeventshop_claim_redeyesbox2h",
+                        "limitedeventshop_claim_redeyes",
+                        "limitedeventshop_claim_credit"
+                    ],
+                    "tries": 5
+                }
+            }
+        },
         "anchor": "limitedeventshop_claim_anchor",
-        "next": [
-            "limitedeventshop_claim_premiumticket",
-            "limitedeventshop_claim_basicticket",
-            "limitedeventshop_claim_redeyesbox2h",
-            "[JumpBack]limitedeventshop_claim_return",
-            "limitedeventshop_claim_redeyes",
-            "limitedeventshop_claim_credit",
-            "[JumpBack]limitedeventshop_claim_return2",
-            "limitedeventshop_claim_end"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 9016,
-                "y": -171
+                "x": 8968,
+                "y": -180
             }
         }
     },
@@ -413,12 +419,13 @@
             "type": "Click"
         },
         "next": [
-            "limitedeventshop_claim_clickmax"
+            "limitedeventshop_claim_clickmax",
+            "limitedeventshop_claim_basicticket"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9382,
-                "y": -235
+                "x": 9466,
+                "y": -77
             }
         }
     },
@@ -449,8 +456,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10008,
-                "y": -300
+                "x": 10275,
+                "y": -398
             }
         }
     },
@@ -458,8 +465,8 @@
         "max_hit": 3,
         "$__mpe_code": {
             "position": {
-                "x": 10419,
-                "y": 295
+                "x": 10711,
+                "y": 341
             }
         }
     },
@@ -490,8 +497,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10011,
-                "y": -16
+                "x": 10273,
+                "y": -78
             }
         }
     },
@@ -528,8 +535,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9708,
-                "y": -204
+                "x": 9975,
+                "y": -302
             }
         }
     },
@@ -557,16 +564,40 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10411,
-                "y": -10
+                "x": 10716,
+                "y": -102
+            }
+        }
+    },
+    "limitedeventshop_claim_credit": {
+        "enabled": false,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "limitedevent/limitedevent_credit.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "limitedeventshop_claim_clickmax",
+            "limitedeventshop_claim_credit"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 9454,
+                "y": 1074
             }
         }
     },
     "limitedeventshop_claim_end": {
         "$__mpe_code": {
             "position": {
-                "x": 9025,
-                "y": 206
+                "x": 8968,
+                "y": 149
             }
         }
     },
@@ -588,8 +619,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 10448,
-                "y": -316
+                "x": 11054,
+                "y": -424
             }
         }
     },
@@ -610,12 +641,13 @@
             "type": "Click"
         },
         "next": [
-            "limitedeventshop_claim_clickmax"
+            "limitedeventshop_claim_clickmax",
+            "limitedeventshop_claim_premiumticket"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9375,
-                "y": -544
+                "x": 9465,
+                "y": -469
             }
         }
     },
@@ -633,17 +665,18 @@
             "type": "Click"
         },
         "next": [
-            "limitedeventshop_claim_clickmax"
+            "limitedeventshop_claim_clickmax",
+            "limitedeventshop_claim_redeyes"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9387,
-                "y": 679
+                "x": 9454,
+                "y": 713
             }
         }
     },
     "limitedeventshop_claim_redeyesbox2h": {
-        "enabled": false,
+        "enabled": true,
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -651,7 +684,7 @@
                     "limitedevent/redeyesbox2h.png"
                 ],
                 "threshold": [
-                    0.87
+                    0.9
                 ]
             }
         },
@@ -659,30 +692,13 @@
             "type": "Click"
         },
         "next": [
-            "limitedeventshop_claim_clickmax"
+            "limitedeventshop_claim_clickmax",
+            "limitedeventshop_claim_redeyesbox2h"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9388,
-                "y": 66
-            }
-        }
-    },
-    "limitedeventshop_claim_return": {
-        "max_hit": 1,
-        "$__mpe_code": {
-            "position": {
-                "x": 9389,
-                "y": 377
-            }
-        }
-    },
-    "limitedeventshop_claim_return2": {
-        "max_hit": 1,
-        "$__mpe_code": {
-            "position": {
-                "x": 9397,
-                "y": 1034
+                "x": 9457,
+                "y": 318
             }
         }
     },
@@ -706,8 +722,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 8952,
-                "y": -910
+                "x": 8942,
+                "y": -916
             }
         }
     },
@@ -734,8 +750,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10848,
-                "y": -901
+                "x": 10838,
+                "y": -907
             }
         }
     },
@@ -764,8 +780,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 11165,
-                "y": -920
+                "x": 11155,
+                "y": -926
             }
         }
     },
@@ -795,8 +811,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 11757,
-                "y": -936
+                "x": 11747,
+                "y": -942
             }
         }
     },
@@ -823,8 +839,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9621,
-                "y": -900
+                "x": 9611,
+                "y": -906
             }
         }
     },
@@ -853,8 +869,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9941,
-                "y": -933
+                "x": 9931,
+                "y": -939
             }
         }
     },
@@ -881,8 +897,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 9286,
-                "y": -895
+                "x": 9276,
+                "y": -901
             }
         }
     },
@@ -906,8 +922,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 9286,
-                "y": -1147
+                "x": 9276,
+                "y": -1153
             }
         }
     },
@@ -931,8 +947,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 8990,
-                "y": -1199
+                "x": 8980,
+                "y": -1205
             }
         }
     },
@@ -959,8 +975,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 11456,
-                "y": -906
+                "x": 11446,
+                "y": -912
             }
         }
     },
@@ -987,8 +1003,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10244,
-                "y": -886
+                "x": 10234,
+                "y": -892
             }
         }
     },
@@ -1017,31 +1033,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 10562,
-                "y": -905
-            }
-        }
-    },
-    "limitedeventshop_claim_credit": {
-        "enabled": false,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "limitedevent/limitedevent_credit.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "next": [
-            "limitedeventshop_claim_clickmax"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 9670,
-                "y": 683
+                "x": 10552,
+                "y": -911
             }
         }
     }

@@ -10,13 +10,19 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)]()
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)]()
-[![MaaFramework](https://img.shields.io/badge/MaaFramework-5.10.2-brightgreen.svg)](https://github.com/MaaXYZ/MaaFramework)
+[![Python](https://img.shields.io/badge/Python-3.14.7%20内置-3776AB.svg?logo=python&logoColor=white)]()
+[![MaaFramework](https://img.shields.io/badge/MaaFramework-5.14.3%20协议%208-brightgreen.svg)](https://github.com/MaaXYZ/MaaFramework)
 [![下载最新版](https://img.shields.io/badge/download-最新版本-orange.svg)](https://github.com/Shinarin/MaaNikke/releases/latest)
 
 </div>
 
 ---
+
+## 🚨 v3.0.0 起必须重新下载完整安装包
+
+**从 v3.0.0 开始，Agent 使用的 Python、maafw、numpy、Pillow 等依赖全部内置在完整安装包的 `python/` 目录中，不再依赖系统 Python、PATH 或 pip。**
+
+因此，升级到 **v3.0.0 及之后的任何版本**时，都必须前往 [Releases](https://github.com/Shinarin/MaaNikke/releases/latest) **重新下载并解压完整安装包**；旧版目录不能只替换 `agent/`、`resource/`、`interface.json` 三件套，否则 Agent 会因缺少内置运行时而无法启动。配置可保留，但程序文件应以新完整包为准。
 
 ## ⚠️ 声明
 
@@ -36,9 +42,9 @@
 ### 环境要求
 
 - **Windows 10/11（64 位）**，NIKKE **国服桌面端**，账号由 **WeGame** 登录启动。
-- **必须安装 Python（3.10 及以上），安装时务必勾选 "Add Python to PATH"**，否则 agent 无法启动。
-  Python 3.13.13 下载地址：<https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe>
-- 首次启动 agent 时会自动安装 `maafw==5.10.2` 和 `Pillow`（需要联网；网络不佳会自动切换清华镜像源；若已安装其他 5.x 版本 maafw 会直接复用，不重复安装）。
+- **无需安装 Python 或 pip**。v3.0.0 起完整包已内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow 及 Agent 原生库，Agent 启动不会联网下载依赖。
+- MFAA 原生框架与 Agent 统一为 **MaaFramework 5.14.3 / Agent 协议 8**，完整包已包含对应组件，无需手工替换 DLL。
+- 系统仍需 MFAA GUI 所需的 **VC++ Redistributable 与 .NET Desktop Runtime 10**；缺少时可使用 `DependencySetup_依赖库安装_win.bat`。
 - `MaaNikke.exe` 及各启动脚本均需右键以**管理员身份**运行。
 - 方案 B（全程自动化）还需安装 **[AutoHotkey 2.0](https://www.autohotkey.com/)**。
 
@@ -66,13 +72,13 @@
 
 > 📥 完整程序（含 GUI，解压即用）请前往 [**Releases**](https://github.com/Shinarin/MaaNikke/releases/latest) 下载最新版本；本仓库仅包含自定义层源码（agent / resource / interface），适合二次开发或手动更新。
 
-1. 下载 zip 并解压到任意目录（建议不要有过多层级的嵌套路径）。
-2. 按上文完成 Python 安装与游戏内设置。
+1. 下载**完整 zip** 并解压到任意目录（建议不要有过多层级的嵌套路径），确认目录中存在 `python/python.exe`。
+2. 按上文完成游戏内设置，无需安装 Python。
 3. 若双击 `MaaNikke.exe` 无法启动（提示缺少 dll / 运行时），右键以**管理员身份**运行 `DependencySetup_依赖库安装_win.bat`，安装完成后**重启电脑**再试（详见 [常见问题](#-常见问题)）。
 
 ### 更新方式
 
-版本更新时替换 `agent`、`interface.json`、`resource` 这三个文件（建议先删除原文件再复制）。
+**v3.0.0 及之后版本一律重新下载完整安装包，不再支持只替换三件套。** 建议解压到新目录后按需迁移 `config/`；不要把旧版三件套覆盖到缺少 `python/` 的目录中继续使用。
 
 ## 🗂 程序组成
 
@@ -81,6 +87,7 @@
 | 文件 | 类型 | 作用 |
 | ---- | ---- | ---- |
 | `MaaNikke.exe` | GUI 主程序 | 任务勾选/配置界面，每日任务的实际执行者 |
+| `python/` | 内置 Agent 运行时 | Python、maafw、numpy、Pillow 与 Agent 原生库；随完整包提供，缺失时必须重新下载完整包 |
 | `autoMaaNikke.bat` | 批处理脚本 | **一键全流程**：拉起游戏 → 运行每日任务 → 守候到结束 |
 | `autoMaaNikke.py` | Python 脚本 | `autoMaaNikke.bat` 的等价 Python 版，供只接受 `.py` 的任务调度器（如 OneDragon ScriptChainer）接入 |
 | `startnikke.ahk` | AutoHotkey 脚本 | 自动打开 WeGame 并点击"启动"，把游戏拉起到 `nikke.exe` 运行 |
@@ -152,10 +159,10 @@ autoMaaNikke.bat / autoMaaNikke.py（管理员运行，二选一）
 **使用方式**：在**管理员权限**的终端中运行：
 
 ```bat
-python autoMaaNikke.py
+python\python.exe autoMaaNikke.py
 ```
 
-或直接由你的调度器调用。普通双击/任务计划场景请优先使用 `autoMaaNikke.bat`。
+也可由你的调度器使用其自带的 Python 调用；该脚本只使用标准库。普通双击/任务计划场景请优先使用 `autoMaaNikke.bat`。
 
 ##### ③ `startnikke.ahk`（游戏启动脚本）
 
@@ -301,8 +308,8 @@ python autoMaaNikke.py
 
 - **`MaaNikke.exe` 双击没反应 / 报错缺运行时**
   管理员运行 `DependencySetup_依赖库安装_win.bat`，装完**重启电脑**。
-- **agent 启动失败 / 提示找不到 Python**
-  确认安装 Python 时勾选了 "Add Python to PATH"；在终端执行 `python --version` 能输出版本号才行。
+- **agent 启动失败 / 提示内置运行时损坏或找不到 `python/python.exe`**
+  说明程序文件不完整或版本混用。重新下载 v3.0.0 或更高版本的**完整安装包**并解压，不要只替换三件套，也无需安装或修复系统 Python。
 - **`startnikke.ahk` 找不到启动器路径**
   按弹窗提示在 WeGame 里手动启动一次游戏，脚本检测到后会自动缓存路径；之后秒级定位。
 - **游戏换了安装目录后脚本找不到游戏**

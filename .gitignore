@@ -10,10 +10,16 @@
 !.vscode/**
 !.kimi-code/**
 !agent/**
+!tools/pyruntime/**
+!tools/mfaruntime/**
+!docs/dev/**
+!docs/superpowers/specs/2026-11-28-agent-protocol-8-design.md
+!docs/superpowers/plans/2026-11-28-agent-protocol-8.md
 !Assets/**
 !resource/**
 !/interface.json
 !/autoMaaNikke.bat
+!/DependencySetup_依赖库安装_win.bat
 !/startnikke.ahk
 !/MPEsimple.txt
 !/README.md

@@ -6,6 +6,8 @@
 > 所有外部 API 签名均取自 MaaFramework 官方文档与 Python 绑定源码；本地行为均有代码或日志实证。
 >
 > **按需按节阅读，不要一次全读**；任务类型与章节的对应关系见 AGENTS.md 的"按需读取规则"。
+>
+> **v3.0.0 迁移基线**：Agent 的 Python 与第三方依赖随完整包内置，不再局限于系统 Python 环境。v3.0.0 及之后版本必须重新下载完整安装包，不能沿用只替换 `agent/`、`resource/`、`interface.json` 三件套的升级方式。
 
 ## 目录
 
@@ -30,8 +32,9 @@
 
 **MaaNikke** 是《胜利女神：NIKKE》（国服桌面端）的每日任务自动化工具，基于 MaaFramework 生态构建：
 
-- **GUI 壳**：MFAAvalonia（MFAA，v2.13.0，Avalonia/.NET 10，通用 MaaFramework 图形界面），即根目录 `MaaNikke.exe`。
-- **决策引擎**：MaaFramework 原生库 v5.12.2（`runtimes/win-x64/native` + `libs/`），负责截图、识别、点击、管线流转。
+- **GUI 壳**：MFAAvalonia（MFAA，本地 v2.16.2，Avalonia/.NET 10，通用 MaaFramework 图形界面），即根目录 `MaaNikke.exe`。
+- **决策引擎**：MaaFramework 原生库 v5.14.3 / Agent 协议 8（`runtimes/win-x64/native` + `libs/`），负责截图、识别、点击、管线流转；由 `tools/mfaruntime/` 从官方 MFAA 2.16.6 包锁定更新。
+- **内置运行时**：`python/`（由 `tools/pyruntime/` 的锁文件构建），包含 Python、maafw、numpy、Pillow、StrEnum 与 Agent 原生库。
 - **业务逻辑主体**：Pipeline JSON（`resource/base/pipeline/`），声明式节点图，覆盖 21 个日常任务。
 - **自定义扩展**：Python Agent（`agent/`），承载 Pipeline 难以表达的自定义识别/动作，经 IPC 被主进程调用。
 - **管线编辑器**：MaaPipelineEditor（`mpelb.exe`，`$__mpe_code` 元数据即其所写），见 `MPEsimple.txt`。
@@ -42,12 +45,13 @@
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| MFAAvalonia (GUI) | v2.13.0（本地部署） | 日志 `logs/log-*.log` 中"程序版本" |
-| MaaFramework（原生运行时） | **v5.12.2**（锁定） | GUI 加载的原生库版本 |
-| Python 包 `maafw` | **==5.12.2**（锁定；已装任意 5.x 则复用） | `agent/main.py` 自动安装与校验 |
-| Python | ≥ 3.10（代码使用 `str \| None` 等 3.10+ 语法） | 启动时强制检查 |
-| Pillow | 任意近期版本 | 仅 RotatedOCR 使用，启动时自动装 |
-| interface.json | `interface_version: 2`；资源版本以 `version` 字段为准（本文档不写死） | ProjectInterfaceV2 协议 |
+| MFAAvalonia (GUI) | v2.16.2（本地部署） | 日志 `logs/log-*.log` 中"程序版本"；GUI 主程序未随框架替换 |
+| MaaFramework（原生运行时） | **v5.14.3 / Agent 协议 8** | 由 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 组件；当前部署日志为 5.14.3 |
+| 内置 Python | **3.14.7 embeddable** | 由 `runtime-lock.json` 固定 URL 与 SHA256，不依赖系统安装 |
+| 内置 Python 包 `maafw` | **==5.14.3** | 构建时解压 wheel；启动时与生成的运行时清单严格比对 |
+| numpy / Pillow / StrEnum | **2.5.3 / 12.3.0 / 0.4.15** | cp314 wheel 成套锁定；Pillow 用于图像处理，StrEnum 是 maafw 的必带依赖 |
+| 外部 Python 回滚 | ≥3.10；maafw 仅接受 **5.13~5.16（协议 8）** | 默认也只校验；`MAANIKKE_ALLOW_AUTO_INSTALL=1` 才启用旧 pip 修复 |
+| interface.json | `interface_version: 2`；**v3.0.0 起更新必须下载完整包** | ProjectInterfaceV2 协议；具体资源版本以 `version` 字段为准 |
 
 ## 3. 目录结构（开发相关部分）
 
@@ -56,7 +60,7 @@ MaaNikke_dev/
 ├── interface.json            # ★ 项目总线：controller/resource/task/option/agent 声明
 ├── MaaNikke.exe              # MFAAvalonia GUI（用户入口）
 ├── agent/                    # ★ Python Agent 子进程（本文档重点）
-│   ├── main.py               #   启动入口：环境自检 → 依赖安装 → 参数解析 → run_agent()
+│   ├── main.py               #   启动入口：环境/版本校验 → 参数解析 → run_agent()
 │   ├── agent_runtime.py      #   核心编排：注册 custom 模块 → AgentServer 生命周期
 │   ├── bootstrap.py          #   运行时路径初始化（薄封装）
 │   ├── custom/               #   ★ 自定义组件（业务扩展写在这里）
@@ -66,6 +70,9 @@ MaaNikke_dev/
 │   └── utils/
 │       ├── params.py         #   parse_params()：custom 参数 JSON 解析
 │       └── runtime_paths.py  #   RuntimePaths：config/resource/debug 目录映射
+├── python/                   # 构建生成的内置运行时（完整包必需，不入 Git）
+├── tools/pyruntime/          # Python runtime-lock、构建/验收脚本与单元测试
+├── tools/mfaruntime/         # MFAA 官方组件锁、选择性更新、备份回滚与单元测试
 ├── resource/base/            # 资源包（interface.json "resource" 指向）
 │   ├── pipeline/
 │   │   ├── default_pipeline.json  # 全局默认（Default.post_wait_freezes=1000）
@@ -131,14 +138,14 @@ Tasker.AppendTask(entry, pipeline_override) 逐个任务入队执行
 
 - **AgentClient**：住在主进程（MFAA）内。MFAA 调 `MaaAgentClientCreateV2(identifier)` 创建，identifier 即通信 socket 标识（未配置时随机生成 8 位字符串；多实例时追加 `_实例ID` 防冲突）。
 - **AgentServer**：住在 Python 子进程（本项目 `agent/`），注册并执行 custom 代码。
-- **IPC**：由独立的 `MaaAgentBinary` 原生库实现（Windows 上默认本地管道；identifier 传纯数字 1-65535 时退化为 TCP 127.0.0.1 端口模式）。maafw **5.10~5.12 同为 agent 协议 7**，跨 minor 握手无碍——这是 `main.py` 版本验收放宽的依据；**5.13 起协议升至 8**，与 5.12.x 主进程握手必失败（2026-09-27 实证：`Protocol version mismatch, req.protocol=7 vs kProtocolVersion=8`）。
+- **IPC**：由独立的 `MaaAgentBinary` 原生库实现（Windows 上默认本地管道；identifier 传纯数字 1-65535 时退化为 TCP 127.0.0.1 端口模式）。当前 maafw **5.13~5.16 同为 Agent 协议 8**，跨 minor 握手可用；项目锁定 **5.14.3**，MFAA 原生侧同为 5.14.3，MPE 5.16.1 也已实测握手成功。旧 5.12.x / 协议 7 不再被接受；未来版本升级仍以实际 `kProtocolVersion` 为准，不能只比较版本号。
 - **握手方向**：Client 先监听 → 启动子进程并把 identifier 作为命令行参数传入 → 子进程 `AgentServer.start_up(socket_id)` 反向连接 Client。
 
 ### 6.2 interface.json 的 agent 字段（ProjectInterfaceV2）
 
 ```jsonc
 "agent": {
-    "child_exec": "python",              // 子进程可执行文件（CWD = interface.json 所在目录）
+    "child_exec": "python/python.exe",   // v3.0.0 起使用完整包内置解释器（CWD = interface.json 所在目录）
     "child_args": ["-u", "./agent/main.py"], // 固定参数，原样传递
     // "identifier": "..."               // 可选，固定 socket 标识；不配则每次随机
 }
@@ -147,7 +154,7 @@ Tasker.AppendTask(entry, pipeline_override) 逐个任务入队执行
 
 ### 6.3 子进程实际收到的参数与环境变量（⚠ 与代码注释有出入，已实证）
 
-MFAA 日志会打印 `Agent 启动命令：python -u "...main.py" 1uGqpjNp socket_id=1uGqpjNp instance_id=default instance_name=配置 1`，
+MFAA 日志会打印 `Agent 启动命令：python/python.exe -u "...main.py" 1uGqpjNp socket_id=1uGqpjNp instance_id=default instance_name=配置 1`（旧版显示为 `python`），
 **但实测 argv 只有位置参数 socket id**——agent 自身 stdout 日志为证：
 `sys.argv = ['C:\\...\\agent\\main.py', '1uGqpjNp']`（见 `logs/log-20260801.log`）。
 `socket_id=/instance_id=/instance_name=` 仅是 GUI 日志行的展示内容，不在 argv 中。
@@ -176,16 +183,17 @@ MFAA 日志会打印 `Agent 启动命令：python -u "...main.py" 1uGqpjNp socke
 ### 8.1 启动链路（main.py 四阶段）
 
 ```
-MFAA: python -u ./agent/main.py <socket_id>
+MFAA: python/python.exe -u ./agent/main.py <socket_id>
   └─ main.py
-      阶段0: stdout 强制 UTF-8；Python≥3.10 检查；CWD 切到项目根（管线相对路径依赖 CWD）；
+      阶段0: stdout/stderr 强制 UTF-8；Python≥3.10 检查；CWD 切到项目根（管线相对路径依赖 CWD）；
              agent/ 加入 sys.path
       阶段1: bootstrap.configure_initial_runtime_paths(project_root)
              → RuntimePaths{project_root, agent_dir, work_root, config_dir, resource_dir, debug_dir}
-      阶段2: _ensure_maafw()：已装任意 5.x 直接复用；否则 pip 安装 maafw==5.12.2
-             （直连→清华镜像→--user 兜底，300s 硬超时，装后子进程校验版本，清 maa.* 模块缓存）
-      阶段3: _ensure_custom_deps()：预检 _CUSTOM_DEPS 表（目前仅 Pillow → RotatedOCR 用），
-             缺失自动装。新增依赖在此表追加。
+      阶段2: _ensure_maafw()：内置模式读取 python/maanikke-runtime.json，严格校验 Python、maafw、协议 8 与 GUI 5.14 基线，
+             清除外部 MAAFW_BINARY_PATH；agent_runtime 再核验最终 MaaAgentServer.dll 必须位于内置目录。
+             缺失/不匹配即报“重新下载完整包”，不调用 pip。外部 Python 回滚接受协议 8 的 5.13~5.16；
+             只有 MAANIKKE_ALLOW_AUTO_INSTALL=1 时才沿用旧 pip 安装逻辑。
+      阶段3: _ensure_custom_deps()：预检 numpy / Pillow / StrEnum，内置模式同时比对清单版本；外部模式受显式安装开关约束。
       阶段4: 解析 socket_id（优先 socket_id= 前缀参数，否则第一个位置参数）
              → agent_runtime.run_agent(project_root_dir, socket_id)
 ```
@@ -318,9 +326,9 @@ class MyReco(CustomRecognition):
 | `addrecodatebase` | 日期临时字段日部分 +1（唯独 1-12 改为 -1 得 1-11；缺省视为 1-1，+1 得 1-2） | 无 | — |
 | `clearrecodatebase` | 日期临时字段重置为默认值 1-1（重置非删除，不留空缺） | 无 | — |
 | `NextBurst` | 挂在父节点 action 槽位的 next 突发扫描：next1 连试 `tries` 次（每次重截图）全空再扫 next2…；命中即把命中者提到 next 队首交还框架原生进入，一轮全空不 override、交还原生轮巡 | `tries`(5), `delay`(200), `nodes`(可选，默认读本节点 next) | 某试截图抛 RuntimeError 按当次未命中 continue，不掀桌 |
-| `NodeChecklist` | 按 `nodes` 顺序逐项识别，每次重截图；初始 `enabled=false` 直接跳过，连续未命中后本次任务内临时禁用并在重入时跳过；命中交还原生 next 跳转，全部处理完进入 `finish`。识别不传 override，完整继承原节点当前定义 | `nodes`、`finish`（必填），`tries`(5)、`delay`(500ms) | — |
+| `NodeChecklist` | 按 `nodes` 顺序逐项识别，每次重截图；初始 `enabled=false` 直接跳过，连续未命中后本次任务内临时禁用并在重入时跳过；命中交还原生 next 跳转，全部处理完进入 `finish`。识别不传 override，完整继承原节点当前定义 | `nodes`、`finish`（必填），`tries`(5)、`delay`(500ms) | limitedevent |
 
-| `esc` | 发送一次真实 ESC：AgentServer 进程内创建 Controller 不可用（绑定被路由到 stub 库，§13 第 16 条），故用 ctypes 独立 WinDLL 加载真实 MaaFramework.dll（pip maafw `maa/bin/` 优先，回退 `runtimes/win-x64/native/`）直调 C API 建 keyboard=Seize 控制器发 click_key(27)（框架自动强拉前台、发送带扫描码真实按键），发键后 AttachThreadInput 挂载法切回原前台窗口；游戏客户端更新后消息注入键盘全失效，仅 Seize 通道有效（排查与修复过程见 DEVLOG 2026-10-01） | 无 | 游戏瞬时前台（<1s）即发即回；找不到窗口/库加载失败/创建、连接或按键失败返回 False |
+| `esc` | 发送一次真实 ESC：AgentServer 进程内创建 Controller 不可用（绑定被路由到 stub 库，§13 第 16 条），故用 ctypes 独立 WinDLL 加载真实 MaaFramework.dll（外部回滚环境的 `maa/bin/` 优先，内置模式使用 `runtimes/win-x64/native/`）直调 C API 建 keyboard=Seize 控制器发 click_key(27)（框架自动强拉前台、发送带扫描码真实按键），发键后 AttachThreadInput 挂载法切回原前台窗口；游戏客户端更新后消息注入键盘全失效，仅 Seize 通道有效（排查与修复过程见 DEVLOG 2026-10-01） | 无 | 游戏瞬时前台（<1s）即发即回；找不到窗口/库加载失败/创建、连接或按键失败返回 False |
 
 `NodeChecklist` 接线示例（扫描节点只负责调度，命中后的点击和后续链仍由道具节点自己执行）：
 
@@ -367,7 +375,7 @@ class MyReco(CustomRecognition):
 
 1. **写类**：在 `custom/action/my_actions.py`（或新建文件）加 `@AgentServer.custom_action("XxxName")` 装饰的类，参数用 `parse_params` 解析，遵循 §9.2 模板。
 2. **登记模块**：若新建了文件，把模块名加进对应子包 `__init__.py` 的 `*_MODULES` 元组。
-3. **新依赖**：加进 `main.py` 的 `_CUSTOM_DEPS` 表（import 名/pip 名/用途），启动时自动装。
+3. **新依赖**：同时加进 `tools/pyruntime/runtime-lock.json`（固定 wheel、ABI、SHA256）和 `main.py` 的 `_CUSTOM_DEPS` 表（import 名/pip 名/用途），重新构建完整 `python/`。不要通过系统 Python 或用户侧 pip 补依赖。
 4. **pipeline 引用**：节点 `"action": {"type": "Custom", "param": {"custom_action": "XxxName", "custom_action_param": {...}}}`。
 5. **自测**：用 interface.json 里的 `test` 任务（entry=`test`，default_check=false）挂你的节点，在 GUI 只勾选 test 运行；观察 GUI 日志中 `[Node] ▶`（context sink）与你的 print 输出。
 
@@ -377,13 +385,14 @@ class MyReco(CustomRecognition):
 - **原生日志** `logs/maafw.log`、`debug/maafw.log`：MaaFramework 引擎层细节（识别分数、节点流转）。
 - **识别截图** `logs/vision/`、错误存档 `logs/on_error/`（由 `config/maa_option.json` 的 save_draw/save_on_error 控制）。
 - 修改 Python custom 代码后**无需重装**，重启任务即可（agent 是每次任务前新启的子进程）。
+- 内置运行时的构建、离线重建、失败态与 Pipeline custom 验收命令及证据见 `docs/dev/embedded-python-plan.md`；新增依赖必须先更新锁文件并重建完整 `python/`。
 
 ## 13. 已知事实与坑（改动前必读）
 
 1. **argv 真相**：子进程 argv 只有 `[脚本路径, socket_id]`；实例信息走 `MFA_INSTANCE_*` / `PI_*` 环境变量（§6.3）。`main.py` 兼容解析两种形式是防御性冗余。
 2. **custom param 是字符串**：绑定层把 param 序列化成 JSON 字符串传给 Python，必须 `parse_params`；直接 `argv.custom_action_param["k"]` 会炸。缺省 param 时框架传的是 JSON null（字符串 `"null"`），`parse_params` 已兼容为 `{}`。
 3. **内嵌字符串式 param 易出错**：pipeline 里 `custom_action_param` 也可以写成转义后的 JSON 字符串（而非对象），字符串里多一个逗号就是非法 JSON（smallevent1.json 曾因此导致 `ResetCount` 必败，已修复）。新增节点建议直接写对象形式。
-4. **版本锁定**：`maafw==5.12.2` 与 GUI 原生库对齐；验收放宽到 5.10~5.12 是因为这些版本同为 agent 协议 7。5.13+ 协议升至 8，与 5.12.x 主进程握手必失败（2026-09-27 实证），main.py 目前对 5.13+ 仅警告不拦截——共享 Python 环境被其他项目升级 maafw 时会在此踩坑。升 5.13+ 或 6.x 前必须重新评估。
+4. **内置版本锁定**：v3.0.0 起 `python/` 由 `tools/pyruntime/runtime-lock.json` 成套构建，内置 maafw 必须与生成的 `maanikke-runtime.json` 严格一致（当前 5.14.3 / 协议 8）；MFAA 原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.16.6 / MaaFramework 5.14.3。外部 Python 回滚只接受同为协议 8 的 5.13~5.16；协议 7 与 6.x 均拒绝。升级任一侧前必须同步评估协议并重建完整运行时。内置环境默认只校验不安装，旧 pip 修复仅限外部 Python 且须显式设置 `MAANIKKE_ALLOW_AUTO_INSTALL=1`。
 5. **CWD 依赖**：MFAA 以项目根为 CWD 启动子进程，main.py 再次强制 `chdir` 到项目根；管线内相对路径、模板图加载都依赖这一点，不要在 agent 里再改 CWD。
 6. **`$__mpe_code` 元数据**：pipeline JSON 里的 `$__mpe_*` 键是 MaaPipelineEditor 的画布数据，框架忽略，**不要删**（编辑器要用）；手写节点无需加。
 7. **Toolkit 不可用**：AgentServer 进程内没有 Toolkit（§9.1）；日志、截图保存由主进程侧 `config/maa_option.json` 控制。
@@ -395,7 +404,7 @@ class MyReco(CustomRecognition):
 13. **游戏加载期"截图超时+全黑"是环境现象，不是代码 bug**（2026-08-07 实证）：游戏重启/启动后的加载阶段（黑屏、不 Present 新帧）被连接时，FramePool 拿不到新帧会等满约 2 秒帧超时并返回残留黑帧（MFAA 日志报 `截图用时过长：2008ms(FramePool)`），还可能误触发 PseudoMinimizeHelper 施加伪最小化；游戏加载完成后自愈（同一窗口恢复 23ms）。遇到时先确认游戏是否已进大厅再排查代码。另：不要多开 MaaNikke 实例（含 dev/release 两份同时跑），会造成热键互斥锁与配置文件锁冲突。
 14. **识别子结果的 box 是 list 不是 Rect**（2026-08-15 实证）：`RecognitionDetail.filtered_results` / `all_results` / `best_result` 里的结果项（如 OCRResult）由绑定层 `ResultType(**raw_result)` 构造，dataclass 不做类型转换，JSON 原样透传——其 `box` 字段实为 list `[x,y,w,h]`，`.x/.y` 访问会炸 `AttributeError: 'list' object has no attribute 'x'`（在 ctypes 回调里变成 "Exception ignored" 静默吞栈）。取 box 用 `stagenum.py` 的 `_box_xywh()` 兼容写法（同时支持 list 与 Rect 对象）。
 15. **`run_task` 内层任务不发 `Tasker.Task.*` 事件**（2026-08-22 实证）：`context.run_task` 启动的子任务有独立 task_id，节点级事件（PipelineNode/Recognition/Action，含完整 details JSON）照常全部进原生日志，但**没有 `Tasker.Task.Starting/Succeeded` 包装**（仅外层 posted 任务有；实测 debug/maafw.log 里 task 200000001/200000003 有、内层 200000002 无）。MaaLogAnalyzer 按任务分段展示，内层节点事件归不进任何任务 → 任务视图看不到子任务节点。这是**上游未实现的行为而非版本锁定问题**：上游 issue [MaaXYZ/MaaFramework#900](https://github.com/MaaXYZ/MaaFramework/issues/900)（2025-11-30 起 open，无修复进展）；main 分支（>5.13.0-beta.2）`Context::run_task` 源码仍无 Tasker 通知（注释自述"context 的子任务没有 Pending 状态，直接就是 Running"）。且运行时原生库随 MFAA 发布，非 pip 侧可升——即便上游修好也要等 MFAA 更新内置框架。排查子任务：用 GUI 日志 `[Node]`/`[SubTask]` 行（齐全），或 MaaLogAnalyzer 的全文搜索视图（全文索引不受任务分段影响）。要任务视图完整识别，子流程须改为 GUI 任务列表顺序勾选执行（每个都是完整 Tasker 任务）。
-16. **AgentServer 进程内创建 Controller 必败**（2026-10-01 实证）：AgentServer 模式下 maafw 绑定的 `Library.framework()` 返回 MaaAgentServer stub 库（`maa/library.py` 的 `is_agent_server()` 分支），`MaaWin32ControllerCreate` 等控制器 API 在 stub 里未实现（原生报 "MaaAgentServer Not implement this API, Please use MaaFramework"），`Win32Controller(...)` 抛 `RuntimeError: Failed to create Win32 controller.`。需要绕开主控制器配置单独发输入时（如 esc action），用 ctypes 独立 `WinDLL` 加载真实 `MaaFramework.dll`（pip maafw 自带 `maa/bin/`，与 stub 是不同 DLL 文件、互不干扰；`os.add_dll_directory` 解析同目录依赖）直调 C API——签名镜像 `maa/controller.py` 的 `_set_api_properties`，参考 esc 的 `_load_framework_dll()`。
+16. **AgentServer 进程内创建 Controller 必败**（2026-10-01 实证）：AgentServer 模式下 maafw 绑定的 `Library.framework()` 返回 MaaAgentServer stub 库（`maa/library.py` 的 `is_agent_server()` 分支），`MaaWin32ControllerCreate` 等控制器 API 在 stub 里未实现（原生报 "MaaAgentServer Not implement this API, Please use MaaFramework"），`Win32Controller(...)` 抛 `RuntimeError: Failed to create Win32 controller.`。需要绕开主控制器配置单独发输入时（如 esc action），用 ctypes 独立 `WinDLL` 加载真实 `MaaFramework.dll` 直调 C API。v3.0.0 的内置 `maa/bin/` 只保留 AgentServer 必需的 3 个 DLL，因此 esc 回退加载 `runtimes/win-x64/native/MaaFramework.dll`；外部 Python 回滚环境仍可优先使用其 `maa/bin/`。`os.add_dll_directory` 用于解析同目录依赖，签名镜像 `maa/controller.py` 的 `_set_api_properties`。
 
 ## 14. 参考资料
 

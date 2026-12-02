@@ -3,73 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795011604023,
+            "lastSyncTime": 1796185853919,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\GoddessFall.json",
             "savedViewport": {
-                "x": 298,
-                "y": -784,
-                "zoom": 0.35
+                "x": -1883,
+                "y": -195,
+                "zoom": 0.92
             },
             "filename": "GoddessFall",
             "version": "v2.1.3"
-        }
-    },
-    "$__mpe_anchor_GoddessFall_intoevent_re_anchor_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7492,
-                "y": 1884
-            }
-        }
-    },
-    "$__mpe_anchor_GoddessFall_stagestart_anchor_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 6545,
-                "y": 850
-            }
-        }
-    },
-    "$__mpe_anchor_GoddessFallanchor_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7753,
-                "y": 405
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": -705,
-                "y": 1206
-            }
-        }
-    },
-    "$__mpe_external_claimpassreward_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 1734,
-                "y": 4154
-            }
-        }
-    },
-    "$__mpe_external_event_noteam_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 5672,
-                "y": 1945
-            }
-        }
-    },
-    "$__mpe_external_limitedeventshop_claim_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 2023,
-                "y": 2889
-            }
         }
     },
     "$__mpe_group_event11_GoddessFall": {
@@ -229,6 +173,62 @@
             ],
             "width": 400,
             "height": 300
+        }
+    },
+    "$__mpe_anchor_GoddessFall_intoevent_re_anchor_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7492,
+                "y": 1884
+            }
+        }
+    },
+    "$__mpe_anchor_GoddessFall_stagestart_anchor_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 6545,
+                "y": 850
+            }
+        }
+    },
+    "$__mpe_anchor_GoddessFallanchor_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7753,
+                "y": 405
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": -705,
+                "y": 1206
+            }
+        }
+    },
+    "$__mpe_external_claimpassreward_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1734,
+                "y": 4154
+            }
+        }
+    },
+    "$__mpe_external_event_noteam_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 5672,
+                "y": 1945
+            }
+        }
+    },
+    "$__mpe_external_limitedeventshop_claim_GoddessFall": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2023,
+                "y": 2889
+            }
         }
     },
     "GoddessFall": {
@@ -399,7 +399,6 @@
                 ],
                 "template": [
                     "limitedevent/GoddessFall/GoddessFall_story1_into.png",
-                    "limitedevent/GoddessFall/GoddessFall_hard_into.png",
                     "limitedevent/GoddessFall/GoddessFall_hard_into.png"
                 ],
                 "threshold": [
@@ -886,6 +885,9 @@
                     "确认"
                 ]
             }
+        },
+        "action": {
+            "type": "Click"
         },
         "$__mpe_code": {
             "position": {
@@ -1405,8 +1407,8 @@
                 ],
                 "template": [
                     "limitedevent/GoddessFall/GoddessFall_story1_replace.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_replace.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_hard_replace.png"
+                    "limitedevent/GoddessFall/GoddessFall_story2_repeat.png",
+                    "limitedevent/GoddessFall/GoddessFall_story2_hard_repeat.png"
                 ],
                 "green_mask": true,
                 "order_by": "Vertical",

@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795010853272,
+            "lastSyncTime": 1795823991724,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\arena.json",
             "savedViewport": {
-                "x": -2191,
-                "y": 545,
-                "zoom": 0.62
+                "x": -8845,
+                "y": 730,
+                "zoom": 1.21
             },
             "filename": "arena",
             "version": "v2.1.3"
@@ -437,7 +437,8 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "back.png"
+                    "back.png",
+                    "back2.png"
                 ]
             }
         },
@@ -496,11 +497,11 @@
                 ]
             }
         },
-        "pre_wait_freezes": 300000,
+        "pre_wait_freezes": 2000,
         "action": {
             "type": "Click"
         },
-        "timeout": 20000,
+        "timeout": 300000,
         "next": [
             "arenafight_end",
             "finishfight"
@@ -643,7 +644,7 @@
         "action": {
             "type": "Click"
         },
-        "timeout": 60000,
+        "timeout": 300000,
         "next": [
             "finishfight",
             "[JumpBack]finishfight_re"

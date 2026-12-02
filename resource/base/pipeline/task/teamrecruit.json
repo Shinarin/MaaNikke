@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1792101280224,
+            "lastSyncTime": 1795605329680,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\teamrecruit.json",
             "savedViewport": {
-                "x": -796,
-                "y": 666,
-                "zoom": 0.85
+                "x": -32,
+                "y": 489,
+                "zoom": 0.6
             },
             "filename": "teamrecruit",
-            "version": "v2.1.0"
+            "version": "v2.1.3"
         }
     },
     "$__mpe_external_backtohomepage_teamrecruit": {
@@ -105,15 +105,15 @@
         }
     },
     "dailyfreecruit": {
-        "max_hit": 2,
+        "max_hit": 4,
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    421,
-                    552,
-                    449,
-                    84
+                    318,
+                    544,
+                    663,
+                    90
                 ],
                 "expected": [
                     "每日免费1次",
@@ -130,8 +130,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1302,
-                "y": -583
+                "x": 1303,
+                "y": -642
             }
         }
     },
@@ -150,8 +150,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1601,
-                "y": -571
+                "x": 1596,
+                "y": -634
             }
         }
     },
@@ -393,8 +393,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1900,
-                "y": -574
+                "x": 1891,
+                "y": -641
             }
         }
     },

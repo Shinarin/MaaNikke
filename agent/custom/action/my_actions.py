@@ -1029,7 +1029,7 @@ class Esc(CustomAction):
     实现要点：AgentServer 进程内 maafw 绑定被路由到 stub 库，控制器创建等
     API 未实现（MaaAgentServerNotImpl），直接用绑定的 Win32Controller 会抛
     "Failed to create Win32 controller."。因此用 ctypes 独立加载真正的
-    MaaFramework.dll（pip maafw 自带，与绑定的 stub 库互不干扰）直调 C API。
+    MaaFramework.dll（项目 runtimes 原生库，与绑定的 stub 库互不干扰）直调 C API。
 
     失败处理：找不到游戏窗口 / 框架库加载失败 / 控制器创建、连接或按键失败
     → 返回 False（节点走 timeout/on_error）。日志前缀 [esc]。

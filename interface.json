@@ -2,7 +2,7 @@
   "interface_version": 2,
   "custom_title": "MaaNikke",
   "name": "MaaNikke",
-  "version": "2.4.2",
+  "version": "3.0.0",
   "url": "https://github.com/Shinarin/MaaNikke",
 
 
@@ -33,7 +33,7 @@
     }
   ],
   "agent": {
-      "child_exec": "python",
+      "child_exec": "python/python.exe",
       "child_args": [
         "-u",
         "./agent/main.py"
@@ -199,6 +199,15 @@
     {
       "name": "限时活动(GoddessFall)",
       "entry": "GoddessFall",
+      "default_check": true,
+      "description": "商店兑换暂定：专票、普票、红眼盒子2h、红眼",
+      "option":[
+        "选择需要兑换的道具"
+      ]
+    },
+    {
+      "name": "限时活动(CoinsInRush)",
+      "entry": "CoinsInRush",
       "default_check": true,
       "description": "商店兑换暂定：专票、普票、红眼盒子2h、红眼",
       "option":[

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "agent_protocol": 8,
+  "gui_maafw_series": "5.14",
+  "python": {
+    "version": "3.14.7",
+    "filename": "python-3.14.7-embed-amd64.zip",
+    "url": "https://www.python.org/ftp/python/3.14.7/python-3.14.7-embed-amd64.zip",
+    "sha256": "d297e5ff019966817ad8502465176139f2d3d840fa4ed84b13bed399a6ab1f15"
+  },
+  "wheels": [
+    {
+      "name": "maafw",
+      "version": "5.14.3",
+      "filename": "maafw-5.14.3-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/63/13/139f635742beb6ae8fc63c9975c0de414905af2022d1174f59e054bf261d/maafw-5.14.3-py3-none-win_amd64.whl",
+      "sha256": "5fcd48d85b2110150f19848da777564abe64e4ca64966704cb8dec948d243ce5"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.3",
+      "filename": "numpy-2.5.3-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/a4/73/d2c08231e4fde7e415501fd02c715d96e98599b2d8384445933944152984/numpy-2.5.3-cp314-cp314-win_amd64.whl",
+      "sha256": "2c25dfa72943e4336ddb6b0ee4277b47a0c85bede0807530ec68103bf58e2c10"
+    },
+    {
+      "name": "Pillow",
+      "version": "12.3.0",
+      "filename": "pillow-12.3.0-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/f1/e0/492879f69d94f91f60fc8cd05ba03650e9520afebb2fb7aa12777d7c7f38/pillow-12.3.0-cp314-cp314-win_amd64.whl",
+      "sha256": "fdafc9cce40277e0f7a0feabce0ee50dd2fa1800f3b38015e51296b5e814048d"
+    },
+    {
+      "name": "StrEnum",
+      "version": "0.4.15",
+      "filename": "StrEnum-0.4.15-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/81/69/297302c5f5f59c862faa31e6cb9a4cd74721cd1e052b38e464c5b402df8b/StrEnum-0.4.15-py3-none-any.whl",
+      "sha256": "a30cda4af7cc6b5bf52c8055bc4bf4b2b6b14a93b574626da33df53cf7740659"
+    }
+  ],
+  "agent_native_dlls": [
+    "MaaAgentServer.dll",
+    "MaaUtils.dll",
+    "opencv_world4_maa.dll"
+  ]
+}

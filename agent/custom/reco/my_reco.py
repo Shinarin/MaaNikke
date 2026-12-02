@@ -32,7 +32,7 @@ except ImportError:
 # 自动旋转文字识别器（RotatedOCR）
 # =====================================================================
 # 流程: 裁剪 ROI → 0°/±3°/±6°/... 交替旋转 → 上采样放大 → 锐化 → OCR
-# 依赖: numpy + Pillow（启动时自动安装）
+# 依赖: numpy + Pillow（v3.0.0 起随完整包内置）
 
 
 @AgentServer.custom_recognition("RotatedOCR")
@@ -150,7 +150,7 @@ class RotatedOCR(CustomRecognition):
 def _rotate_image(img: np.ndarray, angle: float) -> np.ndarray:
     """以图像中心旋转，画布自动扩大保留完整内容，黑边填充。"""
     if _PILImage is None:
-        raise ImportError("RotatedOCR 需要 Pillow，请执行: pip install Pillow")
+        raise ImportError("RotatedOCR 需要 Pillow；v3.0.0 起请重新下载完整安装包")
     mode = "L" if img.ndim == 2 else "RGB"
     pil = _PILImage.fromarray(img, mode=mode)
     rotated = pil.rotate(angle, expand=True, fillcolor=0 if mode == "L" else (0, 0, 0))
@@ -167,7 +167,7 @@ def _enhance_image(img: np.ndarray, scale: int = 2, sharpen_strength: float = 1.
         sharpen_strength: 锐化强度，0=关闭
     """
     if _PILImage is None:
-        raise ImportError("RotatedOCR 需要 Pillow，请执行: pip install Pillow")
+        raise ImportError("RotatedOCR 需要 Pillow；v3.0.0 起请重新下载完整安装包")
 
     pil = _PILImage.fromarray(img)
 

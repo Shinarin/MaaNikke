@@ -9,6 +9,7 @@
   main.py → bootstrap.py(路径初始化) → agent_runtime.run_agent() → AgentServer 生命周期
 """
 
+import os
 import sys
 import traceback
 
@@ -28,13 +29,22 @@ def run_agent(project_root_dir: str, socket_id: str):
     # ================================================================
     try:
         from maa.agent.agent_server import AgentServer
+        from maa.library import Library
         import custom
-    except ImportError as e:
-        # 模块导入失败 —— 通常是因为 maafw 未安装或 custom 目录结构错误
-        print(f"[maanikke] 导入模块失败: {e}", file=sys.stderr)
-        print("[maanikke] 请检查 maafw 是否安装: pip install maafw", file=sys.stderr)
+    except (ImportError, OSError) as e:
+        print(f"[maanikke] 导入模块或加载原生库失败: {e}", file=sys.stderr)
+        print("[maanikke] v3.0.0 起请重新下载完整安装包；不要只替换三件套或另装系统 Python 依赖", file=sys.stderr)
         traceback.print_exc()
         sys.exit(1)
+
+    embedded_home = os.path.join(project_root_dir, "python")
+    if os.path.normcase(os.path.dirname(sys.executable)) == os.path.normcase(embedded_home):
+        expected_lib = os.path.join(embedded_home, "Lib", "site-packages", "maa", "bin", "MaaAgentServer.dll")
+        actual_lib = str(Library.agent_server_libpath or "")
+        if os.path.normcase(actual_lib) != os.path.normcase(expected_lib):
+            print(f"[maanikke] ❌ AgentServer 原生库路径越界: {actual_lib}；请重新下载完整安装包", file=sys.stderr)
+            sys.exit(1)
+        print(f"[maanikke] AgentServer 原生库: {actual_lib}")
 
     custom.register_all()
     print("[maanikke] custom 模块注册完成")
@@ -50,10 +60,9 @@ def run_agent(project_root_dir: str, socket_id: str):
         if not AgentServer.start_up(socket_id):
             print("[maanikke] AgentServer.start_up() 失败！与主进程 IPC 握手未成功", file=sys.stderr)
             print("[maanikke] 可能原因: socket_id 与主进程不匹配、socket 被占用，"
-                  "或已装 maafw 版本与 GUI 不兼容（建议 5.10.2）", file=sys.stderr)
+                  "或内置 Agent 协议与 GUI 不兼容；请使用同版本完整安装包", file=sys.stderr)
             sys.exit(1)
         print("[maanikke] ===== Agent 就绪，已连接主进程 =====", flush=True)
-        print("[maanikke] Agent 加载完成，已连接主进程，等待任务调度...", file=sys.stderr, flush=True)
         AgentServer.join()  # ★ 阻塞点 —— 此处等待主进程所有任务完成
         AgentServer.shut_down()
         print("[maanikke] AgentServer 已关闭")

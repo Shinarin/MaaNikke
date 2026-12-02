@@ -9,15 +9,15 @@
 **MaaNikke** 是《胜利女神：NIKKE》（国服桌面端）的每日任务自动化工具，GPL-3.0，仅供学习交流。
 仓库：https://github.com/Shinarin/MaaNikke
 
-四个组成部分：
+五个组成部分：
 
-- **GUI 壳**：MFAAvalonia（MFAA v2.13.0，Avalonia/.NET 10），即根目录 `MaaNikke.exe`；本项目不改其源码。
-- **决策引擎**：MaaFramework 原生库 **v5.12.2（锁定）**，`runtimes/win-x64/native` + `libs/`。
+- **GUI 壳**：MFAAvalonia（本地 MFAA v2.16.2，Avalonia/.NET 10），即根目录 `MaaNikke.exe`；本项目不改其源码。
+- **决策引擎**：MaaFramework 原生库 **v5.14.3 / Agent 协议 8**，`runtimes/win-x64/native` + `libs/`，由 `tools/mfaruntime/` 按官方 MFAA 2.16.6 包锁定更新。
 - **业务主体**：Pipeline JSON，`resource/base/pipeline/`，21 个日常任务的声明式节点图。
 - **自定义扩展**：Python Agent（`agent/`），custom action/reco/sink 经 IPC 被主进程调用。
+- **内置运行时**：`python/`，由 `tools/pyruntime/build_python_runtime.py` 按锁文件生成，不入 Git。
 
-版本基线：Python ≥ 3.10；pip 包 `maafw==5.12.2`（已装任意 5.x 则复用）；Pillow 任意近期版本。
-资源版本号以 `interface.json` 的 `version` 字段为准（文档不写死）。
+v3.0.0 起完整包内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow、StrEnum；Agent 不依赖系统 Python/pip，MFAA 与 MPE 均使用协议 8。更新必须重新下载完整包，具体资源版本以 `interface.json` 的 `version` 字段为准。
 
 ## 2. 目录结构速览
 
@@ -26,11 +26,14 @@ MaaNikke_dev/
 ├── interface.json      # ★ 项目总线：controller/resource/task/option/agent 声明
 ├── MaaNikke.exe        # MFAA GUI（用户入口）
 ├── agent/              # ★ Python Agent 子进程（main.py 入口；custom/ 写业务扩展）
+├── python/             # 构建生成的内置运行时（发行包必需，不入 Git）
+├── tools/pyruntime/    # Python 运行时锁文件、构建脚本、单测与验收脚本
+├── tools/mfaruntime/   # MFAA 官方组件锁、选择性更新、备份回滚与单测
 ├── resource/base/      # 资源包：pipeline/（节点 JSON）、image/（模板图）、model/（OCR 模型）
 ├── config/             # MFAA 全局/实例配置 + maa_option.json（调试开关）
 ├── logs/               # GUI 日志（log-*.log）、maafw 原生日志、vision/ 识别截图
 ├── debug/              # MaaFramework debug 输出
-└── libs/, runtimes/, maafw/  # 原生库与运行时（勿动）
+└── libs/, runtimes/, maafw/  # 原生库与运行时（由 tools/mfaruntime 成套更新，勿手工混配）
 ```
 
 ## 3. 按需读取规则（改什么，读什么）
@@ -39,7 +42,7 @@ MaaNikke_dev/
 |---|---|
 | 修改/新增 pipeline 节点 | DEVELOPMENT.md §5（节点协议）；pipeline-guide skill；批量改名/活动派生用 pipeline-task-rename skill（另读 §13 第 11/12 条） |
 | 新增/修改 custom action/reco/sink | DEVELOPMENT.md §9（API 模板）、§8.3（注册机制）、§11（开发流程）；现有组件清单见 §10 |
-| 排查 agent 启动/依赖/参数问题 | DEVELOPMENT.md §8.1（启动链路）、§6.3（argv/环境变量真相）、§6.4（生命周期） |
+| 排查 agent 启动/依赖/参数问题 | DEVELOPMENT.md §8.1（启动链路）、§6.3（argv/环境变量真相）、§6.4（生命周期）；内置包构建读 `tools/pyruntime/runtime-lock.json` 与构建脚本 |
 | 排查截图/识别/点击问题 | DEVELOPMENT.md §12（日志位置）、§13（坑点）；先排除 §13 第 13 条的环境现象 |
 | 理解 option 合并/任务调度/override | DEVELOPMENT.md §7（MFAA 要点）、§5（核心概念） |
 | 发版（push + Release） | `.kimi-code/skills/maanikke-release/SKILL.md`，严格按流程，不要自由发挥 |
@@ -50,7 +53,7 @@ MaaNikke_dev/
 1. agent 子进程 argv 只有 `[脚本路径, socket_id]`；实例信息走 `MFA_INSTANCE_*` / `PI_*` 环境变量。
 2. custom param 到 Python 是 JSON 字符串，必须过 `parse_params`，直接当 dict 用会炸。
 3. pipeline 里 `custom_action_param` 直接写对象，不要写转义字符串（多一个逗号即非法 JSON）。
-4. `maafw==5.12.2` 锁定，与 GUI 原生库对齐；5.13+ 把 agent IPC 协议升到 8，与 5.12.x 主进程（协议 7）握手必失败（2026-09-27 实证），main.py 目前对 5.13+ 仅警告不拦截；升 5.13+ 或 6.x 前必须重新评估。
+4. v3.0.0 起 `python/` 随完整包内置，版本与哈希由 `tools/pyruntime/runtime-lock.json` 锁定；内置模式严格校验清单、协议 8 / GUI 5.14 基线和全部依赖版本，并清除外部 `MAAFW_BINARY_PATH`、核验 AgentServer DLL 路径。外部 Python 回滚只接受协议 8 的 5.13~5.16；MFAA 原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.16.6 / MaaFramework 5.14.3，升级前必须同步重评并重建两侧运行时。`python/` 不入 Git。
 5. CWD 必须是项目根（截图/模板/相对路径都依赖），agent 里不要再 chdir。
 6. pipeline JSON 里的 `$__mpe_*` 键是 MPE 编辑器画布数据，框架忽略，**不要删**。
 7. AgentServer 进程内 Toolkit 不可用；创建 Controller 也不可用（绑定被路由到 stub 库，须 ctypes 直载真实 MaaFramework.dll，参考 esc action）；日志/截图保存由主进程侧 `config/maa_option.json` 控制。
