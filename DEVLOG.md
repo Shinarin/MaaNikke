@@ -16,6 +16,15 @@
 
 ---
 
+## v3.0.1 - 2026-12-07
+
+- 2026-12-07 [优化] interface 任务名由「联盟突袭beta」改为「联盟突袭」（涉及：interface.json）
+- 2026-12-07 [优化] 联盟突袭调整挑战与队伍切换流程，补充剩余次数、活动结束/未开放及战斗状态识别，更新 Boss 选择与奖励领取分支（涉及：resource/base/pipeline/task/lianmengtuxi.json）
+- 2026-12-07 [优化] CoinsInRush 与 GoddessFall 快速战斗点击后增加 post_wait_freezes 1000（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/pipeline/task/limitedevent/GoddessFall.json）
+- 2026-12-07 [优化] 招募结果返回主页节点增加左上角 OCR 识别范围（涉及：resource/base/pipeline/task/backtohomepage.json）
+
+---
+
 ## v3.0.0 - 2026-12-02
 
 - 2026-12-02 [优化] 竞技场退出增加 back2 返回模板；finishfight 等待冻结由 300000 调整为 2000、timeout 由 20000 调整为 300000，intoarenafight timeout 由 60000 调整为 300000（涉及：resource/base/pipeline/task/arena.json）

@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796186768999,
+            "lastSyncTime": 1796567608137,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\CoinsInRush.json",
             "savedViewport": {
-                "x": -181,
-                "y": -1462,
-                "zoom": 0.8
+                "x": -3606,
+                "y": -401,
+                "zoom": 0.99
             },
             "filename": "CoinsInRush",
             "version": "v2.1.3"
@@ -2168,6 +2168,7 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 1000,
         "next": [
             "CoinsInRush_noquickfight",
             "CoinsInRush_quickfightmax",

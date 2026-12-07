@@ -2,7 +2,7 @@
   "interface_version": 2,
   "custom_title": "MaaNikke",
   "name": "MaaNikke",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "url": "https://github.com/Shinarin/MaaNikke",
 
 
@@ -185,7 +185,7 @@
       "description": "如题"
     },
     {
-      "name": "联盟突袭beta",
+      "name": "联盟突袭",
       "entry": "lianmengtuxi",
       "default_check": false,
       "description": "不稳定，可选可不选，出错了也不影响每日"

@@ -3,54 +3,43 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1781343947453,
+            "lastSyncTime": 1796644024276,
             "isModifiedExternally": false,
+            "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\lianmengtuxi.json",
             "savedViewport": {
-                "x": -7,
-                "y": 307,
-                "zoom": 0.57
+                "x": 700,
+                "y": 401,
+                "zoom": 0.44
             },
             "filename": "lianmengtuxi",
-            "version": "v1.6.1"
-        }
-    },
-    "$__mpe_external_backtohomepage_lianmengtuxi": {
-        "$__mpe_code": {
-            "position": {
-                "x": 851,
-                "y": 594
-            }
-        }
-    },
-    "$__mpe_external_isfighting_lianmengtuxi": {
-        "$__mpe_code": {
-            "position": {
-                "x": 1613,
-                "y": -144
-            }
+            "version": "v2.1.3"
         }
     },
     "$__mpe_group_分组_lianmengtuxi": {
         "$__mpe_code": {
             "position": {
-                "x": 1836,
-                "y": 95
+                "x": 2369,
+                "y": 260
             },
             "color": "blue",
             "childrenLabels": [
-                "lianmengzhan_cantfight0",
-                "lianmengzhan_cantfight1",
                 "lianmengzhan_team2",
                 "lianmengzhan_team3",
                 "lianmengzhan_team4",
                 "lianmengzhan_team5",
-                "lianmengzhan_cantfight2",
-                "lianmengzhan_cantfight3",
-                "lianmengzhan_cantfight4"
+                "liangmengzhan_fight_anchor"
             ],
             "width": 798,
             "height": 1216
+        }
+    },
+    "$__mpe_external_backtohomepage_lianmengtuxi": {
+        "$__mpe_code": {
+            "position": {
+                "x": 928,
+                "y": 818
+            }
         }
     },
     "checklianmeng": {
@@ -97,8 +86,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 233,
-                "y": -469
+                "x": 234,
+                "y": -595
             }
         }
     },
@@ -108,11 +97,11 @@
             "param": {
                 "template": [
                     "lianmengzhan/lianmengzhannoopen.png"
+                ],
+                "threshold": [
+                    0.85
                 ]
             }
-        },
-        "action": {
-            "type": "Click"
         },
         "next": [
             "backtohomepage"
@@ -167,8 +156,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1078,
-                "y": -900
+                "x": 1129,
+                "y": -833
             }
         }
     },
@@ -252,25 +241,27 @@
         "post_wait_freezes": 2000,
         "next": [
             "lianmengtuxihaveend",
+            "lianmengtuxihave_notimes",
             "[JumpBack]tuxirewards",
             "lianmengzhan_chooseboss"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 532,
-                "y": -195
+                "x": 541,
+                "y": -209
             }
         }
     },
     "liangmengzhan_fight": {
+        "max_hit": 100,
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    651,
-                    645,
-                    197,
-                    71
+                    620,
+                    608,
+                    243,
+                    111
                 ],
                 "expected": [
                     "进入战斗"
@@ -280,17 +271,20 @@
         "action": {
             "type": "Click"
         },
+        "anchor": "liangmengzhan_fight_anchor",
+        "timeout": 180000,
         "next": [
             "liangmengzhan_nofighttimes",
-            "lianmengzhan_cantfight1",
+            "lianmengzhan_cantfight",
             "liangmengzhan_havenotopen",
             "liangmengzhan_fightfinish",
-            "[JumpBack]isfighting"
+            "[JumpBack]liangmengzhan_checkfight",
+            "liangmengzhan_fight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1240,
-                "y": -178
+                "x": 1671,
+                "y": -198
             }
         }
     },
@@ -317,17 +311,17 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1608,
-                "y": -656
+                "x": 1927,
+                "y": -680
             }
         }
     },
-    "liangmengzhan_nofighttimes": {
+    "liangmengzhan_havenotopen": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "expected": [
-                    "已超过"
+                    "预计开始"
                 ]
             }
         },
@@ -336,8 +330,27 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1610,
-                "y": -385
+                "x": 2059,
+                "y": 147
+            }
+        }
+    },
+    "liangmengzhan_nofighttimes": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "已结束"
+                ]
+            }
+        },
+        "next": [
+            "backtohomepage"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2041,
+                "y": -375
             }
         }
     },
@@ -345,13 +358,13 @@
         "next": [
             "checklianmeng",
             "[JumpBack]intolianmeng",
-            "[JumpBack]backtohomepage",
-            "[JumpBack]intolianmeng2"
+            "[JumpBack]intolianmeng2",
+            "[JumpBack]backtohomepage"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -369,
-                "y": -167
+                "x": -722,
+                "y": -178
             }
         }
     },
@@ -376,75 +389,57 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 867,
-                "y": -448
-            }
-        }
-    },
-    "lianmengzhan_cantfight0": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    516,
-                    341,
-                    248,
-                    39
-                ],
-                "roi_offset": [
-                    -52,
-                    200,
-                    105,
-                    -11
-                ],
-                "expected": [
-                    "无法"
-                ]
-            }
-        },
-        "inverse": true,
-        "next": [
-            "liangmengzhan_fight"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2409,
-                "y": 143
-            }
-        }
-    },
-    "lianmengzhan_cantfight1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    516,
-                    341,
-                    248,
-                    39
-                ],
-                "roi_offset": [
-                    -52,
-                    200,
-                    105,
-                    -11
-                ],
-                "expected": [
-                    "无法"
-                ]
-            }
-        },
-        "next": [
-            "lianmengzhan_team2"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1866,
+                "x": 865,
                 "y": 147
             }
         }
     },
+    "lianmengzhan_cantfight": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    466,
+                    534,
+                    351,
+                    37
+                ],
+                "expected": [
+                    "无法"
+                ]
+            }
+        },
+        "next": [
+            "lianmengzhan_team2",
+            "lianmengzhan_team3",
+            "lianmengzhan_team4",
+            "lianmengzhan_team5"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1951,
+                "y": 405
+            }
+        }
+    },
     "lianmengzhan_chooseboss": {
+        "max_hit": 100,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    448,
+                    45,
+                    384,
+                    247
+                ],
+                "expected": [
+                    "联盟突袭-困难难度",
+                    "每日游戏次数",
+                    "联盟突袭"
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
@@ -458,33 +453,17 @@
         },
         "post_wait_freezes": 1000,
         "next": [
+            "lianmengzhan_claimrewards",
+            "[JumpBack]tuxirewards",
+            "otherbutton",
             "liangmengzhan_fight",
-            "[JumpBack]lianmengzhan_claimrewards",
-            "[JumpBack]otherbutton"
+            "lianmengtuxihaveend",
+            "lianmengzhan_chooseboss"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 877,
-                "y": -184
-            }
-        }
-    },
-    "lianmengzhan_chooseboss2": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    571,
-                    495,
-                    147,
-                    40
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 1431,
-                "y": 356
+                "x": 869,
+                "y": -285
             }
         }
     },
@@ -492,6 +471,12 @@
         "recognition": {
             "type": "OCR",
             "param": {
+                "roi": [
+                    271,
+                    297,
+                    758,
+                    304
+                ],
                 "expected": [
                     "确认",
                     "确定",
@@ -507,16 +492,17 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "lianmengzhan_chooseboss2"
+            "lianmengzhan_chooseboss"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1119,
-                "y": 385
+                "x": 1186,
+                "y": -601
             }
         }
     },
     "lianmengzhan_team2": {
+        "max_hit": 1,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -535,17 +521,17 @@
             "type": "Click"
         },
         "next": [
-            "lianmengzhan_cantfight2",
-            "lianmengzhan_cantfight0"
+            "[Anchor]liangmengzhan_fight_anchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2125,
-                "y": 292
+                "x": 2443,
+                "y": 304
             }
         }
     },
     "lianmengzhan_team3": {
+        "max_hit": 1,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -564,17 +550,17 @@
             "type": "Click"
         },
         "next": [
-            "lianmengzhan_cantfight3",
-            "lianmengzhan_cantfight0"
+            "[Anchor]liangmengzhan_fight_anchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2131,
-                "y": 579
+                "x": 2449,
+                "y": 604
             }
         }
     },
     "lianmengzhan_team4": {
+        "max_hit": 1,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -593,17 +579,17 @@
             "type": "Click"
         },
         "next": [
-            "lianmengzhan_cantfight4",
-            "lianmengzhan_cantfight0"
+            "[Anchor]liangmengzhan_fight_anchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2131,
-                "y": 814
+                "x": 2449,
+                "y": 898
             }
         }
     },
     "lianmengzhan_team5": {
+        "max_hit": 1,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -622,36 +608,49 @@
             "type": "Click"
         },
         "next": [
-            "lianmengzhan_cantfight0",
-            "backtohomepage"
+            "[Anchor]liangmengzhan_fight_anchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2136,
-                "y": 1068
+                "x": 2451,
+                "y": 1187
             }
         }
     },
     "otherbutton": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    353,
+                    189,
+                    574,
+                    381
+                ],
+                "expected": [
+                    "已完成"
+                ]
+            }
+        },
         "action": {
             "type": "Click",
             "param": {
                 "target": [
-                    748,
-                    357,
-                    114,
-                    163
+                    1061,
+                    544,
+                    68,
+                    56
                 ]
             }
         },
         "post_wait_freezes": 500,
         "next": [
-            "lianmengzhan_chooseboss2"
+            "lianmengzhan_chooseboss"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1138,
-                "y": 107
+                "x": 1202,
+                "y": 45
             }
         }
     },
@@ -670,33 +669,28 @@
                 ]
             }
         },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    552,
-                    644,
-                    176,
-                    51
-                ]
-            }
-        },
         "next": [
             "claimtuxirewards"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 784,
-                "y": -927
+                "x": 851,
+                "y": -846
             }
         }
     },
-    "liangmengzhan_havenotopen": {
+    "lianmengtuxihave_notimes": {
         "recognition": {
             "type": "OCR",
             "param": {
+                "roi": [
+                    575,
+                    177,
+                    127,
+                    65
+                ],
                 "expected": [
-                    "预计开始"
+                    "0/3"
                 ]
             }
         },
@@ -705,101 +699,40 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1544,
-                "y": 72
+                "x": 869,
+                "y": 378
             }
         }
     },
-    "lianmengzhan_cantfight2": {
+    "liangmengzhan_checkfight": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    516,
-                    341,
-                    248,
-                    39
+                    0,
+                    0,
+                    93,
+                    58
                 ],
-                "roi_offset": [
-                    -52,
-                    200,
-                    105,
-                    -11
+                "template": [
+                    "fighting.png",
+                    "fighting_gb.png"
                 ],
-                "expected": [
-                    "无法"
-                ]
+                "green_mask": true
             }
         },
-        "next": [
-            "lianmengzhan_team3"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 1863,
-                "y": 438
+                "x": 2047,
+                "y": -166
             }
         }
     },
-    "lianmengzhan_cantfight3": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    516,
-                    341,
-                    248,
-                    39
-                ],
-                "roi_offset": [
-                    -52,
-                    200,
-                    105,
-                    -11
-                ],
-                "expected": [
-                    "无法"
-                ]
-            }
-        },
-        "next": [
-            "lianmengzhan_team4"
-        ],
+    "$__mpe_anchor_liangmengzhan_fight_anchor_lianmengtuxi": {
         "$__mpe_code": {
             "position": {
-                "x": 1856,
-                "y": 681
-            }
-        }
-    },
-    "lianmengzhan_cantfight4": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    516,
-                    341,
-                    248,
-                    39
-                ],
-                "roi_offset": [
-                    -52,
-                    200,
-                    105,
-                    -11
-                ],
-                "expected": [
-                    "无法"
-                ]
-            }
-        },
-        "next": [
-            "lianmengzhan_team5"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1857,
-                "y": 951
+                "x": 2895,
+                "y": 369
             }
         }
     }
