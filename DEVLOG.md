@@ -16,6 +16,13 @@
 
 ---
 
+## v3.0.2 - 2026-12-09
+
+- 2026-12-09 [优化] CoinsInRush 更新 Story 2 进入与重复关卡模板图，入口模板由 Hard 改为 Story 2；快速战斗增加关卡信息确认节点并调整等待（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_into.png、resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_repeat.png）
+- 2026-12-09 [优化] 咨询送礼完成状态补充「最高等级」「彼此的」OCR 识别，送礼后 post_wait_freezes 由 500 调整为 0（涉及：resource/base/pipeline/task/inquiryandgift.json）
+
+---
+
 ## v3.0.1 - 2026-12-07
 
 - 2026-12-07 [优化] interface 任务名由「联盟突袭beta」改为「联盟突袭」（涉及：interface.json）

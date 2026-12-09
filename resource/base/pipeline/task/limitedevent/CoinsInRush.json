@@ -3,72 +3,41 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796567608137,
+            "lastSyncTime": 1796817035414,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\CoinsInRush.json",
             "savedViewport": {
-                "x": -3606,
-                "y": -401,
-                "zoom": 0.99
+                "x": -550,
+                "y": -1597,
+                "zoom": 0.76
             },
             "filename": "CoinsInRush",
             "version": "v2.1.3"
         }
     },
-    "$__mpe_anchor_CoinsInRush_intoevent_re_anchor_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7492,
-                "y": 1884
+    "CoinsInRush_startquickfight_re": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    651,
+                    343,
+                    215,
+                    132
+                ],
+                "expected": [
+                    "关卡信息"
+                ]
             }
-        }
-    },
-    "$__mpe_anchor_CoinsInRush_stagestart_anchor_CoinsInRush": {
+        },
+        "next": [
+            "CoinsInRush_startquickfight"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 6545,
-                "y": 850
-            }
-        }
-    },
-    "$__mpe_anchor_CoinsInRushanchor_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7753,
-                "y": 405
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": -705,
-                "y": 1206
-            }
-        }
-    },
-    "$__mpe_external_claimpassreward_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": 1734,
-                "y": 4154
-            }
-        }
-    },
-    "$__mpe_external_event_noteam_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": 5672,
-                "y": 1945
-            }
-        }
-    },
-    "$__mpe_external_limitedeventshop_claim_CoinsInRush": {
-        "$__mpe_code": {
-            "position": {
-                "x": 2023,
-                "y": 2889
+                "x": 4216,
+                "y": 419
             }
         }
     },
@@ -229,6 +198,62 @@
             ],
             "width": 400,
             "height": 300
+        }
+    },
+    "$__mpe_anchor_CoinsInRush_intoevent_re_anchor_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7492,
+                "y": 1884
+            }
+        }
+    },
+    "$__mpe_anchor_CoinsInRush_stagestart_anchor_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 6545,
+                "y": 850
+            }
+        }
+    },
+    "$__mpe_anchor_CoinsInRushanchor_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7753,
+                "y": 405
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": -705,
+                "y": 1206
+            }
+        }
+    },
+    "$__mpe_external_claimpassreward_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1734,
+                "y": 4154
+            }
+        }
+    },
+    "$__mpe_external_event_noteam_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 5672,
+                "y": 1945
+            }
+        }
+    },
+    "$__mpe_external_limitedeventshop_claim_CoinsInRush": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2023,
+                "y": 2889
+            }
         }
     },
     "CoinsInRush": {
@@ -399,7 +424,7 @@
                 ],
                 "template": [
                     "limitedevent/CoinsInRush/CoinsInRush_story1_into.png",
-                    "limitedevent/CoinsInRush/CoinsInRush_hard_into.png"
+                    "limitedevent/CoinsInRush/CoinsInRush_story2_into.png"
                 ],
                 "threshold": [
                     0.85
@@ -1579,7 +1604,7 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5033,
+                "x": 5005,
                 "y": 962
             }
         }
@@ -1860,8 +1885,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4236,
-                "y": 1045
+                "x": 4240,
+                "y": 1123
             }
         }
     },
@@ -1936,8 +1961,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4549,
-                "y": 813
+                "x": 4586,
+                "y": 814
             }
         }
     },
@@ -1992,8 +2017,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4714,
-                "y": 225
+                "x": 4590,
+                "y": 228
             }
         }
     },
@@ -2168,12 +2193,12 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 1000,
+        "post_wait_freezes": 0,
         "next": [
             "CoinsInRush_noquickfight",
             "CoinsInRush_quickfightmax",
             "CoinsInRush_nochance2",
-            "CoinsInRush_startquickfight"
+            "CoinsInRush_startquickfight_re"
         ],
         "$__mpe_code": {
             "position": {
