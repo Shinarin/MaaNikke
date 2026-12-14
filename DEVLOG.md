@@ -16,6 +16,23 @@
 
 ---
 
+## v3.0.3 - 2026-12-14
+
+- 2026-12-14 [优化] CoinsInRush 更新 Story 2 进入关卡模板图（涉及：resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_into.png）
+- 2026-12-14 [优化] CoinsInRush 与 GoddessFall 移除活动入口的 checkintoeventreturn ResetCount 自定义动作（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/pipeline/task/limitedevent/GoddessFall.json）
+- 2026-12-14 [优化] 联盟突袭 intoraid 节点 post_wait_freezes 由 2000 调整为 0（涉及：resource/base/pipeline/task/lianmengtuxi.json）
+- 2026-12-14 [优化] 团队招募 confirmrecruit 节点新增 backtohomepage 返回分支，并增加 post_wait_freezes 1000（涉及：resource/base/pipeline/task/teamrecruit.json）
+
+- 2026-12-13 [调查] 用户注销并用账户密码重新登录后子会话仍以 RDP 516 断开；只读系统检查确认 Windows 10 Home China、无 3389 RDP 监听，结合微软宿主版本要求定位为家庭版 RDP 宿主条件不满足，不再建议反复注销，未修改系统设置或安装绕过工具（涉及：C:\other\MaaNikke_MXU_simulation/reports、README.md、DEVLOG.md）
+- 2026-12-13 [优化] MXU 仿真外壳升级至 2.13.0-beta.3 并配置 Win32ChildSession，esc 改用绑定控制器、自动入口不再操作主会话游戏；同步两份活动 Pipeline 和模板图，新增子会话隔离及配置保留测试。真实子会话在 Windows RDP 自动登录阶段断开，后台截图/输入验收仍待系统登录条件处理（涉及：C:\other\MaaNikke_MXU_simulation、DEVLOG.md）
+- 2026-12-13 [优化] 将 MXU 迁移仿真整体移至同级独立目录 C:\other\MaaNikke_MXU_simulation，修正验证工具源项目定位并重定位 26 处 MPE filePath，避免 MPE 混扫或引用正式 Pipeline；保持仿真业务快照及正式业务文件不变（涉及：C:\other\MaaNikke_MXU_simulation、DEVLOG.md）
+- 2026-12-10 [调查] 核验正式/仿真 Agent 协议 8/9 与原生库版本，同版本握手、16/6 注册及自定义动作/识别实测通过，双向混连按预期拒绝；另发现仿真 esc 真实框架 DLL 路径缺口，单独记录待迁移前处理（涉及：mxu_migration_simulation/reports/agent-protocol-validation.json、DEVLOG.md）
+- 2026-12-10 [优化] MXU 仿真迁至项目根独立忽略目录，增加写入前预检、当前启动日志、运行时注册数、Agent 声明及引用闭包验证，修复独立审查发现的假通过盲点（涉及：mxu_migration_simulation/、DEVLOG.md）
+- 2026-12-10 [优化] 更新项目内 Everything-Maa 至 0.2.0（13 个 Skill 及 MCP），并在本地仿真中按 MAAEND 风格拆分 tasks/import 与共享 resource，保持任务、节点、图片及 Custom 业务语义不变，完成全量验证（涉及：.kimi-code/、mxu_migration_simulation/、docs/superpowers/、DEVLOG.md）
+- 2026-12-10 [新增] 新建本地忽略的 MXU 迁移仿真，完成资源引用精简及 MaaFramework 6.1 Beta、Agent 协议 9、maa-tools 与解压版 MXU 启动验证（涉及：mxu_migration_simulation/、DEVLOG.md）
+
+---
+
 ## v3.0.2 - 2026-12-09
 
 - 2026-12-09 [优化] CoinsInRush 更新 Story 2 进入与重复关卡模板图，入口模板由 Hard 改为 Story 2；快速战斗增加关卡信息确认节点并调整等待（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_into.png、resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_repeat.png）
