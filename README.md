@@ -18,11 +18,11 @@
 
 ---
 
-## 🚨 v3.0.0 起必须重新下载完整安装包
+## 🚨 3.0.0 前版本升级需重新下载完整安装包
 
 **从 v3.0.0 开始，Agent 使用的 Python、maafw、numpy、Pillow 等依赖全部内置在完整安装包的 `python/` 目录中，不再依赖系统 Python、PATH 或 pip。**
 
-因此，升级到 **v3.0.0 及之后的任何版本**时，都必须前往 [Releases](https://github.com/Shinarin/MaaNikke/releases/latest) **重新下载并解压完整安装包**；旧版目录不能只替换 `agent/`、`resource/`、`interface.json` 三件套，否则 Agent 会因缺少内置运行时而无法启动。配置可保留，但程序文件应以新完整包为准。
+因此，从 **3.0.0 之前的版本**升级到 v3.x 时，必须前往 [Releases](https://github.com/Shinarin/MaaNikke/releases/latest) **重新下载并解压完整安装包**；旧版目录不能只替换 `agent/`、`resource/`、`interface.json` 三件套，否则 Agent 会因缺少内置运行时而无法启动。配置可保留，但程序文件应以新完整包为准。
 
 ## ⚠️ 声明
 
@@ -78,7 +78,7 @@
 
 ### 更新方式
 
-**v3.0.0 及之后版本一律重新下载完整安装包，不再支持只替换三件套。** 建议解压到新目录后按需迁移 `config/`；不要把旧版三件套覆盖到缺少 `python/` 的目录中继续使用。
+**3.0.0 之前的版本升级到 v3.x 时，需重新下载完整安装包，不再支持只替换三件套。** 建议解压到新目录后按需迁移 `config/`；不要把旧版三件套覆盖到缺少 `python/` 的目录中继续使用。
 
 ## 🗂 程序组成
 

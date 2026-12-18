@@ -1,92 +1,38 @@
 {
-    "$__mpe_config_GoddessFall": {
+    "$__mpe_config_IceDragonSaga": {
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1797126190103,
+            "lastSyncTime": 1797591537954,
             "isModifiedExternally": false,
             "isDeleted": false,
-            "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\GoddessFall.json",
+            "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\IceDragonSaga.json",
             "savedViewport": {
-                "x": 967,
-                "y": 74,
-                "zoom": 0.57
+                "x": -1614,
+                "y": -3711,
+                "zoom": 1.09
             },
-            "filename": "GoddessFall",
+            "filename": "IceDragonSaga",
             "version": "v2.1.3"
         }
     },
-    "$__mpe_anchor_GoddessFall_intoevent_re_anchor_GoddessFall": {
+    "$__mpe_group_event11_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
-                "x": 7492,
-                "y": 1884
-            }
-        }
-    },
-    "$__mpe_anchor_GoddessFall_stagestart_anchor_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 6545,
-                "y": 850
-            }
-        }
-    },
-    "$__mpe_anchor_GoddessFallanchor_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7753,
-                "y": 405
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": -705,
-                "y": 1206
-            }
-        }
-    },
-    "$__mpe_external_claimpassreward_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 1734,
-                "y": 4154
-            }
-        }
-    },
-    "$__mpe_external_event_noteam_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 5672,
-                "y": 1945
-            }
-        }
-    },
-    "$__mpe_external_limitedeventshop_claim_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 2023,
-                "y": 2889
-            }
-        }
-    },
-    "$__mpe_group_event11_GoddessFall": {
-        "$__mpe_code": {
-            "position": {
-                "x": 3247,
-                "y": 1012
+                "x": 3236,
+                "y": 958
             },
             "color": "green",
             "childrenLabels": [
-                "GoddessFall_into11_pic"
+                "IceDragonSaga_into11_pic",
+                "IceDragonSaga_into11",
+                "IceDragonSaga_into11_return"
             ],
             "width": 400,
-            "height": 447
+            "height": 976
         }
     },
-    "$__mpe_group_兜底_GoddessFall": {
+    "$__mpe_group_兜底_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 3242,
@@ -94,15 +40,15 @@
             },
             "color": "green",
             "childrenLabels": [
-                "GoddessFall_canintoevent",
-                "GoddessFall_canintoevent2",
-                "GoddessFall_canintoevent_return"
+                "IceDragonSaga_canintoevent",
+                "IceDragonSaga_canintoevent2",
+                "IceDragonSaga_canintoevent_return"
             ],
             "width": 348,
             "height": 1134
         }
     },
-    "$__mpe_group_分组_GoddessFall": {
+    "$__mpe_group_分组_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 2494,
@@ -110,15 +56,15 @@
             },
             "color": "green",
             "childrenLabels": [
-                "GoddessFall_12_no_end",
-                "GoddessFall_12_no_end_ocr",
-                "GoddessFall_12_no_end_pic"
+                "IceDragonSaga_12_no_end",
+                "IceDragonSaga_12_no_end_ocr",
+                "IceDragonSaga_12_no_end_pic"
             ],
             "width": 533,
             "height": 617
         }
     },
-    "$__mpe_group_适配story2_GoddessFall": {
+    "$__mpe_group_适配story2_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 377,
@@ -126,14 +72,14 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_check_intostory1",
-                "GoddessFall_check_intostory2"
+                "IceDragonSaga_check_intostory1",
+                "IceDragonSaga_check_intostory2"
             ],
             "width": 606,
             "height": 367
         }
     },
-    "$__mpe_group_适配商店_GoddessFall": {
+    "$__mpe_group_适配商店_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 1095,
@@ -141,13 +87,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_intoshop"
+                "IceDragonSaga_intoshop"
             ],
             "width": 400,
             "height": 300
         }
     },
-    "$__mpe_group_适配困难按钮_GoddessFall": {
+    "$__mpe_group_适配困难按钮_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 1841,
@@ -155,13 +101,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_clickhard2"
+                "IceDragonSaga_clickhard2"
             ],
             "width": 290,
             "height": 348
         }
     },
-    "$__mpe_group_适配挑战_GoddessFall": {
+    "$__mpe_group_适配挑战_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 746,
@@ -169,13 +115,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_intochallenge"
+                "IceDragonSaga_intochallenge"
             ],
             "width": 400,
             "height": 300
         }
     },
-    "$__mpe_group_适配活动任务_GoddessFall": {
+    "$__mpe_group_适配活动任务_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 833,
@@ -183,13 +129,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "claimGoddessFall_qiandao"
+                "claimIceDragonSaga_qiandao"
             ],
             "width": 256,
             "height": 290
         }
     },
-    "$__mpe_group_适配活动任务图标_GoddessFall": {
+    "$__mpe_group_适配活动任务图标_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 991,
@@ -197,13 +143,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_rewards"
+                "IceDragonSaga_rewards"
             ],
             "width": 297,
             "height": 412
         }
     },
-    "$__mpe_group_适配活动图标_GoddessFall": {
+    "$__mpe_group_适配活动图标_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": -465,
@@ -211,13 +157,13 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "GoddessFall_into"
+                "IceDragonSaga_into"
             ],
             "width": 348,
             "height": 411
         }
     },
-    "$__mpe_group_需适配enter点位_GoddessFall": {
+    "$__mpe_group_需适配enter点位_IceDragonSaga": {
         "$__mpe_code": {
             "position": {
                 "x": 908,
@@ -225,16 +171,72 @@
             },
             "color": "green",
             "childrenLabels": [
-                "GoddessFall_eventstage_last"
+                "IceDragonSaga_eventstage_last"
             ],
             "width": 400,
             "height": 300
         }
     },
-    "GoddessFall": {
-        "anchor": "GoddessFallanchor",
+    "$__mpe_anchor_IceDragonSaga_intoevent_re_anchor_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7492,
+                "y": 1884
+            }
+        }
+    },
+    "$__mpe_anchor_IceDragonSaga_stagestart_anchor_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 6545,
+                "y": 850
+            }
+        }
+    },
+    "$__mpe_anchor_IceDragonSagaanchor_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7753,
+                "y": 405
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": -705,
+                "y": 1206
+            }
+        }
+    },
+    "$__mpe_external_claimpassreward_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1878,
+                "y": 4272
+            }
+        }
+    },
+    "$__mpe_external_event_noteam_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 5672,
+                "y": 1945
+            }
+        }
+    },
+    "$__mpe_external_limitedeventshop_claim_IceDragonSaga": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2023,
+                "y": 2889
+            }
+        }
+    },
+    "IceDragonSaga": {
+        "anchor": "IceDragonSagaanchor",
         "next": [
-            "GoddessFall_checkhomepage",
+            "IceDragonSaga_checkhomepage",
             "[JumpBack]backtohomepage"
         ],
         "$__mpe_code": {
@@ -244,7 +246,7 @@
             }
         }
     },
-    "GoddessFall_0item_count": {
+    "IceDragonSaga_0item_count": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -262,7 +264,7 @@
             }
         },
         "next": [
-            "[Anchor]GoddessFallanchor"
+            "[Anchor]IceDragonSagaanchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -271,22 +273,24 @@
             }
         }
     },
-    "GoddessFall_12_have_end": {
+    "IceDragonSaga_12_have_end": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "GoddessFall_12_no_end_pic",
-                    "GoddessFall_12_no_end_ocr"
+                    "IceDragonSaga_12_no_end_pic",
+                    "IceDragonSaga_12_no_end_ocr"
                 ]
             }
         },
         "inverse": true,
         "next": [
-            "GoddessFall_into11_pic"
+            "IceDragonSaga_into11_pic",
+            "IceDragonSaga_into11_return",
+            "IceDragonSaga_into11"
         ],
         "on_error": [
-            "GoddessFall_error"
+            "IceDragonSaga_error"
         ],
         "$__mpe_code": {
             "position": {
@@ -295,23 +299,23 @@
             }
         }
     },
-    "GoddessFall_12_no_end": {
+    "IceDragonSaga_12_no_end": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "GoddessFall_12_no_end_ocr",
-                    "GoddessFall_12_no_end_pic"
+                    "IceDragonSaga_12_no_end_ocr",
+                    "IceDragonSaga_12_no_end_pic"
                 ]
             }
         },
         "next": [
-            "GoddessFall_canintoevent",
-            "[JumpBack]GoddessFall_canintoevent_return",
-            "GoddessFall_canintoevent2"
+            "IceDragonSaga_canintoevent",
+            "[JumpBack]IceDragonSaga_canintoevent_return",
+            "IceDragonSaga_canintoevent2"
         ],
         "on_error": [
-            "GoddessFall_error"
+            "IceDragonSaga_error"
         ],
         "$__mpe_code": {
             "position": {
@@ -320,7 +324,7 @@
             }
         }
     },
-    "GoddessFall_12_no_end_ocr": {
+    "IceDragonSaga_12_no_end_ocr": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -351,7 +355,7 @@
             }
         }
     },
-    "GoddessFall_12_no_end_pic": {
+    "IceDragonSaga_12_no_end_pic": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -362,9 +366,9 @@
                     566
                 ],
                 "template": [
-                    "limitedevent/GoddessFall/GoddessFall_story1_accessdenied.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_accessdenied.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_accessdenied.png"
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story1_accessdenied.png",
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story2_accessdenied.png",
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story2_accessdenied.png"
                 ],
                 "threshold": [
                     0.85
@@ -378,7 +382,7 @@
             }
         }
     },
-    "GoddessFall_12_no_end_return": {
+    "IceDragonSaga_12_no_end_return": {
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
@@ -387,7 +391,7 @@
             }
         }
     },
-    "GoddessFall_canintoevent": {
+    "IceDragonSaga_canintoevent": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -398,8 +402,8 @@
                     696
                 ],
                 "template": [
-                    "limitedevent/GoddessFall/GoddessFall_story1_into.png",
-                    "limitedevent/GoddessFall/GoddessFall_hard_into.png"
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story1_into.png",
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story2_into.png"
                 ],
                 "threshold": [
                     0.85
@@ -413,7 +417,7 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "GoddessFall_intofightpage"
+            "IceDragonSaga_intofightpage"
         ],
         "$__mpe_code": {
             "position": {
@@ -422,7 +426,7 @@
             }
         }
     },
-    "GoddessFall_canintoevent2": {
+    "IceDragonSaga_canintoevent2": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -455,7 +459,7 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "GoddessFall_intofightpage"
+            "IceDragonSaga_intofightpage"
         ],
         "$__mpe_code": {
             "position": {
@@ -464,7 +468,7 @@
             }
         }
     },
-    "GoddessFall_canintoevent_return": {
+    "IceDragonSaga_canintoevent_return": {
         "max_hit": 5,
         "$__mpe_code": {
             "position": {
@@ -473,7 +477,7 @@
             }
         }
     },
-    "GoddessFall_challenge_choose": {
+    "IceDragonSaga_challenge_choose": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -483,16 +487,16 @@
             }
         },
         "next": [
-            "GoddessFall_challengefight"
+            "IceDragonSaga_challengefight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2069,
-                "y": 3540
+                "x": 2090,
+                "y": 3547
             }
         }
     },
-    "GoddessFall_challengefight": {
+    "IceDragonSaga_challengefight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -512,9 +516,9 @@
         },
         "timeout": 60000,
         "next": [
-            "GoddessFall_checkchallengefinish",
-            "[JumpBack]GoddessFall_challengeisfighting",
-            "GoddessFall_challengefight"
+            "IceDragonSaga_checkchallengefinish",
+            "[JumpBack]IceDragonSaga_challengeisfighting",
+            "IceDragonSaga_challengefight"
         ],
         "$__mpe_code": {
             "position": {
@@ -523,7 +527,7 @@
             }
         }
     },
-    "GoddessFall_challengeisfighting": {
+    "IceDragonSaga_challengeisfighting": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -545,7 +549,7 @@
             }
         }
     },
-    "GoddessFall_check_intostory1": {
+    "IceDragonSaga_check_intostory1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -565,10 +569,10 @@
             "type": "Click",
             "param": {
                 "target": [
-                    487,
-                    526,
-                    59,
-                    16
+                    503,
+                    532,
+                    43,
+                    11
                 ]
             }
         },
@@ -579,7 +583,7 @@
             }
         }
     },
-    "GoddessFall_check_intostory2": {
+    "IceDragonSaga_check_intostory2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -599,10 +603,10 @@
             "type": "Click",
             "param": {
                 "target": [
-                    485,
-                    558,
-                    70,
-                    12
+                    478,
+                    567,
+                    57,
+                    15
                 ]
             }
         },
@@ -613,7 +617,7 @@
             }
         }
     },
-    "GoddessFall_check_story1": {
+    "IceDragonSaga_check_story1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -630,8 +634,8 @@
             }
         },
         "next": [
-            "GoddessFall_storyevent",
-            "[JumpBack]GoddessFall_check_intostory1"
+            "IceDragonSaga_storyevent",
+            "[JumpBack]IceDragonSaga_check_intostory1"
         ],
         "$__mpe_code": {
             "position": {
@@ -640,7 +644,7 @@
             }
         }
     },
-    "GoddessFall_checkchallengefinish": {
+    "IceDragonSaga_checkchallengefinish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -669,7 +673,7 @@
             }
         }
     },
-    "GoddessFall_checkfinish": {
+    "IceDragonSaga_checkfinish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -686,9 +690,9 @@
             }
         },
         "next": [
-            "GoddessFall_nextstage",
-            "[JumpBack]GoddessFall_nextstage_return",
-            "GoddessFall_no_nextstage"
+            "IceDragonSaga_nextstage",
+            "[JumpBack]IceDragonSaga_nextstage_return",
+            "IceDragonSaga_no_nextstage"
         ],
         "$__mpe_code": {
             "position": {
@@ -697,7 +701,7 @@
             }
         }
     },
-    "GoddessFall_checkhomepage": {
+    "IceDragonSaga_checkhomepage": {
         "recognition": {
             "type": "And",
             "param": {
@@ -708,9 +712,9 @@
             }
         },
         "next": [
-            "GoddessFall_checkintoevent",
-            "[JumpBack]GoddessFall_into",
-            "[JumpBack]GoddessFall_exchange"
+            "[JumpBack]IceDragonSaga_into",
+            "IceDragonSaga_checkintoevent",
+            "[JumpBack]IceDragonSaga_exchange"
         ],
         "$__mpe_code": {
             "position": {
@@ -719,7 +723,7 @@
             }
         }
     },
-    "GoddessFall_checkintoevent": {
+    "IceDragonSaga_checkintoevent": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -736,18 +740,18 @@
             }
         },
         "next": [
-            "GoddessFall_intoevent",
-            "claimGoddessFall_claimrewards",
-            "GoddessFall_claimrewards"
+            "IceDragonSaga_intoevent",
+            "claimIceDragonSaga_claimrewards",
+            "IceDragonSaga_claimrewards"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -389,
-                "y": 628
+                "x": -385,
+                "y": 624
             }
         }
     },
-    "GoddessFall_checkintoevent2": {
+    "IceDragonSaga_checkintoevent2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -771,7 +775,7 @@
             }
         }
     },
-    "GoddessFall_checkintoevent_skip": {
+    "IceDragonSaga_checkintoevent_skip": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -799,7 +803,7 @@
             }
         }
     },
-    "GoddessFall_checkintoevent_touch": {
+    "IceDragonSaga_checkintoevent_touch": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -826,7 +830,7 @@
             }
         }
     },
-    "GoddessFall_cjeckeventpage": {
+    "IceDragonSaga_cjeckeventpage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -842,8 +846,8 @@
             }
         },
         "next": [
-            "GoddessFall_0item_count",
-            "GoddessFall_item_count"
+            "IceDragonSaga_0item_count",
+            "IceDragonSaga_item_count"
         ],
         "$__mpe_code": {
             "position": {
@@ -852,11 +856,11 @@
             }
         }
     },
-    "GoddessFall_claimrewards": {
+    "IceDragonSaga_claimrewards": {
         "max_hit": 1,
         "next": [
-            "GoddessFall_rewards",
-            "GoddessFall_rewards2"
+            "IceDragonSaga_rewards",
+            "IceDragonSaga_rewards2"
         ],
         "$__mpe_code": {
             "position": {
@@ -865,7 +869,7 @@
             }
         }
     },
-    "GoddessFall_claimrewards_juese": {
+    "IceDragonSaga_claimrewards_juese": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -884,7 +888,7 @@
             }
         }
     },
-    "GoddessFall_claimrewardsdaily": {
+    "IceDragonSaga_claimrewardsdaily": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -908,8 +912,8 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_claimrewardsdailypage",
-            "GoddessFall_claimrewardsdaily"
+            "IceDragonSaga_claimrewardsdailypage",
+            "IceDragonSaga_claimrewardsdaily"
         ],
         "$__mpe_code": {
             "position": {
@@ -918,7 +922,7 @@
             }
         }
     },
-    "GoddessFall_claimrewardsdailypage": {
+    "IceDragonSaga_claimrewardsdailypage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -947,8 +951,8 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "GoddessFall_findshopbuttom",
-            "GoddessFall_claimrewardsdailypage"
+            "IceDragonSaga_findshopbuttom",
+            "IceDragonSaga_claimrewardsdailypage"
         ],
         "$__mpe_code": {
             "position": {
@@ -957,10 +961,10 @@
             }
         }
     },
-    "GoddessFall_claimshop": {
+    "IceDragonSaga_claimshop": {
         "next": [
-            "GoddessFall_inshop",
-            "[JumpBack]GoddessFall_intoshop"
+            "IceDragonSaga_inshop",
+            "[JumpBack]IceDragonSaga_intoshop"
         ],
         "$__mpe_code": {
             "position": {
@@ -969,7 +973,7 @@
             }
         }
     },
-    "GoddessFall_claimshoprewards": {
+    "IceDragonSaga_claimshoprewards": {
         "max_hit": 1,
         "next": [
             "limitedeventshop_claim"
@@ -981,7 +985,7 @@
             }
         }
     },
-    "GoddessFall_clickhard1": {
+    "IceDragonSaga_clickhard1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1003,7 +1007,7 @@
         "repeat": 3,
         "repeat_delay": 500,
         "next": [
-            "GoddessFall_swipestage_re"
+            "IceDragonSaga_swipestage_re"
         ],
         "$__mpe_code": {
             "position": {
@@ -1012,7 +1016,7 @@
             }
         }
     },
-    "GoddessFall_clickhard2": {
+    "IceDragonSaga_clickhard2": {
         "action": {
             "type": "Click",
             "param": {
@@ -1027,7 +1031,7 @@
         "repeat": 3,
         "repeat_delay": 500,
         "next": [
-            "GoddessFall_swipestage_re"
+            "IceDragonSaga_swipestage_re"
         ],
         "$__mpe_code": {
             "position": {
@@ -1036,7 +1040,7 @@
             }
         }
     },
-    "GoddessFall_comfirmchallenge": {
+    "IceDragonSaga_comfirmchallenge": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1052,8 +1056,8 @@
             }
         },
         "next": [
-            "GoddessFall_havechalengechance2",
-            "[JumpBack]GoddessFall_havechalengechance2_return",
+            "IceDragonSaga_havechalengechance2",
+            "[JumpBack]IceDragonSaga_havechalengechance2_return",
             "claimpassreward"
         ],
         "$__mpe_code": {
@@ -1063,7 +1067,7 @@
             }
         }
     },
-    "GoddessFall_endshop": {
+    "IceDragonSaga_endshop": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1091,8 +1095,8 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "GoddessFall_intochallenge",
-            "GoddessFall_endshop"
+            "IceDragonSaga_intochallenge",
+            "IceDragonSaga_endshop"
         ],
         "$__mpe_code": {
             "position": {
@@ -1101,18 +1105,18 @@
             }
         }
     },
-    "GoddessFall_error": {
+    "IceDragonSaga_error": {
         "next": [
-            "[Anchor]GoddessFallanchor"
+            "[Anchor]IceDragonSagaanchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3117,
-                "y": 1506
+                "x": 2959,
+                "y": 1988
             }
         }
     },
-    "GoddessFall_eventstage": {
+    "IceDragonSaga_eventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1128,8 +1132,8 @@
             }
         },
         "next": [
-            "GoddessFall_clickhard1",
-            "GoddessFall_clickhard2"
+            "IceDragonSaga_clickhard1",
+            "IceDragonSaga_clickhard2"
         ],
         "$__mpe_code": {
             "position": {
@@ -1138,7 +1142,7 @@
             }
         }
     },
-    "GoddessFall_eventstage_last": {
+    "IceDragonSaga_eventstage_last": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1157,10 +1161,10 @@
             "type": "Click",
             "param": {
                 "target_offset": [
-                    -3,
-                    -36,
-                    38,
-                    -2
+                    1,
+                    -39,
+                    -32,
+                    -11
                 ]
             }
         },
@@ -1171,7 +1175,7 @@
             }
         }
     },
-    "GoddessFall_eventstage_return_last": {
+    "IceDragonSaga_eventstage_return_last": {
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
@@ -1180,7 +1184,7 @@
             }
         }
     },
-    "GoddessFall_exchange": {
+    "IceDragonSaga_exchange": {
         "max_hit": 5,
         "recognition": {
             "type": "TemplateMatch",
@@ -1209,7 +1213,7 @@
             }
         }
     },
-    "GoddessFall_findshopbuttom": {
+    "IceDragonSaga_findshopbuttom": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1225,7 +1229,7 @@
             }
         },
         "next": [
-            "GoddessFall_claimshop"
+            "IceDragonSaga_claimshop"
         ],
         "$__mpe_code": {
             "position": {
@@ -1234,7 +1238,7 @@
             }
         }
     },
-    "GoddessFall_finish": {
+    "IceDragonSaga_finish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1255,10 +1259,10 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_cjeckeventpage",
-            "[JumpBack]GoddessFall_jumpstory",
-            "GoddessFall_newspace",
-            "[JumpBack]GoddessFall_finish_click"
+            "IceDragonSaga_cjeckeventpage",
+            "[JumpBack]IceDragonSaga_jumpstory",
+            "IceDragonSaga_newspace",
+            "[JumpBack]IceDragonSaga_finish_click"
         ],
         "$__mpe_code": {
             "position": {
@@ -1267,7 +1271,7 @@
             }
         }
     },
-    "GoddessFall_finish_click": {
+    "IceDragonSaga_finish_click": {
         "action": {
             "type": "Click",
             "param": {
@@ -1286,7 +1290,7 @@
             }
         }
     },
-    "GoddessFall_havechalengechance2": {
+    "IceDragonSaga_havechalengechance2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1306,8 +1310,11 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_challenge_choose",
-            "GoddessFall_havechalengechance2"
+            "IceDragonSaga_challenge_choose",
+            "IceDragonSaga_havechalengechance2"
+        ],
+        "on_error": [
+            "claimpassreward"
         ],
         "$__mpe_code": {
             "position": {
@@ -1316,7 +1323,7 @@
             }
         }
     },
-    "GoddessFall_havechalengechance2_return": {
+    "IceDragonSaga_havechalengechance2_return": {
         "max_hit": 10,
         "$__mpe_code": {
             "position": {
@@ -1325,7 +1332,7 @@
             }
         }
     },
-    "GoddessFall_inshop": {
+    "IceDragonSaga_inshop": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1341,8 +1348,8 @@
             }
         },
         "next": [
-            "[JumpBack]GoddessFall_claimshoprewards",
-            "GoddessFall_endshop"
+            "[JumpBack]IceDragonSaga_claimshoprewards",
+            "IceDragonSaga_endshop"
         ],
         "$__mpe_code": {
             "position": {
@@ -1351,7 +1358,7 @@
             }
         }
     },
-    "GoddessFall_into": {
+    "IceDragonSaga_into": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1362,7 +1369,7 @@
                     243
                 ],
                 "template": [
-                    "limitedevent/GoddessFall/GoddessFall.png"
+                    "limitedevent/IceDragonSaga/IceDragonSaga.png"
                 ]
             }
         },
@@ -1371,10 +1378,10 @@
         },
         "timeout": 180000,
         "next": [
-            "GoddessFall_checkintoevent2",
-            "[JumpBack]GoddessFall_checkintoevent_skip",
-            "[JumpBack]GoddessFall_checkintoevent_touch",
-            "GoddessFall_into"
+            "IceDragonSaga_checkintoevent2",
+            "[JumpBack]IceDragonSaga_checkintoevent_skip",
+            "[JumpBack]IceDragonSaga_checkintoevent_touch",
+            "IceDragonSaga_into"
         ],
         "$__mpe_code": {
             "position": {
@@ -1383,7 +1390,7 @@
             }
         }
     },
-    "GoddessFall_into11_pic": {
+    "IceDragonSaga_into11_pic": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1394,9 +1401,9 @@
                     696
                 ],
                 "template": [
-                    "limitedevent/GoddessFall/GoddessFall_story1_replace.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_repeat.png",
-                    "limitedevent/GoddessFall/GoddessFall_story2_hard_repeat.png"
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story1_repeat.png",
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story2_repeat.png",
+                    "limitedevent/IceDragonSaga/IceDragonSaga_story2_hard_repeat.png"
                 ],
                 "green_mask": true,
                 "order_by": "Vertical",
@@ -1407,16 +1414,19 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_startquickfight"
+            "IceDragonSaga_startquickfight"
+        ],
+        "on_error": [
+            "IceDragonSaga_into11"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3328,
-                "y": 1066
+                "x": 3319,
+                "y": 1006
             }
         }
     },
-    "GoddessFall_intochallenge": {
+    "IceDragonSaga_intochallenge": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1435,8 +1445,8 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_comfirmchallenge",
-            "GoddessFall_intochallenge"
+            "IceDragonSaga_comfirmchallenge",
+            "IceDragonSaga_intochallenge"
         ],
         "$__mpe_code": {
             "position": {
@@ -1445,7 +1455,7 @@
             }
         }
     },
-    "GoddessFall_intoerroreventstage": {
+    "IceDragonSaga_intoerroreventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1482,24 +1492,24 @@
             }
         }
     },
-    "GoddessFall_intoevent": {
+    "IceDragonSaga_intoevent": {
         "max_hit": 1,
         "next": [
-            "GoddessFall_intoevent_re"
+            "IceDragonSaga_intoevent_re"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -91,
-                "y": 645
+                "x": -81,
+                "y": 637
             }
         }
     },
-    "GoddessFall_intoevent_re": {
-        "anchor": "GoddessFall_intoevent_re_anchor",
+    "IceDragonSaga_intoevent_re": {
+        "anchor": "IceDragonSaga_intoevent_re_anchor",
         "next": [
-            "GoddessFall_check_story1",
-            "GoddessFall_storyevent",
-            "[JumpBack]GoddessFall_check_intostory2"
+            "IceDragonSaga_check_story1",
+            "IceDragonSaga_storyevent",
+            "[JumpBack]IceDragonSaga_check_intostory2"
         ],
         "$__mpe_code": {
             "position": {
@@ -1508,7 +1518,7 @@
             }
         }
     },
-    "GoddessFall_intoeventstage": {
+    "IceDragonSaga_intoeventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1540,7 +1550,7 @@
             }
         }
     },
-    "GoddessFall_intofight": {
+    "IceDragonSaga_intofight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1560,19 +1570,19 @@
         },
         "timeout": 60000,
         "next": [
-            "[JumpBack]GoddessFall_noteam",
-            "GoddessFall_nochance2",
-            "GoddessFall_intofight",
-            "GoddessFall_stagestart"
+            "[JumpBack]IceDragonSaga_noteam",
+            "IceDragonSaga_nochance2",
+            "IceDragonSaga_intofight",
+            "IceDragonSaga_stagestart"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5033,
+                "x": 5005,
                 "y": 962
             }
         }
     },
-    "GoddessFall_intofightpage": {
+    "IceDragonSaga_intofightpage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1589,8 +1599,8 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "GoddessFall_startquickfight",
-            "GoddessFall_no_startquickfight"
+            "IceDragonSaga_startquickfight",
+            "IceDragonSaga_no_startquickfight"
         ],
         "$__mpe_code": {
             "position": {
@@ -1599,7 +1609,7 @@
             }
         }
     },
-    "GoddessFall_intoshop": {
+    "IceDragonSaga_intoshop": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1625,7 +1635,7 @@
             }
         }
     },
-    "GoddessFall_isfighting": {
+    "IceDragonSaga_isfighting": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1647,7 +1657,7 @@
             }
         }
     },
-    "GoddessFall_isfighting2": {
+    "IceDragonSaga_isfighting2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1671,7 +1681,7 @@
             }
         }
     },
-    "GoddessFall_item_count": {
+    "IceDragonSaga_item_count": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -1690,7 +1700,7 @@
         },
         "inverse": true,
         "next": [
-            "GoddessFall_sweipdown"
+            "IceDragonSaga_sweipdown"
         ],
         "$__mpe_code": {
             "position": {
@@ -1699,7 +1709,7 @@
             }
         }
     },
-    "GoddessFall_jumpstory": {
+    "IceDragonSaga_jumpstory": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1730,7 +1740,7 @@
             }
         }
     },
-    "GoddessFall_newspace": {
+    "IceDragonSaga_newspace": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1750,7 +1760,7 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "[Anchor]GoddessFall_intoevent_re_anchor"
+            "[Anchor]IceDragonSaga_intoevent_re_anchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -1759,7 +1769,7 @@
             }
         }
     },
-    "GoddessFall_nextstage": {
+    "IceDragonSaga_nextstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1781,9 +1791,9 @@
         },
         "timeout": 60000,
         "next": [
-            "GoddessFall_nochance1",
-            "GoddessFall_nextstage",
-            "[Anchor]GoddessFall_stagestart_anchor"
+            "IceDragonSaga_nochance1",
+            "IceDragonSaga_nextstage",
+            "[Anchor]IceDragonSaga_stagestart_anchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -1792,7 +1802,7 @@
             }
         }
     },
-    "GoddessFall_nextstage_return": {
+    "IceDragonSaga_nextstage_return": {
         "max_hit": 5,
         "$__mpe_code": {
             "position": {
@@ -1801,7 +1811,7 @@
             }
         }
     },
-    "GoddessFall_no_nextstage": {
+    "IceDragonSaga_no_nextstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1818,7 +1828,7 @@
         },
         "inverse": true,
         "next": [
-            "GoddessFall_finish"
+            "IceDragonSaga_finish"
         ],
         "$__mpe_code": {
             "position": {
@@ -1827,7 +1837,7 @@
             }
         }
     },
-    "GoddessFall_no_startquickfight": {
+    "IceDragonSaga_no_startquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1844,16 +1854,16 @@
         },
         "inverse": true,
         "next": [
-            "GoddessFall_intofight"
+            "IceDragonSaga_intofight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4236,
-                "y": 1045
+                "x": 4240,
+                "y": 1123
             }
         }
     },
-    "GoddessFall_nochance1": {
+    "IceDragonSaga_nochance1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1869,7 +1879,7 @@
             }
         },
         "next": [
-            "GoddessFall_finish"
+            "IceDragonSaga_finish"
         ],
         "$__mpe_code": {
             "position": {
@@ -1878,7 +1888,7 @@
             }
         }
     },
-    "GoddessFall_nochance2": {
+    "IceDragonSaga_nochance2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1894,7 +1904,7 @@
             }
         },
         "next": [
-            "[Anchor]GoddessFallanchor"
+            "[Anchor]IceDragonSagaanchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -1903,7 +1913,7 @@
             }
         }
     },
-    "GoddessFall_noquickfight": {
+    "IceDragonSaga_noquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1920,16 +1930,16 @@
             }
         },
         "next": [
-            "GoddessFall_intofight"
+            "IceDragonSaga_intofight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4549,
-                "y": 813
+                "x": 4586,
+                "y": 814
             }
         }
     },
-    "GoddessFall_noteam": {
+    "IceDragonSaga_noteam": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1955,7 +1965,7 @@
             }
         }
     },
-    "GoddessFall_quickfightmax": {
+    "IceDragonSaga_quickfightmax": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1976,16 +1986,16 @@
         },
         "repeat": 3,
         "next": [
-            "GoddessFall_startquickfightmax"
+            "IceDragonSaga_startquickfightmax"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4714,
-                "y": 225
+                "x": 4590,
+                "y": 228
             }
         }
     },
-    "GoddessFall_quickfightmaxconfirm": {
+    "IceDragonSaga_quickfightmaxconfirm": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2008,7 +2018,7 @@
         },
         "repeat": 5,
         "next": [
-            "[Anchor]GoddessFallanchor"
+            "[Anchor]IceDragonSagaanchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -2017,7 +2027,7 @@
             }
         }
     },
-    "GoddessFall_rewards": {
+    "IceDragonSaga_rewards": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -2028,7 +2038,7 @@
                     128
                 ],
                 "template": [
-                    "limitedevent/GoddessFall/GoddessFall_mission.png"
+                    "limitedevent/IceDragonSaga/IceDragonSaga_mission.png"
                 ]
             }
         },
@@ -2037,8 +2047,8 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "GoddessFall_rewardsdaily",
-            "GoddessFall_rewards"
+            "IceDragonSaga_rewardsdaily",
+            "IceDragonSaga_rewards"
         ],
         "$__mpe_code": {
             "position": {
@@ -2047,7 +2057,7 @@
             }
         }
     },
-    "GoddessFall_rewards2": {
+    "IceDragonSaga_rewards2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2067,8 +2077,8 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "GoddessFall_rewardsdaily",
-            "GoddessFall_rewards2"
+            "IceDragonSaga_rewardsdaily",
+            "IceDragonSaga_rewards2"
         ],
         "$__mpe_code": {
             "position": {
@@ -2077,7 +2087,7 @@
             }
         }
     },
-    "GoddessFall_rewardsdaily": {
+    "IceDragonSaga_rewardsdaily": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2100,9 +2110,9 @@
         "repeat": 8,
         "repeat_delay": 500,
         "next": [
-            "GoddessFall_claimrewardsdailypage",
-            "GoddessFall_claimrewardsdaily",
-            "[JumpBack]GoddessFall_claimrewards_juese"
+            "IceDragonSaga_claimrewardsdailypage",
+            "IceDragonSaga_claimrewardsdaily",
+            "[JumpBack]IceDragonSaga_claimrewards_juese"
         ],
         "$__mpe_code": {
             "position": {
@@ -2111,25 +2121,25 @@
             }
         }
     },
-    "GoddessFall_stagestart": {
+    "IceDragonSaga_stagestart": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "GoddessFall_isfighting",
-                    "GoddessFall_isfighting2",
-                    "GoddessFall_jumpstory"
+                    "IceDragonSaga_isfighting",
+                    "IceDragonSaga_isfighting2",
+                    "IceDragonSaga_jumpstory"
                 ]
             }
         },
-        "anchor": "GoddessFall_stagestart_anchor",
+        "anchor": "IceDragonSaga_stagestart_anchor",
         "timeout": 180000,
         "next": [
-            "GoddessFall_checkfinish",
-            "[JumpBack]GoddessFall_isfighting",
-            "[JumpBack]GoddessFall_isfighting2",
-            "[JumpBack]GoddessFall_jumpstory",
-            "GoddessFall_newspace"
+            "IceDragonSaga_checkfinish",
+            "[JumpBack]IceDragonSaga_isfighting",
+            "[JumpBack]IceDragonSaga_isfighting2",
+            "[JumpBack]IceDragonSaga_jumpstory",
+            "IceDragonSaga_newspace"
         ],
         "$__mpe_code": {
             "position": {
@@ -2138,7 +2148,7 @@
             }
         }
     },
-    "GoddessFall_startquickfight": {
+    "IceDragonSaga_startquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2156,21 +2166,46 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 1000,
+        "post_wait_freezes": 0,
         "next": [
-            "GoddessFall_noquickfight",
-            "GoddessFall_quickfightmax",
-            "GoddessFall_nochance2",
-            "GoddessFall_startquickfight"
+            "IceDragonSaga_noquickfight",
+            "IceDragonSaga_quickfightmax",
+            "IceDragonSaga_nochance2",
+            "IceDragonSaga_startquickfight_re"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4236,
-                "y": 695
+                "x": 4227,
+                "y": 727
             }
         }
     },
-    "GoddessFall_startquickfightmax": {
+    "IceDragonSaga_startquickfight_re": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    651,
+                    343,
+                    215,
+                    132
+                ],
+                "expected": [
+                    "关卡信息"
+                ]
+            }
+        },
+        "next": [
+            "IceDragonSaga_startquickfight"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4216,
+                "y": 419
+            }
+        }
+    },
+    "IceDragonSaga_startquickfightmax": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2190,8 +2225,8 @@
             "type": "Click"
         },
         "next": [
-            "GoddessFall_quickfightmaxconfirm",
-            "GoddessFall_startquickfightmax"
+            "IceDragonSaga_quickfightmaxconfirm",
+            "IceDragonSaga_startquickfightmax"
         ],
         "$__mpe_code": {
             "position": {
@@ -2200,7 +2235,7 @@
             }
         }
     },
-    "GoddessFall_storyevent": {
+    "IceDragonSaga_storyevent": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2216,11 +2251,11 @@
             }
         },
         "next": [
-            "GoddessFall_eventstage",
-            "[JumpBack]GoddessFall_intoeventstage",
-            "[JumpBack]GoddessFall_intoerroreventstage",
-            "[JumpBack]GoddessFall_eventstage_return_last",
-            "[JumpBack]GoddessFall_eventstage_last"
+            "IceDragonSaga_eventstage",
+            "[JumpBack]IceDragonSaga_intoeventstage",
+            "[JumpBack]IceDragonSaga_intoerroreventstage",
+            "[JumpBack]IceDragonSaga_eventstage_return_last",
+            "[JumpBack]IceDragonSaga_eventstage_last"
         ],
         "$__mpe_code": {
             "position": {
@@ -2229,7 +2264,7 @@
             }
         }
     },
-    "GoddessFall_sweipdown": {
+    "IceDragonSaga_sweipdown": {
         "action": {
             "type": "Swipe",
             "param": {
@@ -2254,10 +2289,10 @@
         },
         "repeat": 2,
         "next": [
-            "GoddessFall_into11_pic"
+            "IceDragonSaga_into11_pic"
         ],
         "on_error": [
-            "GoddessFall_error"
+            "IceDragonSaga_error"
         ],
         "$__mpe_code": {
             "position": {
@@ -2266,7 +2301,7 @@
             }
         }
     },
-    "GoddessFall_swipestage_re": {
+    "IceDragonSaga_swipestage_re": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2282,9 +2317,9 @@
             }
         },
         "next": [
-            "GoddessFall_12_no_end",
-            "[JumpBack]GoddessFall_12_no_end_return",
-            "GoddessFall_12_have_end"
+            "IceDragonSaga_12_no_end",
+            "[JumpBack]IceDragonSaga_12_no_end_return",
+            "IceDragonSaga_12_have_end"
         ],
         "$__mpe_code": {
             "position": {
@@ -2293,12 +2328,12 @@
             }
         }
     },
-    "claimGoddessFall_claimrewards": {
+    "claimIceDragonSaga_claimrewards": {
         "max_hit": 1,
         "next": [
-            "claimGoddessFall_intoqiandao",
-            "[JumpBack]claimGoddessFall_qiandao_wuchu",
-            "[JumpBack]claimGoddessFall_qiandao"
+            "claimIceDragonSaga_intoqiandao",
+            "[JumpBack]claimIceDragonSaga_qiandao_wuchu",
+            "[JumpBack]claimIceDragonSaga_qiandao"
         ],
         "$__mpe_code": {
             "position": {
@@ -2307,7 +2342,7 @@
             }
         }
     },
-    "claimGoddessFall_intoqiandao": {
+    "claimIceDragonSaga_intoqiandao": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2328,7 +2363,7 @@
         "repeat": 5,
         "repeat_delay": 500,
         "next": [
-            "[Anchor]GoddessFallanchor"
+            "[Anchor]IceDragonSagaanchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -2337,7 +2372,7 @@
             }
         }
     },
-    "claimGoddessFall_qiandao": {
+    "claimIceDragonSaga_qiandao": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2365,7 +2400,7 @@
             }
         }
     },
-    "claimGoddessFall_qiandao_wuchu": {
+    "claimIceDragonSaga_qiandao_wuchu": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2388,6 +2423,44 @@
             "position": {
                 "x": 1183,
                 "y": 1736
+            }
+        }
+    },
+    "IceDragonSaga_into11": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    361,
+                    134,
+                    566,
+                    530
+                ],
+                "expected": [
+                    "总之是把剑"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "IceDragonSaga_startquickfight"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3324,
+                "y": 1618
+            }
+        }
+    },
+    "IceDragonSaga_into11_return": {
+        "max_hit": 5,
+        "$__mpe_code": {
+            "position": {
+                "x": 3321,
+                "y": 1412
             }
         }
     }

@@ -3,16 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1781532173625,
+            "lastSyncTime": 1797590744458,
             "isModifiedExternally": false,
+            "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\looproomandsync.json",
             "savedViewport": {
-                "x": -8827,
-                "y": 1908,
-                "zoom": 1.5
+                "x": -6094,
+                "y": 1680,
+                "zoom": 0.96
             },
             "filename": "looproomandsync",
-            "version": "v1.6.1"
+            "version": "v2.1.3"
         }
     },
     "$__mpe_external_backtohomepage_looproomandsync": {
@@ -369,9 +370,8 @@
         "action": {
             "type": "Click"
         },
-        "repeat": 5,
-        "repeat_delay": 200,
-        "post_wait_freezes": 2000,
+        "post_wait_freezes": 1000,
+        "timeout": 60000,
         "next": [
             "checkcompound2",
             "intocompound"

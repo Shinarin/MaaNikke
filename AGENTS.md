@@ -17,7 +17,7 @@
 - **自定义扩展**：Python Agent（`agent/`），custom action/reco/sink 经 IPC 被主进程调用。
 - **内置运行时**：`python/`，由 `tools/pyruntime/build_python_runtime.py` 按锁文件生成，不入 Git。
 
-v3.0.0 起完整包内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow、StrEnum；Agent 不依赖系统 Python/pip，MFAA 与 MPE 均使用协议 8。更新必须重新下载完整包，具体资源版本以 `interface.json` 的 `version` 字段为准。
+v3.0.0 起完整包内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow、StrEnum；Agent 不依赖系统 Python/pip，MFAA 与 MPE 均使用协议 8。从 3.0.0 之前的版本升级必须重新下载完整包，具体资源版本以 `interface.json` 的 `version` 字段为准。
 
 ## 2. 目录结构速览
 

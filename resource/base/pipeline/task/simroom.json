@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795010726273,
+            "lastSyncTime": 1797428472840,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\simroom.json",
             "savedViewport": {
-                "x": -2302,
-                "y": 383,
-                "zoom": 0.54
+                "x": -4034,
+                "y": 398,
+                "zoom": 0.74
             },
             "filename": "simroom",
             "version": "v2.1.3"
@@ -300,6 +300,7 @@
             "type": "Click"
         },
         "next": [
+            "simroom_newseason",
             "startsim",
             "[JumpBack]simbug"
         ],
@@ -329,6 +330,7 @@
             "type": "Click"
         },
         "next": [
+            "simroom_newseason",
             "startsim",
             "[JumpBack]simbug"
         ],
@@ -391,8 +393,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5279,
-                "y": 583
+                "x": 5313,
+                "y": 591
             }
         }
     },
@@ -544,8 +546,64 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5663,
-                "y": -95
+                "x": 5683,
+                "y": 69
+            }
+        }
+    },
+    "simroom_newseason": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    450,
+                    255,
+                    380,
+                    210
+                ],
+                "expected": [
+                    "超频新赛季",
+                    "超频选项已变更",
+                    "CMOS RESET"
+                ]
+            }
+        },
+        "next": [
+            "simroom_newseason_confirm"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5394,
+                "y": -247
+            }
+        }
+    },
+    "simroom_newseason_confirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    480,
+                    385,
+                    320,
+                    90
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 1000,
+        "next": [
+            "startsim"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5683,
+                "y": -268
             }
         }
     },
@@ -652,8 +710,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5371,
-                "y": -13
+                "x": 5398,
+                "y": 115
             }
         }
     }

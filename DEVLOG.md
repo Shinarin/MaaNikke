@@ -16,6 +16,20 @@
 
 ---
 
+## v3.0.4 - 2026-12-18
+
+- 2026-12-18 [优化] CoinsInRush 更新 Hard 入口与 Story 2 Hard 重复关卡模板，新增 Story 2 Hard 无权限模板，调整活动入口识别顺序并补充 claimpassreward 异常回退（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/）
+- 2026-12-18 [优化] 循环室 intocompound 移除 5 次重复点击，post_wait_freezes 调整为 1000，并新增 timeout 60000（涉及：resource/base/pipeline/task/looproomandsync.json）
+- 2026-12-18 [优化] 限时活动商店示例默认禁用红眼盒子 2h 节点，用户选项仍可显式启用（涉及：resource/base/pipeline/task/example/limitedevent.json）
+
+- 2026-12-16 [新增] 由 CoinsInRush 派生 IceDragonSaga 限时活动，完成 269 处任务名替换并复制 10 张模板图；interface 保留 CoinsInRush、新增 IceDragonSaga、移除 GoddessFall，同时删除 GoddessFall 旧 Pipeline（涉及：resource/base/pipeline/task/limitedevent/IceDragonSaga.json、resource/base/pipeline/task/limitedevent/GoddessFall.json、resource/base/image/limitedevent/IceDragonSaga/、interface.json）
+
+- 2026-12-16 [修复] 模拟室新增超频新赛季弹窗处理节点 simroom_newseason / simroom_newseason_confirm，并加入 intosimroom、intosimroom2 的 next 候选，避免 intosimroom 超时失败（涉及：resource/base/pipeline/task/simroom.json）
+
+- 2026-12-14 [文档] 明确完整安装包提醒仅针对 3.0.0 之前的版本升级，同步 3.x 更新日志、安装说明与发版规则（涉及：resource/announcement/Changelog.md、README.md、AGENTS.md、.kimi-code/skills/maanikke-release/SKILL.md）
+
+---
+
 ## v3.0.3 - 2026-12-14
 
 - 2026-12-14 [优化] CoinsInRush 更新 Story 2 进入关卡模板图（涉及：resource/base/image/limitedevent/CoinsInRush/CoinsInRush_story2_into.png）

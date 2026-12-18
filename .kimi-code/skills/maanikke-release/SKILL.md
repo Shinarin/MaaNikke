@@ -31,7 +31,7 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 
 ## 第一步：changelog + DEVLOG 封存 + 版本号
 
-1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。v3.0.0 起的 Release 说明必须明确“更新需重新下载完整安装包，不再支持只替换三件套”。
+1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。Release 的完整安装包提醒必须写明适用条件：“3.0.0 之前的版本升级需重新下载完整安装包，不再支持只替换三件套”。
 2. **DEVLOG 未发布区补全（从 git 记录，2026-10-13 定案）**：用户自己改项目时往往不会随手记 DEVLOG，发版时先从 git 记录补齐：
    ```bash
    git log -1 --format=%H --grep="chore: release"   # 上个发版 commit
