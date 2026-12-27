@@ -3,62 +3,65 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793521128489,
+            "lastSyncTime": 1798350445799,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\freeshopdaily.json",
             "savedViewport": {
-                "x": -284,
-                "y": 1184,
-                "zoom": 0.88
+                "x": 866,
+                "y": 515,
+                "zoom": 0.2
             },
             "filename": "freeshopdaily",
-            "version": "v2.1.0"
+            "version": "v2.1.3"
         }
     },
-    "$__mpe_anchor_checkinmallanchor1_freeshopdaily": {
+    "confirmfreeshoprefresh_done": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    439,
+                    168,
+                    400,
+                    327
+                ],
+                "expected": [
+                    "重置购买次数",
+                    "是否更新商品"
+                ]
+            }
+        },
+        "next": [
+            "confirmfreeshoprefresh"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": -599,
-                "y": 659
+                "x": 1178,
+                "y": -900
             }
         }
     },
-    "$__mpe_anchor_checkinmallanchor2_freeshopdaily": {
+    "$__mpe_anchor_checkinbasicshop_anchor_freeshopdaily": {
         "$__mpe_code": {
             "position": {
-                "x": -490,
-                "y": 2032
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_freeshopdaily": {
-        "$__mpe_code": {
-            "position": {
-                "x": -658,
-                "y": -55
-            }
-        }
-    },
-    "$__mpe_external_logineventreward_freeshopdaily": {
-        "$__mpe_code": {
-            "position": {
-                "x": -671,
-                "y": -587
+                "x": 1791,
+                "y": -824
             }
         }
     },
     "$__mpe_group_普通商店_freeshopdaily": {
         "$__mpe_code": {
             "position": {
-                "x": -278,
-                "y": -1748
+                "x": -242,
+                "y": -1764
             },
             "color": "blue",
             "childrenLabels": [
+                "confirmfreeshoprefresh_done",
+                "checkinbasicshop_anchor",
                 "0zuanpay",
                 "0zuanpayend",
-                "0zuanpayend2",
                 "basicshopstart",
                 "checkinbasicshop",
                 "confirm0zuanpay",
@@ -147,6 +150,38 @@
             "height": 676
         }
     },
+    "$__mpe_anchor_checkinmallanchor1_freeshopdaily": {
+        "$__mpe_code": {
+            "position": {
+                "x": -599,
+                "y": 659
+            }
+        }
+    },
+    "$__mpe_anchor_checkinmallanchor2_freeshopdaily": {
+        "$__mpe_code": {
+            "position": {
+                "x": -490,
+                "y": 2032
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_freeshopdaily": {
+        "$__mpe_code": {
+            "position": {
+                "x": -658,
+                "y": -55
+            }
+        }
+    },
+    "$__mpe_external_logineventreward_freeshopdaily": {
+        "$__mpe_code": {
+            "position": {
+                "x": -671,
+                "y": -587
+            }
+        }
+    },
     "0zuanpay": {
         "recognition": {
             "type": "OCR",
@@ -172,8 +207,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 642,
-                "y": -832
+                "x": 498,
+                "y": -1677
             }
         }
     },
@@ -200,32 +235,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 519,
-                "y": -1242
-            }
-        }
-    },
-    "0zuanpayend2": {
-        "doc": "0钻购完成",
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    80,
-                    360,
-                    98,
-                    144
-                ],
-                "template": [
-                    "payshop/shouqing.png"
-                ]
-            }
-        },
-        "rate_limit": 1000,
-        "$__mpe_code": {
-            "position": {
-                "x": 1610,
-                "y": -1176
+                "x": 475,
+                "y": -1155
             }
         }
     },
@@ -472,14 +483,14 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": -244,
-                "y": -1162
+                "x": -208,
+                "y": -1178
             }
         }
     },
     "bodytagshopmax": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
                     721,
@@ -487,14 +498,21 @@
                     84,
                     81
                 ],
-                "expected": [
-                    "MAX",
-                    "MA"
+                "template": [
+                    "freeshopdaily/bodytagshopmax.png"
                 ]
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target": [
+                    759,
+                    432,
+                    37,
+                    21
+                ]
+            }
         },
         "repeat": 2,
         "next": [
@@ -706,14 +724,15 @@
                 ]
             }
         },
+        "anchor": "checkinbasicshop_anchor",
         "next": [
-            "0zuanpayend",
-            "[JumpBack]0zuanpay"
+            "0zuanpay",
+            "0zuanpayend"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 159,
-                "y": -1163
+                "x": 100,
+                "y": -1272
             }
         }
     },
@@ -849,8 +868,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 943,
-                "y": -851
+                "x": 887,
+                "y": -1695
             }
         }
     },
@@ -869,8 +888,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 1248,
-                "y": -802
+                "x": 1214,
+                "y": -1640
             }
         }
     },
@@ -894,14 +913,12 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "[JumpBack]0zuanpay",
-            "0zuanpayend2",
-            "confirmfreeshoprefresh"
+            "[Anchor]checkinbasicshop_anchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1256,
-                "y": -1180
+                "x": 1470,
+                "y": -901
             }
         }
     },
@@ -1149,13 +1166,13 @@
             }
         },
         "next": [
-            "confirmfreeshoprefresh",
-            "freeshoprefresh"
+            "freeshoprefresh",
+            "confirmfreeshoprefresh_done"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 863,
-                "y": -1272
+                "x": 877,
+                "y": -971
             }
         }
     },
@@ -1180,8 +1197,8 @@
         "inverse": true,
         "$__mpe_code": {
             "position": {
-                "x": 856,
-                "y": -1677
+                "x": 878,
+                "y": -1345
             }
         }
     },
@@ -1232,8 +1249,8 @@
         "post_wait_freezes": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 42,
-                "y": -928
+                "x": 78,
+                "y": -944
             }
         }
     },

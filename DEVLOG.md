@@ -16,6 +16,16 @@
 
 ---
 
+## v3.0.5 - 2026-12-27
+
+- 2026-12-27 [优化] IceDragonSaga 更新 Story 2 进入与重复关卡模板，调整奖励页为成就奖励领取流程，补充关卡重复标识的 OCR 变体（涉及：resource/base/pipeline/task/limitedevent/IceDragonSaga.json、resource/base/image/limitedevent/IceDragonSaga/）
+- 2026-12-27 [修复] 道具商店躯体标签商店购买弹窗的 MAX 按钮由 OCR 改为模板图片识别确认、按固定坐标 [759,432,37,21] 点击，修复灰字 MAX 无法识别导致的 bodytagshoppay 超时失败（涉及：resource/base/pipeline/task/freeshopdaily.json、resource/base/image/freeshopdaily/bodytagshopmax.png）
+- 2026-12-22 [优化] 将 MXU 仿真业务内容从 3.0.2 同步至 3.0.4：更新 24 个任务、27 份 Pipeline、772 个节点和 112 张引用图片，加入 IceDragonSaga 并移除 GoddessFall，保留 MXU 配置、运行时与子会话适配；新增活动分组回归测试，16 个单测及 8 步验收通过（涉及：C:\other\MaaNikke_MXU_simulation、DEVLOG.md）
+- 2026-12-22 [优化] 复核 Everything-Maa 官方 0.2.0（13 个 Skill 共 50 个文件一致）；MaaMCP 升级至 1.3.0，create-maa-project 固定在最后支持 MCP 的 3.9.2，改用 npx 启动并禁止自动跳转 4.x；双 MCP 握手、工具清单与只读调用通过（涉及：.kimi-code/mcp.json、DEVLOG.md）
+- 2026-12-18 [文档] 发版流程按内置 python/ 构建来源是否变更分支：有变更时清理构建副本旧运行时并重建替换、完整同步；无变更时复用模板运行时且仅同步 interface、agent、resource 三件套（涉及：.kimi-code/skills/maanikke-release/SKILL.md）
+
+---
+
 ## v3.0.4 - 2026-12-18
 
 - 2026-12-18 [优化] CoinsInRush 更新 Hard 入口与 Story 2 Hard 重复关卡模板，新增 Story 2 Hard 无权限模板，调整活动入口识别顺序并补充 claimpassreward 异常回退（涉及：resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/）
