@@ -14,6 +14,8 @@
 
 ## [未发布]
 
+- 2026-12-27 [优化] 移除已过期的 CoinsInRush 限时活动任务注册、Pipeline 与专属模板图，保留共享商店兑换选项供 IceDragonSaga 使用（涉及：interface.json、resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/）
+
 ---
 
 ## v3.0.5 - 2026-12-27
