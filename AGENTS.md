@@ -11,13 +11,13 @@
 
 五个组成部分：
 
-- **GUI 壳**：MFAAvalonia（本地 MFAA v2.16.2，Avalonia/.NET 10），即根目录 `MaaNikke.exe`；本项目不改其源码。
-- **决策引擎**：MaaFramework 原生库 **v5.14.3 / Agent 协议 8**，`runtimes/win-x64/native` + `libs/`，由 `tools/mfaruntime/` 按官方 MFAA 2.16.6 包锁定更新。
+- **GUI 壳**：MFAAvalonia（本地 MFAA v2.17.1，Avalonia/.NET 10），即根目录 `MaaNikke.exe`；本项目不改其源码。
+- **决策引擎**：MaaFramework 原生库 **v6.0.0 / Agent 协议 9**，`runtimes/win-x64/native` + `libs/`，由 `tools/mfaruntime/` 按官方 MFAA 2.17.1 包锁定更新。
 - **业务主体**：Pipeline JSON，`resource/base/pipeline/`，21 个日常任务的声明式节点图。
 - **自定义扩展**：Python Agent（`agent/`），custom action/reco/sink 经 IPC 被主进程调用。
 - **内置运行时**：`python/`，由 `tools/pyruntime/build_python_runtime.py` 按锁文件生成，不入 Git。
 
-v3.0.0 起完整包内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow、StrEnum；Agent 不依赖系统 Python/pip，MFAA 与 MPE 均使用协议 8。从 3.0.0 之前的版本升级必须重新下载完整包，具体资源版本以 `interface.json` 的 `version` 字段为准。
+v3.0.0 起完整包内置 Python；v3.0.6 起内置 Python 3.14.7、`maafw==6.0.0`、numpy、Pillow、StrEnum，MFAA 2.17.1 与 Agent 协议 9 成套生效，Agent 不依赖系统 Python/pip。MPE 需升级到支持协议 9 的版本（官方 2.3.0 已确认）后才能继续使用。从 v3.0.6 之前的任意版本（包括 v3.0.0–v3.0.5）升级必须重新下载完整包，具体资源版本以 `interface.json` 的 `version` 字段为准。
 
 ## 2. 目录结构速览
 
@@ -53,7 +53,7 @@ MaaNikke_dev/
 1. agent 子进程 argv 只有 `[脚本路径, socket_id]`；实例信息走 `MFA_INSTANCE_*` / `PI_*` 环境变量。
 2. custom param 到 Python 是 JSON 字符串，必须过 `parse_params`，直接当 dict 用会炸。
 3. pipeline 里 `custom_action_param` 直接写对象，不要写转义字符串（多一个逗号即非法 JSON）。
-4. v3.0.0 起 `python/` 随完整包内置，版本与哈希由 `tools/pyruntime/runtime-lock.json` 锁定；内置模式严格校验清单、协议 8 / GUI 5.14 基线和全部依赖版本，并清除外部 `MAAFW_BINARY_PATH`、核验 AgentServer DLL 路径。外部 Python 回滚只接受协议 8 的 5.13~5.16；MFAA 原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.16.6 / MaaFramework 5.14.3，升级前必须同步重评并重建两侧运行时。`python/` 不入 Git。
+4. v3.0.0 起 `python/` 随完整包内置，版本与哈希由 `tools/pyruntime/runtime-lock.json` 锁定；内置模式严格校验清单、协议 9 / GUI 6.0 基线和全部依赖版本，并清除外部 `MAAFW_BINARY_PATH`、核验 AgentServer DLL 路径与版本。外部 Python 回滚只接受协议 9 的 6.0.x；MFAA 主程序与原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.17.1 / MaaFramework 6.0.0，升级前必须同步重评并重建两侧运行时。`python/` 不入 Git。
 5. CWD 必须是项目根（截图/模板/相对路径都依赖），agent 里不要再 chdir。
 6. pipeline JSON 里的 `$__mpe_*` 键是 MPE 编辑器画布数据，框架忽略，**不要删**。
 7. AgentServer 进程内 Toolkit 不可用；创建 Controller 也不可用（绑定被路由到 stub 库，须 ctypes 直载真实 MaaFramework.dll，参考 esc action）；日志/截图保存由主进程侧 `config/maa_option.json` 控制。

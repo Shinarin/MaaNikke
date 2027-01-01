@@ -23,9 +23,9 @@ class ReleaseSyncTests(unittest.TestCase):
             path.write_text(f"new:{relative}", encoding="utf-8")
         (source / "python" / "maanikke-runtime.json").write_text(json.dumps({
             "schema_version": 1,
-            "maafw_version": "5.14.3",
-            "agent_protocol": 8,
-            "gui_maafw_series": "5.14",
+            "maafw_version": "6.0.0",
+            "agent_protocol": 9,
+            "gui_maafw_series": "6.0",
         }), encoding="utf-8")
         return source
 
@@ -38,9 +38,13 @@ class ReleaseSyncTests(unittest.TestCase):
             "DependencySetup_依赖库安装_win.bat",
             "python/old.txt",
             "runtimes/win-x64/native/old.txt",
-            "libs/MaaAgentBinary/old.txt",
-            "libs/MaaFramework.Binding.dll",
-            "libs/MaaFramework.Binding.Native.dll",
+            "libs/old.txt",
+            "plugins/win-x64/old.txt",
+            "MaaNikke.exe",
+            "MFAAvalonia.dll",
+            "MFAAvalonia.deps.json",
+            "MFAAvalonia.runtimeconfig.json",
+            "libloader.dll",
         ]
         for relative in old_files:
             path = target / relative
@@ -56,18 +60,32 @@ class ReleaseSyncTests(unittest.TestCase):
             source = self._source(work)
             target = self._old_target(work)
             backup = work / "backup"
-            with mock.patch.object(sync, "_verify_native_version", return_value="v5.14.3"):
+            with mock.patch.object(sync, "_verify_native_version", return_value="v6.0.0"):
                 summary = sync.sync_release_runtime(source, target, backup)
 
-            self.assertEqual(summary["agent_protocol"], 8)
+            self.assertEqual(summary["agent_protocol"], 9)
             self.assertEqual((target / "config" / "config.json").read_text(encoding="utf-8"), "user config")
             self.assertEqual((target / "agent" / "main.py").read_text(encoding="utf-8"), "new:agent/main.py")
             self.assertEqual((target / "interface.json").read_text(encoding="utf-8"), "new:interface.json")
             self.assertFalse((target / "agent" / "old.py").exists())
             self.assertTrue((target / "python" / "python.exe").is_file())
+            for name in ("MaaNikke.exe", "MFAAvalonia.dll", "MFAAvalonia.deps.json", "MFAAvalonia.runtimeconfig.json", "libloader.dll", "plugins/win-x64/MaaPluginDemo.dll"):
+                self.assertTrue((target / name).is_file(), name)
             self.assertEqual((backup / "agent" / "old.py").read_text(encoding="utf-8"), "old:agent/old.py")
+            self.assertEqual((backup / "libs" / "old.txt").read_text(encoding="utf-8"), "old:libs/old.txt")
             self.assertEqual((backup / "runtimes" / "win-x64" / "native" / "old.txt").read_text(encoding="utf-8"), "old:runtimes/win-x64/native/old.txt")
             self.assertTrue((source / "python" / "python.exe").is_file())
+
+    def test_running_process_is_rejected_before_any_change(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
+            work = Path(tmp)
+            source = self._source(work)
+            target = self._old_target(work)
+            with mock.patch.object(sync, "_verify_native_version", return_value="v6.0.0"), mock.patch.object(sync, "_assert_no_running_processes", side_effect=RuntimeError("目标目录程序正在运行"), create=True):
+                with self.assertRaisesRegex(RuntimeError, "正在运行"):
+                    sync.sync_release_runtime(source, target, work / "backup")
+            self.assertEqual((target / "interface.json").read_text(encoding="utf-8"), "old:interface.json")
+            self.assertTrue((target / "agent" / "old.py").is_file())
 
     def test_existing_backup_is_rejected_before_any_change(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
@@ -85,7 +103,7 @@ class ReleaseSyncTests(unittest.TestCase):
             work = Path(tmp)
             source = self._source(work)
             target = self._old_target(work)
-            with mock.patch.object(sync, "_verify_native_version", return_value="v5.14.3"), mock.patch.object(sync, "_copy_path", side_effect=OSError("backup failed")), mock.patch.object(sync, "_replace_path") as replace:
+            with mock.patch.object(sync, "_verify_native_version", return_value="v6.0.0"), mock.patch.object(sync, "_copy_path", side_effect=OSError("backup failed")), mock.patch.object(sync, "_replace_path") as replace:
                 with self.assertRaisesRegex(OSError, "backup failed"):
                     sync.sync_release_runtime(source, target, work / "backup")
 
@@ -109,8 +127,8 @@ class ReleaseSyncTests(unittest.TestCase):
                     raise OSError("injected sync failure")
                 real_replace(source_path, destination_path)
 
-            with mock.patch.object(sync, "_verify_native_version", return_value="v5.14.3"), mock.patch.object(sync, "_replace_path", side_effect=fail_second):
-                with self.assertRaisesRegex(OSError, "injected sync failure"):
+            with mock.patch.object(sync, "_verify_native_version", return_value="v6.0.0"), mock.patch.object(sync, "_replace_path", side_effect=fail_second):
+                with self.assertRaisesRegex(OSError, "injected"):
                     sync.sync_release_runtime(source, target, work / "backup")
 
             self.assertTrue((target / "agent" / "old.py").is_file())

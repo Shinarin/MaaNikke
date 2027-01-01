@@ -1,6 +1,6 @@
 ---
 name: maanikke-release
-description: MaaNikke 发版流程。当用户明确要求 push/发版/打包上传时执行完整流程（先从 git 记录补全 DEVLOG 未发布区缺失条目；changelog = 用户给的内容优先 + DEVLOG 未发布区条目过滤改写合并，用户没给就只用 DEVLOG 总结 → 写入 Changelog.md → DEVLOG 封存新版本线、版本号 +1 → 复制模板、更新 MFAA 框架、按 python/ 是否变更选择重建或复用并打包 zip → 有变更时同步完整运行时与三件套、无变更时只同步三件套到 C:\other\MaaNikke → git push → 创建 GitHub Release 并上传 zip → 备好 QQ 群发送材料：changelog 纯文本复制到剪贴板、告知 zip 路径，由用户自行粘贴发送）；用户只说 push 而无发版意图时，只做普通 git push，不触发本流程（DEVLOG 也不动）。
+description: MaaNikke 发版流程。当用户明确要求 push/发版/打包上传时执行完整流程（先从 git 记录补全 DEVLOG 未发布区缺失条目；changelog = 用户给的内容优先 + DEVLOG 未发布区条目过滤改写合并，用户没给就只用 DEVLOG 总结 → 写入 Changelog.md → DEVLOG 封存新版本线、版本号 +1 → 按 tools/pyruntime 与 tools/mfaruntime 是否有变更决定是否更新 Python/MFAA 运行时；zip 始终为完整可用包，仅业务变化时只更新/同步 agent/resource/interface → git push → 创建 GitHub Release 并上传 zip → 备好 QQ 群发送材料：changelog 纯文本复制到剪贴板、告知 zip 路径，由用户自行粘贴发送）；用户只说 push 而无发版意图时，只做普通 git push，不触发本流程（DEVLOG 也不动）。
 whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、发版、release、打包上传时触发
 ---
 
@@ -18,12 +18,12 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 - 开发留痕文件：`DEVLOG.md`（开发向），结构为：头部规则说明 → `## [未发布]` 区 → `---` → 各版本线（新上旧下）。平时每次改动由会话随手记录在未发布区；本流程负责发版时的合并与封存。
 - 版本字段：`interface.json` 的 `"version"`。注意 `"interface_version": 2` 是协议号，**绝不要动**。
 - 模板文件夹：`F:\MaaNikke历史版本备份\MaaNikke-win-x86_64-v3.x.x`（完整程序：exe、libs、runtimes、plugins、MaaAgentBinary、Assets、autoMaaNikke.bat/.py 等；已包含 agent/resource/interface.json 和完整 `python/`。构建时仍须用当前项目刷新三件套；内置运行时有变更才重新构建并替换 `python/`，无变更则复用模板中的现有运行时并校验）。
-- 内置 Agent 分界：**v3.0.0 起（所有 3.x 及后续版本）安装包一律内置 Python Agent**，模板和构建产物必须保留完整 `python/`，包括 Python 解释器、依赖、`MaaAgentServer.dll` 与 `maanikke-runtime.json`；不得退回系统 Python、只附带 Python 安装器或首次启动联网下载依赖。
-- MFAA 框架基线：`tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 Windows x64 包，MaaFramework 5.14.3 / Agent 协议 8。模板即使是旧版，也必须在构建目录先运行更新器，不能直接打包模板旧 DLL。
+- 内置 Agent 分界：**v3.0.0 起完整安装包一律内置 Python Agent**，完整包模板和构建产物必须保留完整 `python/`，包括 Python 解释器、依赖、`MaaAgentServer.dll` 与 `maanikke-runtime.json`；不得退回系统 Python、只附带 Python 安装器或首次启动联网下载依赖。只更新三件套的发版也输出完整 zip，只是不重新安装/同步运行时。
+- MFAA 框架基线：`tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.17.1 Windows x64 包，MaaFramework 6.0.0 / Agent 协议 9。完整包分支的模板即使是旧版，也必须在构建目录先运行更新器，不能直接打包模板旧主程序或 DLL。
 - 构建与产物位置：构建文件夹和 zip 都直接生成在 `F:\MaaNikke历史版本备份\` 内（与 v2.1.0~v2.1.6 的存放习惯一致），**不要放在项目根目录**。
-- 同步目录：`C:\other\MaaNikke`。内置 `python/` 有变更时，用同步脚本整体替换完整运行时与三件套；无变更时仍按旧流程只复制 agent/resource/interface.json，不重建、不同步 `python/`。
+- 同步目录：`C:\other\MaaNikke`。运行时变更是完整包分支，用同步脚本整体替换完整运行时、MFAA 主程序/框架与三件套；运行时无变化且安装目录基线校验通过时，只复制 agent/resource/interface.json，保留现有 Python 与 MFAA。
 - zip 命名：`MaaNikke-win-x86_64-v<新版本>.zip`（连字符、win-x86_64，与历史一致）。
-- zip 结构：根目录直接平铺 interface.json、agent、resource、python、MaaNikke.exe、libs 等共 18 个顶层条目，**含目录条目**（保留空目录），不多套一层文件夹。v3.0.0 起 `python/python.exe` 与 `python/maanikke-runtime.json` 必须存在。
+- zip 结构：所有发版的 zip 均为完整可用包，根目录平铺 interface.json、agent、resource、python、MaaNikke.exe、libs 等共 18 个顶层条目，**含目录条目**（保留空目录），不多套一层文件夹；`python/python.exe` 与 `python/maanikke-runtime.json` 必须存在。三件套只指本次更新和同步的组件，不限制 zip 内容。
 - 打包工具：Git Bash 的 tar 是 GNU tar，**造不了 zip**；用 Python zipfile（已实测）。
 - `.gitignore` 已含 `MaaNikke-win-x86_64-v*/` 排除规则（兜底，防止构建产物误入项目被提交）。
 - GitHub：仓库 `Shinarin/MaaNikke`，本机**无 gh CLI**；用 `git credential fill` 取 token 调 REST API（token 已验证有 `repo` scope，可建 Release）。token 严禁打印/写文件。
@@ -31,7 +31,7 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 
 ## 第一步：changelog + DEVLOG 封存 + 版本号
 
-1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。Release 的完整安装包提醒必须写明适用条件：“3.0.0 之前的版本升级需重新下载完整安装包，不再支持只替换三件套”。
+1. 读 `interface.json` 的 `version`，末位 +1；每段只能 0-9，逢 9 向左进位：`2.1.9→2.2.0`、`2.9.9→3.0.0`。Release 提醒在第二/三步确定模式后填写：完整包写明“v3.0.6 之前的任意版本（包括 v3.0.0–v3.0.5）升级需重新下载完整安装包或使用应用内完整包更新，不再支持只替换三件套”；三件套写明“仅更新 pipeline、custom 与 interface，Python/MFAA 运行时不变；zip 仍为完整可用包，旧协议版本必须先安装兼容的运行时基线”。
 2. **DEVLOG 未发布区补全（从 git 记录，2026-10-13 定案）**：用户自己改项目时往往不会随手记 DEVLOG，发版时先从 git 记录补齐：
    ```bash
    git log -1 --format=%H --grep="chore: release"   # 上个发版 commit
@@ -53,77 +53,148 @@ whenToUse: 用户给出本次更新内容（changelog）并明确要求 push、�
 4. DEVLOG.md 封存：把 `## [未发布]` 标题改为 `## vX.Y.Z - YYYY-MM-DD`（条目原样保留在线下，不删不改），并在头部规则说明之后重建空的 `## [未发布]` 区（保留 `---` 分隔结构，新上旧下）。
 5. `interface.json` 的 `version` 同步改为新版本号。
 
-## 第二步：在 F 盘备份目录复制 v3.x.x 模板并改名
+## 第二步：判定发版模式并准备构建目录
 
-```bash
-cp -r "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v3.x.x" "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>"
-```
+发版模式只看运行时是否变化，不看 `agent/` 下 custom Python 业务代码是否变化：
 
-## 第三步：更新 MFAA 框架、按需替换内置运行时、补足三件套、同步与打包
-
-内置 `python/` 是否变更以其唯一构建来源 `tools/pyruntime/` 为准：上个 release commit 之后该目录有 tracked diff、未提交改动或未跟踪文件，即视为有变更；否则视为无变更。两种分支都必须保留并校验完整 `python/`。
+- `tools/pyruntime/`（解释器、maafw、numpy、Pillow、StrEnum、协议清单或构建规则）有变化 → **更新运行时，发布完整包**。
+- `tools/mfaruntime/`（MFAA、MaaFramework、Binding、原生库或协议）有变化 → **更新运行时，发布完整包**。
+- 只有 `agent/`、`resource/`、`interface.json` 的 pipeline、custom 和业务配置变化 → **只更新三件套，但仍发布完整包**。
+- 即使锁文件没变，模板或安装目录的 Python/MFAA 基线校验失败，也必须更新运行时，不能把新三件套装到旧协议运行时上。
 
 ```bash
 set -euo pipefail
 TARGET="F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>"
 LAST_RELEASE=$(git log -1 --format=%H --grep="chore: release")
+test ! -e "$TARGET"
+
 if [ -z "$(git status --porcelain -- tools/pyruntime)" ] && git diff --quiet "$LAST_RELEASE" -- tools/pyruntime; then
   PYTHON_CHANGED=0
 else
   PYTHON_CHANGED=1
 fi
+if [ -z "$(git status --porcelain -- tools/mfaruntime)" ] && git diff --quiet "$LAST_RELEASE" -- tools/mfaruntime; then
+  MFAA_CHANGED=0
+else
+  MFAA_CHANGED=1
+fi
+RUNTIME_CHANGED=$((PYTHON_CHANGED || MFAA_CHANGED))
 
-# 两种分支都先用官方 MFAA 包更新框架，防止旧模板重新引入协议 7
+# 三件套安装前必须证明目标安装目录已经处于当前 Python/MFAA 基线；否则强制完整包
+if [ "$RUNTIME_CHANGED" = 0 ]; then
+  if ! PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('C:/other/MaaNikke/python'))"; then
+    RUNTIME_CHANGED=1
+  fi
+  if ! PYTHONPATH=tools/mfaruntime python -B -c "from pathlib import Path; from update_mfa_runtime import _verify_native_version; import json; lock=json.loads(Path('tools/mfaruntime/runtime-lock.json').read_text(encoding='utf-8')); _verify_native_version(Path('C:/other/MaaNikke'), lock['maafw_version'])"; then
+    RUNTIME_CHANGED=1
+  fi
+fi
+
+# 两种模式都复制完整 3.x 模板，最终 zip 均可独立运行
+cp -r "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v3.x.x" "$TARGET"
+
+# 模板自身也必须满足当前基线，否则即使锁没变也要更新运行时，不能打出不可用的新 Agent + 旧运行时包
+if [ "$RUNTIME_CHANGED" = 0 ]; then
+  if ! PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('$TARGET/python'))"; then
+    RUNTIME_CHANGED=1
+  fi
+  if ! PYTHONPATH=tools/mfaruntime python -B -c "from pathlib import Path; from update_mfa_runtime import _verify_native_version; import json; lock=json.loads(Path('tools/mfaruntime/runtime-lock.json').read_text(encoding='utf-8')); _verify_native_version(Path('$TARGET'), lock['maafw_version'])"; then
+    RUNTIME_CHANGED=1
+  fi
+fi
+```
+
+## 第三步：按模式更新、同步与打包
+
+### A. `RUNTIME_CHANGED=1`：更新运行时并发布完整包
+
+```bash
+# 更新 MFAA 主程序与框架，防止旧模板重新引入旧协议组件
 python -B tools/mfaruntime/update_mfa_runtime.py --target "$TARGET" --backup-dir "temp/mfaruntime-backup-v<新版本>-build"
 
+if [ "$PYTHON_CHANGED" = 0 ]; then
+  # 复用前按当前锁做语义基线与隔离自检；旧协议/错依赖自动转入重建
+  if ! PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('$TARGET/python'))"; then
+    PYTHON_CHANGED=1
+  fi
+fi
 if [ "$PYTHON_CHANGED" = 1 ]; then
-  # 构建脚本拒绝覆盖现有运行时；只删除本次新建构建副本里的旧 python/，再生成并整体替换
+  # 只删除本次新建构建副本里的旧 python/，再生成并整体替换
   test -d "$TARGET/python"
   rm -rf "$TARGET/python"
   python -B tools/pyruntime/build_python_runtime.py --target "$TARGET"
-else
-  # 无变更时保留模板 python/，只对复用的运行时做隔离与依赖自检
-  PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('$TARGET/python'))"
 fi
 
-cp -r agent resource "$TARGET/"
-cp interface.json "DependencySetup_依赖库安装_win.bat" "$TARGET/"
-find "$TARGET" -type d -name __pycache__ -prune -exec rm -rf {} +
-# 更新器 staging 位于构建目录 temp/；备份已在项目 temp/，打包前移除临时目录，避免改变顶层结构
-rm -rf "$TARGET/temp"
+```
 
-if [ "$PYTHON_CHANGED" = 1 ]; then
-  # 有变更：三件套、MFAA 框架与新 python/ 作为一个事务同步，任一失败均恢复旧组件
+MFAA 更新器使用 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.17.1 包及 SHA256，成套替换 MFAA 主程序、deps/runtimeconfig、libloader、完整官方 libs、插件和原生框架，暂存自检 MaaFramework 6.0.0 / 协议 9 后才安装；不得手工混配主程序或 DLL。Python 有变更时，构建脚本使用 `tools/pyruntime/runtime-lock.json` 校验每个下载文件的 SHA256，并在内置解释器中自检后再产出 `python/`；删除旧目录仅限本次新建的 F 盘构建副本，不能动模板、开发目录或安装目录。同步脚本先检查目标目录进程占用、验证完整构建、暂存新文件并备份旧组件，替换失败逐项回滚且清理异常不阻断备份恢复。已有缓存时可用 `--offline`；缓存缺失必须停止，不能退回用户侧 pip。若同步目录已有任一备份目录，脚本会拒绝执行，先停下报告，不要覆盖旧备份。
+
+### B. `RUNTIME_CHANGED=0`：只更新三件套，仍发布完整包
+
+```bash
+# 只同步 agent/resource/interface.json，保留安装目录现有 Python、MFAA 与原生组件
+cp -r agent resource "C:/other/MaaNikke/"
+cp interface.json "C:/other/MaaNikke/"
+```
+
+这里的“三件套”只表示**更新与同步范围**：只替换 `agent/`、`resource/`、`interface.json`，不重新安装 Python 或 MFAA。构建目录仍是完整 3.x 模板，最终 zip 始终包含 Python、MFAA 和全部运行时，用户直接下载即可使用；同步到 `C:/other/MaaNikke` 时才只复制这三个组件。
+
+### C. 两种模式共用
+
+```bash
+cp -r agent resource "$TARGET/"
+cp interface.json "$TARGET/"
+find "$TARGET" -type d -name __pycache__ -prune -exec rm -rf {} +
+if [ "$RUNTIME_CHANGED" = 1 ]; then
+  cp "DependencySetup_依赖库安装_win.bat" "$TARGET/"
+  # 当前三件套已复制到构建目录后，再执行完整事务同步，避免同步模板旧业务文件
   python -B tools/mfaruntime/sync_release_runtime.py \
     --source "$TARGET" \
     --target "C:/other/MaaNikke" \
     --backup-dir "C:/other/MaaNikke/temp/release-sync-backup-v<新版本>"
-else
-  # 无变更：沿用旧流程，只复制三件套，不触碰安装目录的 python/
-  cp -r agent resource "C:/other/MaaNikke/"
-  cp interface.json "C:/other/MaaNikke/"
+  rm -rf "$TARGET/temp"
 fi
-```
 
-MFAA 更新器使用 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 包及 SHA256，只替换原生框架、AgentBinary 与 managed Binding，暂存自检 MaaFramework 5.14.3 / 协议 8 后才安装；不得手工混配 DLL。Python 有变更时，构建脚本使用 `tools/pyruntime/runtime-lock.json` 校验每个下载文件的 SHA256，并在内置解释器中自检后再产出 `python/`；删除旧目录仅限本次新建的 F 盘构建副本，不能动模板、开发目录或安装目录。此时同步目录使用 `tools/mfaruntime/sync_release_runtime.py`，先验证完整构建、暂存新文件并备份旧组件，再整体替换三件套、MFAA 框架和 Python；备份失败不触碰现有安装，替换失败逐项回滚。Python 无变更时只执行三件套复制，不调用完整运行时同步脚本。已有缓存时可用 `--offline`；缓存缺失必须停止，不能退回用户侧 pip。若同步目录已有任一备份目录，脚本会拒绝执行，先停下报告，不要覆盖旧备份。
+# 打包前最终一致性校验：任一环节失败都必须停止并先修复，禁止带着失败结果强行打包或发布
+PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('$TARGET/python'))"
+PYTHONPATH=tools/mfaruntime python -B -c "from pathlib import Path; from update_mfa_runtime import _verify_native_version; import json; lock=json.loads(Path('tools/mfaruntime/runtime-lock.json').read_text(encoding='utf-8')); _verify_native_version(Path('$TARGET'), lock['maafw_version'])"
+if [ "$RUNTIME_CHANGED" = 1 ]; then
+  # 完整同步后也复核安装目录，确认不是只有构建目录通过而实际安装失败
+  PYTHONPATH=tools/pyruntime python -B -c "from pathlib import Path; from build_python_runtime import _self_check; _self_check(Path('C:/other/MaaNikke/python'))"
+  PYTHONPATH=tools/mfaruntime python -B -c "from pathlib import Path; from update_mfa_runtime import _verify_native_version; import json; lock=json.loads(Path('tools/mfaruntime/runtime-lock.json').read_text(encoding='utf-8')); _verify_native_version(Path('C:/other/MaaNikke'), lock['maafw_version'])"
+fi
 
-用 Python 打包（walk 时对 subdirs 也 z.write，以写入目录条目、保留空目录；zip 也生成在 F 盘备份目录）：
+# 两种模式都打包完整构建目录；三件套只是更新/同步范围，不是 zip 内容白名单
+TARGET="$TARGET" python - <<'PY'
+import os
+import zipfile
 
-```python
-import zipfile, os
-src = 'F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v<新版本>'
+src = os.environ['TARGET']
 out = src + '.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for root, subdirs, files in os.walk(src):
-        for d in subdirs:
-            p = os.path.join(root, d)
-            z.write(p, os.path.relpath(p, src))
-        for f in files:
-            p = os.path.join(root, f)
-            z.write(p, os.path.relpath(p, src))
+        for directory in subdirs:
+            path = os.path.join(root, directory)
+            z.write(path, os.path.relpath(path, src))
+        for filename in files:
+            path = os.path.join(root, filename)
+            z.write(path, os.path.relpath(path, src))
+with zipfile.ZipFile(out) as z:
+    assert z.testzip() is None
+    print(f'zip entries={len(z.infolist())} bytes={os.path.getsize(out)} mode=full-package')
+PY
 ```
 
-打包后校验：`testzip()` 返回 None；v3.0.0 起顶层条目 18 个、无嵌套同名文件夹；`python/python.exe`、`python/maanikke-runtime.json`、`python/Lib/site-packages/maa/bin/MaaAgentServer.dll`、`runtimes/win-x64/native/MaaFramework.dll` 与 `runtimes/win-x64/native/MaaAgentClient.dll` 必须存在，并用更新器确认原生版本为 5.14.3 / 协议 8。打印实际条目数和字节数作为发版记录，不用旧版固定文件数做断言；体积按本次实际构建报告。
+打包后校验：`testzip()` 返回 None；**zip 始终为完整包**，顶层条目 18 个，不得多套一层同名文件夹。必须包含 `MaaNikke.exe`、`MFAAvalonia.dll`、`MFAAvalonia.deps.json`、`MFAAvalonia.runtimeconfig.json`、`python/python.exe`、`python/maanikke-runtime.json`、`python/Lib/site-packages/maa/bin/MaaAgentServer.dll`、`runtimes/win-x64/native/MaaFramework.dll` 与 `runtimes/win-x64/native/MaaAgentClient.dll`，确保直接下载即可运行。`agent/main.py`、`resource/base/pipeline/default_pipeline.json` 和 `interface.json` 为本次更新的三件套，同步安装目录时只复制它们；运行时未变化时不重新安装 Python/MFAA。打印实际条目数和字节数作为发版记录，不用旧版固定文件数做断言；体积按本次实际构建报告。
+
+仅 `RUNTIME_CHANGED=1` 时，完整包校验通过后还要把新的运行时基线回写到 3.x 模板，供后续只更新三件套的发版复用；否则旧模板会让下一次业务发版再次被迫更新运行时。回写同样走事务同步并保留备份，不能无备份覆盖模板：
+
+```bash
+python -B tools/mfaruntime/sync_release_runtime.py \
+  --source "$TARGET" \
+  --target "F:/MaaNikke历史版本备份/MaaNikke-win-x86_64-v3.x.x" \
+  --backup-dir "temp/mfaruntime-backup-template-v<新版本>"
+```
 
 ## 第四步：push
 

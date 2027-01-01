@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "mfaa_version": "2.16.6",
-  "maafw_version": "5.14.3",
-  "agent_protocol": 8,
+  "mfaa_version": "2.17.1",
+  "maafw_version": "6.0.0",
+  "agent_protocol": 9,
   "artifact": {
-    "filename": "MFAAvalonia-v2.16.6-win-x64.zip",
-    "url": "https://github.com/MaaXYZ/MFAAvalonia/releases/download/v2.16.6/MFAAvalonia-v2.16.6-win-x64.zip",
-    "sha256": "01c5bd3747c50e1d302a69e4c5b728b956e4b3ede5eedfdb19afe546de072313"
+    "filename": "MFAAvalonia-v2.17.1-win-x64.zip",
+    "url": "https://github.com/MaaXYZ/MFAAvalonia/releases/download/v2.17.1/MFAAvalonia-v2.17.1-win-x64.zip",
+    "sha256": "825a414a4b2288af31ac513e6cde7532657ec57d063559de302a414b7c428d70"
   },
   "components": [
     {
@@ -15,18 +15,38 @@
       "type": "directory"
     },
     {
-      "source": "libs/MaaAgentBinary",
-      "destination": "libs/MaaAgentBinary",
+      "source": "libs",
+      "destination": "libs",
       "type": "directory"
     },
     {
-      "source": "libs/MaaFramework.Binding.dll",
-      "destination": "libs/MaaFramework.Binding.dll",
+      "source": "plugins/win-x64",
+      "destination": "plugins/win-x64",
+      "type": "directory"
+    },
+    {
+      "source": "MFAAvalonia.exe",
+      "destination": "MaaNikke.exe",
       "type": "file"
     },
     {
-      "source": "libs/MaaFramework.Binding.Native.dll",
-      "destination": "libs/MaaFramework.Binding.Native.dll",
+      "source": "MFAAvalonia.dll",
+      "destination": "MFAAvalonia.dll",
+      "type": "file"
+    },
+    {
+      "source": "MFAAvalonia.deps.json",
+      "destination": "MFAAvalonia.deps.json",
+      "type": "file"
+    },
+    {
+      "source": "MFAAvalonia.runtimeconfig.json",
+      "destination": "MFAAvalonia.runtimeconfig.json",
+      "type": "file"
+    },
+    {
+      "source": "libloader.dll",
+      "destination": "libloader.dll",
       "type": "file"
     }
   ],
@@ -37,6 +57,12 @@
     "runtimes/win-x64/native/MaaUtils.dll",
     "libs/MaaAgentBinary/maatouch/universal/maatouch",
     "libs/MaaFramework.Binding.dll",
-    "libs/MaaFramework.Binding.Native.dll"
+    "libs/MaaFramework.Binding.Native.dll",
+    "plugins/win-x64/MaaPluginDemo.dll",
+    "MaaNikke.exe",
+    "MFAAvalonia.dll",
+    "MFAAvalonia.deps.json",
+    "MFAAvalonia.runtimeconfig.json",
+    "libloader.dll"
   ]
 }

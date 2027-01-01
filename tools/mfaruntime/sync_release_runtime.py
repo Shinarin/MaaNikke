@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import sys
 
-from update_mfa_runtime import _copy_path, _remove_path, _replace_path, _verify_native_version
+from update_mfa_runtime import _assert_no_running_processes, _copy_path, _remove_path, _replace_path, _verify_native_version
 
 ROOT = Path(__file__).resolve().parents[2]
 SYNC_COMPONENTS = (
@@ -17,9 +17,13 @@ SYNC_COMPONENTS = (
     "DependencySetup_依赖库安装_win.bat",
     "python",
     "runtimes/win-x64/native",
-    "libs/MaaAgentBinary",
-    "libs/MaaFramework.Binding.dll",
-    "libs/MaaFramework.Binding.Native.dll",
+    "libs",
+    "plugins/win-x64",
+    "MaaNikke.exe",
+    "MFAAvalonia.dll",
+    "MFAAvalonia.deps.json",
+    "MFAAvalonia.runtimeconfig.json",
+    "libloader.dll",
 )
 REQUIRED_SOURCE_FILES = (
     "agent/main.py",
@@ -36,6 +40,12 @@ REQUIRED_SOURCE_FILES = (
     "libs/MaaAgentBinary/maatouch/universal/maatouch",
     "libs/MaaFramework.Binding.dll",
     "libs/MaaFramework.Binding.Native.dll",
+    "plugins/win-x64/MaaPluginDemo.dll",
+    "MaaNikke.exe",
+    "MFAAvalonia.dll",
+    "MFAAvalonia.deps.json",
+    "MFAAvalonia.runtimeconfig.json",
+    "libloader.dll",
 )
 
 
@@ -46,26 +56,29 @@ def _validate_source(source: Path) -> dict:
     manifest = json.loads((source / "python" / "maanikke-runtime.json").read_text(encoding="utf-8"))
     if (
         manifest.get("schema_version") != 1
-        or manifest.get("maafw_version") != "5.14.3"
-        or manifest.get("agent_protocol") != 8
-        or manifest.get("gui_maafw_series") != "5.14"
+        or manifest.get("maafw_version") != "6.0.0"
+        or manifest.get("agent_protocol") != 9
+        or manifest.get("gui_maafw_series") != "6.0"
     ):
         raise ValueError("Release Python runtime baseline mismatch")
-    native_version = _verify_native_version(source, "5.14.3")
+    native_version = _verify_native_version(source, "6.0.0")
     return {"manifest": manifest, "native_version": native_version}
 
 
 def _rollback(touched: list[str], target: Path, backup_dir: Path, install_error: Exception) -> None:
     errors = []
     for relative in reversed(touched):
+        destination = target / relative
+        backup = backup_dir / relative
         try:
-            destination = target / relative
-            backup = backup_dir / relative
             _remove_path(destination)
+        except Exception as rollback_error:
+            errors.append(f"{relative} 清理: {rollback_error}")
+        try:
             if backup.exists():
                 _copy_path(backup, destination)
         except Exception as rollback_error:
-            errors.append(f"{relative}: {rollback_error}")
+            errors.append(f"{relative} 恢复: {rollback_error}")
     if errors:
         raise RuntimeError(f"Release sync failed and rollback was incomplete: {'; '.join(errors)}") from install_error
 
@@ -86,6 +99,7 @@ def sync_release_runtime(source: Path, target: Path, backup_dir: Path) -> dict:
         if backup_dir.is_relative_to((target / relative).resolve()):
             raise ValueError("Backup directory cannot be inside a replaced component")
 
+    _assert_no_running_processes(target)
     verification = _validate_source(source)
     target.mkdir(parents=True, exist_ok=True)
     work_root = target / "temp"

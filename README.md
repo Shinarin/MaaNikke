@@ -11,18 +11,18 @@
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)]()
 [![Python](https://img.shields.io/badge/Python-3.14.7%20内置-3776AB.svg?logo=python&logoColor=white)]()
-[![MaaFramework](https://img.shields.io/badge/MaaFramework-5.14.3%20协议%208-brightgreen.svg)](https://github.com/MaaXYZ/MaaFramework)
+[![MaaFramework](https://img.shields.io/badge/MaaFramework-6.0.0%20协议%209-brightgreen.svg)](https://github.com/MaaXYZ/MaaFramework)
 [![下载最新版](https://img.shields.io/badge/download-最新版本-orange.svg)](https://github.com/Shinarin/MaaNikke/releases/latest)
 
 </div>
 
 ---
 
-## 🚨 3.0.0 前版本升级需重新下载完整安装包
+## 🚨 v3.0.6 之前的版本升级需重新下载完整安装包
 
-**从 v3.0.0 开始，Agent 使用的 Python、maafw、numpy、Pillow 等依赖全部内置在完整安装包的 `python/` 目录中，不再依赖系统 Python、PATH 或 pip。**
+**从 v3.0.0 开始，Agent 的 Python 与第三方依赖随完整包内置；从 v3.0.6 开始，MFAA 2.17.1、`maafw==6.0.0` 与 Agent 协议 9 成套生效，不再依赖系统 Python、PATH 或 pip。**
 
-因此，从 **3.0.0 之前的版本**升级到 v3.x 时，必须前往 [Releases](https://github.com/Shinarin/MaaNikke/releases/latest) **重新下载并解压完整安装包**；旧版目录不能只替换 `agent/`、`resource/`、`interface.json` 三件套，否则 Agent 会因缺少内置运行时而无法启动。配置可保留，但程序文件应以新完整包为准。
+因此，从 **v3.0.6 之前的任意版本**（包括 v3.0.0–v3.0.5）升级时，必须前往 [Releases](https://github.com/Shinarin/MaaNikke/releases/latest) **重新下载并解压完整安装包**，或使用应用内完整包更新；不能只替换 `agent/`、`resource/`、`interface.json` 三件套，否则 Agent 会因运行时与协议不匹配而无法启动。配置可保留，但程序文件应以新完整包为准。
 
 ## ⚠️ 声明
 
@@ -42,8 +42,8 @@
 ### 环境要求
 
 - **Windows 10/11（64 位）**，NIKKE **国服桌面端**，账号由 **WeGame** 登录启动。
-- **无需安装 Python 或 pip**。v3.0.0 起完整包已内置 Python 3.14.7、`maafw==5.14.3`、numpy、Pillow 及 Agent 原生库，Agent 启动不会联网下载依赖。
-- MFAA 原生框架与 Agent 统一为 **MaaFramework 5.14.3 / Agent 协议 8**，完整包已包含对应组件，无需手工替换 DLL。
+- **无需安装 Python 或 pip**。v3.0.6 起完整包已内置 Python 3.14.7、`maafw==6.0.0`、numpy、Pillow 及 Agent 原生库，Agent 启动不会联网下载依赖。
+- MFAA 主程序为 **2.17.1**，原生框架与 Agent 统一为 **MaaFramework 6.0.0 / Agent 协议 9**，完整包已包含对应组件，无需手工替换 DLL。
 - 系统仍需 MFAA GUI 所需的 **VC++ Redistributable 与 .NET Desktop Runtime 10**；缺少时可使用 `DependencySetup_依赖库安装_win.bat`。
 - `MaaNikke.exe` 及各启动脚本均需右键以**管理员身份**运行。
 - 方案 B（全程自动化）还需安装 **[AutoHotkey 2.0](https://www.autohotkey.com/)**。
@@ -78,7 +78,7 @@
 
 ### 更新方式
 
-**3.0.0 之前的版本升级到 v3.x 时，需重新下载完整安装包，不再支持只替换三件套。** 建议解压到新目录后按需迁移 `config/`；不要把旧版三件套覆盖到缺少 `python/` 的目录中继续使用。
+**v3.0.6 之前的任意版本（包括 v3.0.0–v3.0.5）升级时，需重新下载完整安装包或使用应用内完整包更新，不再支持只替换三件套。** 建议解压到新目录后按需迁移 `config/`；不要把新版三件套覆盖到旧协议运行时目录中继续使用。
 
 ## 🗂 程序组成
 

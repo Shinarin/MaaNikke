@@ -7,7 +7,7 @@
 >
 > **按需按节阅读，不要一次全读**；任务类型与章节的对应关系见 AGENTS.md 的"按需读取规则"。
 >
-> **v3.0.0 迁移基线**：Agent 的 Python 与第三方依赖随完整包内置，不再局限于系统 Python 环境。v3.0.0 及之后版本必须重新下载完整安装包，不能沿用只替换 `agent/`、`resource/`、`interface.json` 三件套的升级方式。
+> **v3.0.6 迁移基线**：v3.0.0 起 Agent 的 Python 与第三方依赖随完整包内置；v3.0.6 起 MFAA 2.17.1、`maafw==6.0.0` 与 Agent 协议 9 成套生效。v3.0.6 之前的任意版本（包括 v3.0.0–v3.0.5）升级必须重新下载完整安装包，不能沿用只替换 `agent/`、`resource/`、`interface.json` 三件套的升级方式。
 
 ## 目录
 
@@ -32,8 +32,8 @@
 
 **MaaNikke** 是《胜利女神：NIKKE》（国服桌面端）的每日任务自动化工具，基于 MaaFramework 生态构建：
 
-- **GUI 壳**：MFAAvalonia（MFAA，本地 v2.16.2，Avalonia/.NET 10，通用 MaaFramework 图形界面），即根目录 `MaaNikke.exe`。
-- **决策引擎**：MaaFramework 原生库 v5.14.3 / Agent 协议 8（`runtimes/win-x64/native` + `libs/`），负责截图、识别、点击、管线流转；由 `tools/mfaruntime/` 从官方 MFAA 2.16.6 包锁定更新。
+- **GUI 壳**：MFAAvalonia（MFAA，本地 v2.17.1，Avalonia/.NET 10，通用 MaaFramework 图形界面），即根目录 `MaaNikke.exe`。
+- **决策引擎**：MaaFramework 原生库 v6.0.0 / Agent 协议 9（`runtimes/win-x64/native` + `libs/`），负责截图、识别、点击、管线流转；由 `tools/mfaruntime/` 从官方 MFAA 2.17.1 包锁定更新。
 - **内置运行时**：`python/`（由 `tools/pyruntime/` 的锁文件构建），包含 Python、maafw、numpy、Pillow、StrEnum 与 Agent 原生库。
 - **业务逻辑主体**：Pipeline JSON（`resource/base/pipeline/`），声明式节点图，覆盖 21 个日常任务。
 - **自定义扩展**：Python Agent（`agent/`），承载 Pipeline 难以表达的自定义识别/动作，经 IPC 被主进程调用。
@@ -45,13 +45,13 @@
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| MFAAvalonia (GUI) | v2.16.2（本地部署） | 日志 `logs/log-*.log` 中"程序版本"；GUI 主程序未随框架替换 |
-| MaaFramework（原生运行时） | **v5.14.3 / Agent 协议 8** | 由 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.16.6 组件；当前部署日志为 5.14.3 |
+| MFAAvalonia (GUI) | v2.17.1 | 日志 `logs/log-*.log` 中"程序版本"；主程序随官方包成套更新 |
+| MaaFramework（原生运行时） | **v6.0.0 / Agent 协议 9** | 由 `tools/mfaruntime/runtime-lock.json` 固定官方 MFAA 2.17.1 组件；当前部署日志为 6.0.0 |
 | 内置 Python | **3.14.7 embeddable** | 由 `runtime-lock.json` 固定 URL 与 SHA256，不依赖系统安装 |
-| 内置 Python 包 `maafw` | **==5.14.3** | 构建时解压 wheel；启动时与生成的运行时清单严格比对 |
+| 内置 Python 包 `maafw` | **==6.0.0** | 构建时解压 wheel；启动时与生成的运行时清单严格比对 |
 | numpy / Pillow / StrEnum | **2.5.3 / 12.3.0 / 0.4.15** | cp314 wheel 成套锁定；Pillow 用于图像处理，StrEnum 是 maafw 的必带依赖 |
-| 外部 Python 回滚 | ≥3.10；maafw 仅接受 **5.13~5.16（协议 8）** | 默认也只校验；`MAANIKKE_ALLOW_AUTO_INSTALL=1` 才启用旧 pip 修复 |
-| interface.json | `interface_version: 2`；**v3.0.0 起更新必须下载完整包** | ProjectInterfaceV2 协议；具体资源版本以 `version` 字段为准 |
+| 外部 Python 回滚 | ≥3.10；maafw 仅接受 **6.0.x（协议 9）** | 默认也只校验；`MAANIKKE_ALLOW_AUTO_INSTALL=1` 才启用旧 pip 修复 |
+| interface.json | `interface_version: 2`；**v3.0.6 之前的版本升级必须下载完整包** | ProjectInterfaceV2 协议；具体资源版本以 `version` 字段为准 |
 
 ## 3. 目录结构（开发相关部分）
 
@@ -138,7 +138,7 @@ Tasker.AppendTask(entry, pipeline_override) 逐个任务入队执行
 
 - **AgentClient**：住在主进程（MFAA）内。MFAA 调 `MaaAgentClientCreateV2(identifier)` 创建，identifier 即通信 socket 标识（未配置时随机生成 8 位字符串；多实例时追加 `_实例ID` 防冲突）。
 - **AgentServer**：住在 Python 子进程（本项目 `agent/`），注册并执行 custom 代码。
-- **IPC**：由独立的 `MaaAgentBinary` 原生库实现（Windows 上默认本地管道；identifier 传纯数字 1-65535 时退化为 TCP 127.0.0.1 端口模式）。当前 maafw **5.13~5.16 同为 Agent 协议 8**，跨 minor 握手可用；项目锁定 **5.14.3**，MFAA 原生侧同为 5.14.3，MPE 5.16.1 也已实测握手成功。旧 5.12.x / 协议 7 不再被接受；未来版本升级仍以实际 `kProtocolVersion` 为准，不能只比较版本号。
+- **IPC**：由独立的 `MaaAgentBinary` 原生库实现（Windows 上默认本地管道；identifier 传纯数字 1-65535 时退化为 TCP 127.0.0.1 端口模式）。当前项目锁定 **6.0.0 / Agent 协议 9**，MFAA 原生侧同为 6.0.0；外部 Python 回滚接受 6.0.x。MPE 官方 2.3.0 的 6.1.0-rc.1 也使用协议 9，本机旧 MPE 需先升级。历史 5.13~5.16 / 协议 8 与 5.12.x / 协议 7 不再被接受；未来版本升级仍以实际 `kProtocolVersion` 为准，不能只比较版本号。
 - **握手方向**：Client 先监听 → 启动子进程并把 identifier 作为命令行参数传入 → 子进程 `AgentServer.start_up(socket_id)` 反向连接 Client。
 
 ### 6.2 interface.json 的 agent 字段（ProjectInterfaceV2）
@@ -189,9 +189,9 @@ MFAA: python/python.exe -u ./agent/main.py <socket_id>
              agent/ 加入 sys.path
       阶段1: bootstrap.configure_initial_runtime_paths(project_root)
              → RuntimePaths{project_root, agent_dir, work_root, config_dir, resource_dir, debug_dir}
-      阶段2: _ensure_maafw()：内置模式读取 python/maanikke-runtime.json，严格校验 Python、maafw、协议 8 与 GUI 5.14 基线，
-             清除外部 MAAFW_BINARY_PATH；agent_runtime 再核验最终 MaaAgentServer.dll 必须位于内置目录。
-             缺失/不匹配即报“重新下载完整包”，不调用 pip。外部 Python 回滚接受协议 8 的 5.13~5.16；
+      阶段2: _ensure_maafw()：内置模式读取 python/maanikke-runtime.json，严格校验 Python、maafw、协议 9 与 GUI 6.0 基线，
+             所有模式清除外部 MAAFW_BINARY_PATH；agent_runtime 在 custom 注册与 IPC 前核验 AgentServer DLL 路径及 MaaVersion()。
+             缺失/不匹配即报“重新下载完整包”，不调用 pip。外部 Python 回滚接受协议 9 的 6.0.x；
              只有 MAANIKKE_ALLOW_AUTO_INSTALL=1 时才沿用旧 pip 安装逻辑。
       阶段3: _ensure_custom_deps()：预检 numpy / Pillow / StrEnum，内置模式同时比对清单版本；外部模式受显式安装开关约束。
       阶段4: 解析 socket_id（优先 socket_id= 前缀参数，否则第一个位置参数）
@@ -392,7 +392,7 @@ class MyReco(CustomRecognition):
 1. **argv 真相**：子进程 argv 只有 `[脚本路径, socket_id]`；实例信息走 `MFA_INSTANCE_*` / `PI_*` 环境变量（§6.3）。`main.py` 兼容解析两种形式是防御性冗余。
 2. **custom param 是字符串**：绑定层把 param 序列化成 JSON 字符串传给 Python，必须 `parse_params`；直接 `argv.custom_action_param["k"]` 会炸。缺省 param 时框架传的是 JSON null（字符串 `"null"`），`parse_params` 已兼容为 `{}`。
 3. **内嵌字符串式 param 易出错**：pipeline 里 `custom_action_param` 也可以写成转义后的 JSON 字符串（而非对象），字符串里多一个逗号就是非法 JSON（smallevent1.json 曾因此导致 `ResetCount` 必败，已修复）。新增节点建议直接写对象形式。
-4. **内置版本锁定**：v3.0.0 起 `python/` 由 `tools/pyruntime/runtime-lock.json` 成套构建，内置 maafw 必须与生成的 `maanikke-runtime.json` 严格一致（当前 5.14.3 / 协议 8）；MFAA 原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.16.6 / MaaFramework 5.14.3。外部 Python 回滚只接受同为协议 8 的 5.13~5.16；协议 7 与 6.x 均拒绝。升级任一侧前必须同步评估协议并重建完整运行时。内置环境默认只校验不安装，旧 pip 修复仅限外部 Python 且须显式设置 `MAANIKKE_ALLOW_AUTO_INSTALL=1`。
+4. **内置版本锁定**：v3.0.0 起 `python/` 由 `tools/pyruntime/runtime-lock.json` 成套构建，内置 maafw 必须与生成的 `maanikke-runtime.json` 严格一致（当前 6.0.0 / 协议 9）；MFAA 主程序与原生组件由 `tools/mfaruntime/runtime-lock.json` 锁定为官方 MFAA 2.17.1 / MaaFramework 6.0.0。外部 Python 回滚只接受同为协议 9 的 6.0.x；旧 5.x 与未确认协议的版本均拒绝。升级任一侧前必须同步评估协议并重建完整运行时。内置环境默认只校验不安装，旧 pip 修复仅限外部 Python 且须显式设置 `MAANIKKE_ALLOW_AUTO_INSTALL=1`。
 5. **CWD 依赖**：MFAA 以项目根为 CWD 启动子进程，main.py 再次强制 `chdir` 到项目根；管线内相对路径、模板图加载都依赖这一点，不要在 agent 里再改 CWD。
 6. **`$__mpe_code` 元数据**：pipeline JSON 里的 `$__mpe_*` 键是 MaaPipelineEditor 的画布数据，框架忽略，**不要删**（编辑器要用）；手写节点无需加。
 7. **Toolkit 不可用**：AgentServer 进程内没有 Toolkit（§9.1）；日志、截图保存由主进程侧 `config/maa_option.json` 控制。

@@ -1,30 +1,22 @@
 {
-    "$__mpe_config_LiecauseRecoil": {
+    "$__mpe_config_ArkGuardian": {
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793524578226,
+            "lastSyncTime": 1798778211972,
             "isModifiedExternally": false,
             "isDeleted": false,
-            "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\LiecauseRecoil.json",
+            "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\ArkGuardian.json",
             "savedViewport": {
-                "x": -532,
-                "y": -509,
-                "zoom": 0.86
+                "x": -355,
+                "y": 11,
+                "zoom": 0.39
             },
-            "filename": "LiecauseRecoil",
-            "version": "v2.1.0"
+            "filename": "ArkGuardian",
+            "version": "v2.3.0"
         }
     },
-    "$__mpe_anchor_LiecauseRecoil_intoevent_re_anchor_LiecauseRecoil": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7492,
-                "y": 1884
-            }
-        }
-    },
-    "$__mpe_anchor_LiecauseRecoil_stagestart_anchor_LiecauseRecoil": {
+    "$__mpe_anchor_ArkGuardian_stagestart_anchor_ArkGuardian": {
         "$__mpe_code": {
             "position": {
                 "x": 6513,
@@ -32,7 +24,7 @@
             }
         }
     },
-    "$__mpe_anchor_LiecauseRecoilanchor_LiecauseRecoil": {
+    "$__mpe_anchor_ArkGuardiananchor_ArkGuardian": {
         "$__mpe_code": {
             "position": {
                 "x": 7753,
@@ -40,114 +32,101 @@
             }
         }
     },
-    "$__mpe_external_backtohomepage_LiecauseRecoil": {
+    "$__mpe_external_backtohomepage_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": -705,
-                "y": 1206
+                "x": 972,
+                "y": 3350
             }
         }
     },
-    "$__mpe_external_claimpassreward_LiecauseRecoil": {
+    "$__mpe_external_claimpassreward_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 1734,
-                "y": 4154
+                "x": 2253,
+                "y": 3615
             }
         }
     },
-    "$__mpe_external_event_noteam_LiecauseRecoil": {
+    "$__mpe_external_event_noteam_ArkGuardian": {
         "$__mpe_code": {
             "position": {
                 "x": 5672,
-                "y": 1945
+                "y": 1941
             }
         }
     },
-    "$__mpe_external_limitedeventshop_claim_LiecauseRecoil": {
+    "$__mpe_external_limitedeventshop_claim_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 2023,
-                "y": 2889
+                "x": 2307,
+                "y": 2296
             }
         }
     },
-    "$__mpe_group_event11_LiecauseRecoil": {
+    "$__mpe_group_event11_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 3247,
-                "y": 1012
+                "x": 3363,
+                "y": 1093
             },
             "color": "green",
             "childrenLabels": [
-                "LiecauseRecoil_into11_pic"
+                "ArkGuardian_into11",
+                "ArkGuardian_into11_pic",
+                "ArkGuardian_into11_return"
             ],
             "width": 400,
-            "height": 447
+            "height": 976
         }
     },
-    "$__mpe_group_兜底_LiecauseRecoil": {
+    "$__mpe_group_兜底_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 3242,
-                "y": -206
+                "x": 3366,
+                "y": -70
             },
             "color": "green",
             "childrenLabels": [
-                "LiecauseRecoil_canintoevent",
-                "LiecauseRecoil_canintoevent2",
-                "LiecauseRecoil_canintoevent_return"
+                "ArkGuardian_canintoevent",
+                "ArkGuardian_canintoevent2",
+                "ArkGuardian_canintoevent_return"
             ],
             "width": 348,
             "height": 1134
         }
     },
-    "$__mpe_group_分组_LiecauseRecoil": {
+    "$__mpe_group_分组_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 2494,
-                "y": 193
+                "x": 2564,
+                "y": 195
             },
             "color": "green",
             "childrenLabels": [
-                "LiecauseRecoil_12_no_end",
-                "LiecauseRecoil_12_no_end_ocr",
-                "LiecauseRecoil_12_no_end_pic"
+                "ArkGuardian_12_no_end",
+                "ArkGuardian_12_no_end_ocr",
+                "ArkGuardian_12_no_end_pic"
             ],
-            "width": 533,
+            "width": 657,
             "height": 617
         }
     },
-    "$__mpe_group_适配story2_LiecauseRecoil": {
+    "$__mpe_group_适配_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 377,
-                "y": 937
+                "x": 158,
+                "y": 127
             },
             "color": "blue",
             "childrenLabels": [
-                "LiecauseRecoil_check_intostory1",
-                "LiecauseRecoil_check_intostory2"
+                "ArkGuardian_into"
             ],
-            "width": 606,
-            "height": 367
+            "width": 437,
+            "height": 466
         }
     },
-    "$__mpe_group_适配商店_LiecauseRecoil": {
-        "$__mpe_code": {
-            "position": {
-                "x": 1095,
-                "y": 3203
-            },
-            "color": "blue",
-            "childrenLabels": [
-                "LiecauseRecoil_intoshop"
-            ],
-            "width": 400,
-            "height": 300
-        }
-    },
-    "$__mpe_group_适配困难按钮_LiecauseRecoil": {
+    "$__mpe_group_适配困难按钮_ArkGuardian": {
         "$__mpe_code": {
             "position": {
                 "x": 1841,
@@ -155,96 +134,56 @@
             },
             "color": "blue",
             "childrenLabels": [
-                "LiecauseRecoil_clickhard2"
+                "ArkGuardian_clickhard2"
             ],
             "width": 290,
             "height": 348
         }
     },
-    "$__mpe_group_适配挑战_LiecauseRecoil": {
+    "$__mpe_group_适配活动任务_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 746,
-                "y": 3583
+                "x": 1535,
+                "y": 2529
             },
             "color": "blue",
             "childrenLabels": [
-                "LiecauseRecoil_intochallenge"
+                "ArkGuardian_intoshop"
             ],
             "width": 400,
             "height": 300
         }
     },
-    "$__mpe_group_适配活动任务_LiecauseRecoil": {
+    "$__mpe_group_需适配enter点位_ArkGuardian": {
         "$__mpe_code": {
             "position": {
-                "x": 833,
-                "y": 1840
+                "x": 1109,
+                "y": 1215
             },
             "color": "blue",
             "childrenLabels": [
-                "claimLiecauseRecoil_qiandao"
-            ],
-            "width": 256,
-            "height": 290
-        }
-    },
-    "$__mpe_group_适配活动任务图标_LiecauseRecoil": {
-        "$__mpe_code": {
-            "position": {
-                "x": 991,
-                "y": 2149
-            },
-            "color": "blue",
-            "childrenLabels": [
-                "LiecauseRecoil_rewards"
-            ],
-            "width": 297,
-            "height": 412
-        }
-    },
-    "$__mpe_group_适配活动图标_LiecauseRecoil": {
-        "$__mpe_code": {
-            "position": {
-                "x": -465,
-                "y": 157
-            },
-            "color": "blue",
-            "childrenLabels": [
-                "LiecauseRecoil_into"
-            ],
-            "width": 348,
-            "height": 411
-        }
-    },
-    "$__mpe_group_需适配enter点位_LiecauseRecoil": {
-        "$__mpe_code": {
-            "position": {
-                "x": 908,
-                "y": 1207
-            },
-            "color": "green",
-            "childrenLabels": [
-                "LiecauseRecoil_eventstage_last"
+                "ArkGuardian_eventstage_last"
             ],
             "width": 400,
             "height": 300
         }
     },
-    "LiecauseRecoil": {
-        "anchor": "LiecauseRecoilanchor",
+    "ArkGuardian": {
+        "doc": "",
+        "enabled": true,
+        "anchor": "ArkGuardiananchor",
         "next": [
-            "LiecauseRecoil_checkhomepage",
+            "ArkGuardian_checkhomepage",
             "[JumpBack]backtohomepage"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -969,
-                "y": 625
+                "x": -259,
+                "y": 650
             }
         }
     },
-    "LiecauseRecoil_0item_count": {
+    "ArkGuardian_0item_count": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -262,65 +201,67 @@
             }
         },
         "next": [
-            "[Anchor]LiecauseRecoilanchor"
+            "[Anchor]ArkGuardiananchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 7487,
-                "y": 941
+                "x": 7477,
+                "y": 959
             }
         }
     },
-    "LiecauseRecoil_12_have_end": {
+    "ArkGuardian_12_have_end": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "LiecauseRecoil_12_no_end_pic",
-                    "LiecauseRecoil_12_no_end_ocr"
+                    "ArkGuardian_12_no_end_pic",
+                    "ArkGuardian_12_no_end_ocr"
                 ]
             }
         },
         "inverse": true,
         "next": [
-            "LiecauseRecoil_into11_pic"
+            "ArkGuardian_into11_pic",
+            "ArkGuardian_into11_return",
+            "ArkGuardian_into11"
         ],
         "on_error": [
-            "LiecauseRecoil_error"
+            "ArkGuardian_error"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2798,
-                "y": 1090
+                "x": 2802,
+                "y": 1211
             }
         }
     },
-    "LiecauseRecoil_12_no_end": {
+    "ArkGuardian_12_no_end": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "LiecauseRecoil_12_no_end_ocr",
-                    "LiecauseRecoil_12_no_end_pic"
+                    "ArkGuardian_12_no_end_ocr",
+                    "ArkGuardian_12_no_end_pic"
                 ]
             }
         },
         "next": [
-            "LiecauseRecoil_canintoevent",
-            "[JumpBack]LiecauseRecoil_canintoevent_return",
-            "LiecauseRecoil_canintoevent2"
+            "ArkGuardian_canintoevent",
+            "[JumpBack]ArkGuardian_canintoevent_return",
+            "ArkGuardian_canintoevent2"
         ],
         "on_error": [
-            "LiecauseRecoil_error"
+            "ArkGuardian_error"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2543,
-                "y": 571
+                "x": 2794,
+                "y": 542
             }
         }
     },
-    "LiecauseRecoil_12_no_end_ocr": {
+    "ArkGuardian_12_no_end_ocr": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -340,18 +281,19 @@
                     "NONE",
                     "None",
                     "none",
-                    "\\?"
+                    "\\?",
+                    "NO SIGNAL"
                 ]
             }
         },
         "$__mpe_code": {
             "position": {
-                "x": 2529,
-                "y": 290
+                "x": 2634,
+                "y": 298
             }
         }
     },
-    "LiecauseRecoil_12_no_end_pic": {
+    "ArkGuardian_12_no_end_pic": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -362,9 +304,8 @@
                     566
                 ],
                 "template": [
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story1_accessdenied.png",
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story2_accessdenied.png",
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story2_accessdenied.png"
+                    "limitedevent/ArkGuardian/ArkGuardian_normal_acessdenied.png",
+                    "limitedevent/ArkGuardian/ArkGuardian_hard_acessdenied.png"
                 ],
                 "threshold": [
                     0.85
@@ -373,12 +314,12 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 2775,
-                "y": 282
+                "x": 2964,
+                "y": 258
             }
         }
     },
-    "LiecauseRecoil_12_no_end_return": {
+    "ArkGuardian_12_no_end_return": {
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
@@ -387,19 +328,19 @@
             }
         }
     },
-    "LiecauseRecoil_canintoevent": {
+    "ArkGuardian_canintoevent": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    382,
-                    20,
-                    511,
-                    696
+                    420,
+                    141,
+                    449,
+                    501
                 ],
                 "template": [
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story2_into.png",
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_hard_into.png"
+                    "limitedevent/ArkGuardian/ArkGuardian_normal_into.png",
+                    "limitedevent/ArkGuardian/ArkGuardian_normal_into2.png"
                 ],
                 "threshold": [
                     0.85
@@ -413,16 +354,16 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "LiecauseRecoil_intofightpage"
+            "ArkGuardian_intofightpage"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3309,
-                "y": -123
+                "x": 3435,
+                "y": -17
             }
         }
     },
-    "LiecauseRecoil_canintoevent2": {
+    "ArkGuardian_canintoevent2": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -455,25 +396,44 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "LiecauseRecoil_intofightpage"
+            "ArkGuardian_intofightpage"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3315,
-                "y": 587
+                "x": 3429,
+                "y": 686
             }
         }
     },
-    "LiecauseRecoil_canintoevent_return": {
+    "ArkGuardian_canintoevent_return": {
         "max_hit": 5,
         "$__mpe_code": {
             "position": {
-                "x": 3316,
-                "y": 374
+                "x": 3419,
+                "y": 472
             }
         }
     },
-    "LiecauseRecoil_challengefight": {
+    "ArkGuardian_challenge_choose": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "SELECT"
+                ]
+            }
+        },
+        "next": [
+            "ArkGuardian_challengefight"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2669,
+                "y": 2972
+            }
+        }
+    },
+    "ArkGuardian_challengefight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -493,18 +453,18 @@
         },
         "timeout": 60000,
         "next": [
-            "LiecauseRecoil_checkchallengefinish",
-            "[JumpBack]LiecauseRecoil_challengeisfighting",
-            "LiecauseRecoil_challengefight"
+            "ArkGuardian_checkchallengefinish",
+            "[JumpBack]ArkGuardian_challengeisfighting",
+            "ArkGuardian_challengefight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2054,
-                "y": 3504
+                "x": 2981,
+                "y": 2925
             }
         }
     },
-    "LiecauseRecoil_challengeisfighting": {
+    "ArkGuardian_challengeisfighting": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -521,107 +481,12 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 2711,
-                "y": 3782
+                "x": 3351,
+                "y": 3249
             }
         }
     },
-    "LiecauseRecoil_check_intostory1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    6,
-                    102,
-                    39
-                ],
-                "expected": [
-                    "活动地区",
-                    "地区"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    490,
-                    553,
-                    48,
-                    13
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 702,
-                "y": 998
-            }
-        }
-    },
-    "LiecauseRecoil_check_intostory2": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    6,
-                    102,
-                    39
-                ],
-                "expected": [
-                    "活动地区",
-                    "地区"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    489,
-                    587,
-                    52,
-                    10
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 412,
-                "y": 1003
-            }
-        }
-    },
-    "LiecauseRecoil_check_story1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    361,
-                    233,
-                    596,
-                    247
-                ],
-                "expected": [
-                    "后开放",
-                    "需要通关"
-                ]
-            }
-        },
-        "next": [
-            "LiecauseRecoil_storyevent",
-            "[JumpBack]LiecauseRecoil_check_intostory1"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 434,
-                "y": 400
-            }
-        }
-    },
-    "LiecauseRecoil_checkchallengefinish": {
+    "ArkGuardian_checkchallengefinish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -645,12 +510,64 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2704,
-                "y": 3532
+                "x": 3344,
+                "y": 2999
             }
         }
     },
-    "LiecauseRecoil_checkfinish": {
+    "ArkGuardian_checkeventpage": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    90,
+                    200
+                ],
+                "expected": [
+                    "剧情活动",
+                    "剧情",
+                    "剧情"
+                ]
+            }
+        },
+        "next": [
+            "ArkGuardian_stage",
+            "ArkGuardian_mission",
+            "backtohomepage"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 669,
+                "y": 668
+            }
+        }
+    },
+    "ArkGuardian_checkeventpage1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    90,
+                    200
+                ],
+                "expected": [
+                    "剧情活动",
+                    "剧情"
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 666,
+                "y": 411
+            }
+        }
+    },
+    "ArkGuardian_checkfinish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -667,9 +584,9 @@
             }
         },
         "next": [
-            "LiecauseRecoil_nextstage",
-            "[JumpBack]LiecauseRecoil_nextstage_return",
-            "LiecauseRecoil_no_nextstage"
+            "ArkGuardian_nextstage",
+            "[JumpBack]ArkGuardian_nextstage_return",
+            "ArkGuardian_no_nextstage"
         ],
         "$__mpe_code": {
             "position": {
@@ -678,7 +595,7 @@
             }
         }
     },
-    "LiecauseRecoil_checkhomepage": {
+    "ArkGuardian_checkhomepage": {
         "recognition": {
             "type": "And",
             "param": {
@@ -689,82 +606,18 @@
             }
         },
         "next": [
-            "LiecauseRecoil_checkintoevent",
-            "[JumpBack]LiecauseRecoil_into",
-            "[JumpBack]LiecauseRecoil_exchange"
+            "ArkGuardian_checkeventpage",
+            "[JumpBack]ArkGuardian_into",
+            "[JumpBack]ArkGuardian_exchange"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -688,
-                "y": 629
+                "x": 77,
+                "y": 671
             }
         }
     },
-    "LiecauseRecoil_checkintoevent": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    6,
-                    102,
-                    39
-                ],
-                "expected": [
-                    "活动地区",
-                    "地区"
-                ]
-            }
-        },
-        "action": {
-            "type": "Custom",
-            "param": {
-                "custom_action": "ResetCount",
-                "custom_action_param": {
-                    "nodes": [
-                        "LiecauseRecoil_checkintoeventreturn"
-                    ],
-                    "strict": false
-                }
-            }
-        },
-        "next": [
-            "LiecauseRecoil_intoevent",
-            "claimLiecauseRecoil_claimrewards",
-            "LiecauseRecoil_claimrewards"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -387,
-                "y": 604
-            }
-        }
-    },
-    "LiecauseRecoil_checkintoevent2": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    0,
-                    6,
-                    102,
-                    39
-                ],
-                "expected": [
-                    "活动地区",
-                    "活动",
-                    "地区"
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": -37,
-                "y": 18
-            }
-        }
-    },
-    "LiecauseRecoil_checkintoevent_skip": {
+    "ArkGuardian_checkintoevent_skip": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -787,39 +640,61 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": -32,
-                "y": 220
+                "x": 662,
+                "y": 179
             }
         }
     },
-    "LiecauseRecoil_checkintoevent_touch": {
+    "ArkGuardian_checkmission1": {
         "recognition": {
             "type": "OCR",
             "param": {
-                "roi": [
-                    477,
-                    508,
-                    324,
-                    208
-                ],
                 "expected": [
-                    "TOUCH TO CONTINUE",
-                    "TOUCH",
-                    "CONTINUE"
+                    "任务"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 500,
+        "next": [
+            "ArkGuardian_claimrewards",
+            "ArkGuardian_checkmission1"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": -32,
-                "y": 427
+                "x": 1537,
+                "y": 1469
             }
         }
     },
-    "LiecauseRecoil_cjeckeventpage": {
+    "ArkGuardian_checkmission2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "limitedevent/eventsmissionbuttom_greenbg.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "ArkGuardian_claimrewards",
+            "ArkGuardian_checkmission2"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1543,
+                "y": 1747
+            }
+        }
+    },
+    "ArkGuardian_cjeckeventpage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -835,8 +710,8 @@
             }
         },
         "next": [
-            "LiecauseRecoil_0item_count",
-            "LiecauseRecoil_item_count"
+            "ArkGuardian_0item_count",
+            "ArkGuardian_item_count"
         ],
         "$__mpe_code": {
             "position": {
@@ -845,36 +720,38 @@
             }
         }
     },
-    "LiecauseRecoil_claimrewards": {
-        "max_hit": 1,
-        "next": [
-            "LiecauseRecoil_rewards",
-            "LiecauseRecoil_rewards2"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 710,
-                "y": 2396
-            }
-        }
-    },
-    "LiecauseRecoil_claimrewards_juese": {
+    "ArkGuardian_claimrewards": {
         "recognition": {
             "type": "OCR",
             "param": {
+                "roi": [
+                    417,
+                    504,
+                    477,
+                    200
+                ],
                 "expected": [
-                    "确认"
+                    "全部领取"
                 ]
             }
         },
+        "action": {
+            "type": "Click"
+        },
+        "repeat": 10,
+        "repeat_delay": 500,
+        "next": [
+            "ArkGuardian_claimrewardsdaily",
+            "ArkGuardian_claimrewardsdailypage"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 1679,
-                "y": 2184
+                "x": 1898,
+                "y": 1460
             }
         }
     },
-    "LiecauseRecoil_claimrewardsdaily": {
+    "ArkGuardian_claimrewardsdaily": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -898,17 +775,17 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_claimrewardsdailypage",
-            "LiecauseRecoil_claimrewardsdaily"
+            "ArkGuardian_claimrewardsdailypage",
+            "ArkGuardian_claimrewardsdaily"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1690,
-                "y": 2525
+                "x": 2228,
+                "y": 1489
             }
         }
     },
-    "LiecauseRecoil_claimrewardsdailypage": {
+    "ArkGuardian_claimrewardsdailypage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -937,41 +814,41 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "LiecauseRecoil_findshopbuttom",
-            "LiecauseRecoil_claimrewardsdailypage"
+            "ArkGuardian_findshopbuttom",
+            "ArkGuardian_claimrewardsdailypage"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1981,
-                "y": 2320
+                "x": 2219,
+                "y": 1788
             }
         }
     },
-    "LiecauseRecoil_claimshop": {
+    "ArkGuardian_claimshop": {
         "next": [
-            "LiecauseRecoil_inshop",
-            "[JumpBack]LiecauseRecoil_intoshop"
+            "ArkGuardian_inshop",
+            "[JumpBack]ArkGuardian_intoshop"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 797,
-                "y": 3041
+                "x": 1269,
+                "y": 2265
             }
         }
     },
-    "LiecauseRecoil_claimshoprewards": {
+    "ArkGuardian_claimshoprewards": {
         "max_hit": 1,
         "next": [
             "limitedeventshop_claim"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1680,
-                "y": 2838
+                "x": 1985,
+                "y": 2240
             }
         }
     },
-    "LiecauseRecoil_clickhard1": {
+    "ArkGuardian_clickhard1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -993,16 +870,16 @@
         "repeat": 3,
         "repeat_delay": 500,
         "next": [
-            "LiecauseRecoil_swipestage_re"
+            "ArkGuardian_swipestage_re"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1880,
-                "y": 514
+                "x": 1874,
+                "y": 537
             }
         }
     },
-    "LiecauseRecoil_clickhard2": {
+    "ArkGuardian_clickhard2": {
         "action": {
             "type": "Click",
             "param": {
@@ -1017,7 +894,7 @@
         "repeat": 3,
         "repeat_delay": 500,
         "next": [
-            "LiecauseRecoil_swipestage_re"
+            "ArkGuardian_swipestage_re"
         ],
         "$__mpe_code": {
             "position": {
@@ -1026,7 +903,7 @@
             }
         }
     },
-    "LiecauseRecoil_comfirmchallenge": {
+    "ArkGuardian_comfirmchallenge": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1042,18 +919,18 @@
             }
         },
         "next": [
-            "LiecauseRecoil_havechalengechance2",
-            "[JumpBack]LiecauseRecoil_havechalengechance2_return",
+            "ArkGuardian_havechalengechance",
+            "[JumpBack]ArkGuardian_havechalengechance_return",
             "claimpassreward"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1240,
-                "y": 3619
+                "x": 1941,
+                "y": 2943
             }
         }
     },
-    "LiecauseRecoil_endshop": {
+    "ArkGuardian_endshop": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1072,37 +949,37 @@
             "type": "Click",
             "param": {
                 "target": [
-                    24,
-                    672,
-                    46,
-                    14
+                    25,
+                    673,
+                    45,
+                    12
                 ]
             }
         },
         "post_wait_freezes": 1000,
         "next": [
-            "LiecauseRecoil_intochallenge",
-            "LiecauseRecoil_endshop"
+            "ArkGuardian_intochallenge",
+            "ArkGuardian_endshop"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1697,
-                "y": 3090
+                "x": 2001,
+                "y": 2523
             }
         }
     },
-    "LiecauseRecoil_error": {
+    "ArkGuardian_error": {
         "next": [
-            "[Anchor]LiecauseRecoilanchor"
+            "[Anchor]ArkGuardiananchor"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3117,
-                "y": 1506
+                "x": 3133,
+                "y": 1773
             }
         }
     },
-    "LiecauseRecoil_eventstage": {
+    "ArkGuardian_eventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1118,17 +995,17 @@
             }
         },
         "next": [
-            "LiecauseRecoil_clickhard1",
-            "LiecauseRecoil_clickhard2"
+            "ArkGuardian_clickhard1",
+            "ArkGuardian_clickhard2"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1561,
-                "y": 666
+                "x": 1562,
+                "y": 689
             }
         }
     },
-    "LiecauseRecoil_eventstage_last": {
+    "ArkGuardian_eventstage_last": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1139,7 +1016,7 @@
                     693
                 ],
                 "expected": [
-                    "剩余时间"
+                    "加成奖励妮姬"
                 ]
             }
         },
@@ -1147,45 +1024,45 @@
             "type": "Click",
             "param": {
                 "target_offset": [
-                    18,
-                    -38,
-                    8,
-                    -8
+                    0,
+                    -40,
+                    0,
+                    0
                 ]
             }
         },
         "$__mpe_code": {
             "position": {
-                "x": 976,
-                "y": 1263
+                "x": 1165,
+                "y": 1272
             }
         }
     },
-    "LiecauseRecoil_eventstage_return_last": {
+    "ArkGuardian_eventstage_return_last": {
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
-                "x": 990,
-                "y": 995
+                "x": 1233,
+                "y": 993
             }
         }
     },
-    "LiecauseRecoil_exchange": {
+    "ArkGuardian_exchange": {
         "max_hit": 5,
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    774,
-                    553,
-                    247,
-                    121
+                    904,
+                    580,
+                    132,
+                    98
                 ],
                 "template": [
-                    "exchange.png"
+                    "limitedevent/eventsexchange.png"
                 ],
                 "threshold": [
-                    0.8
+                    0.9
                 ]
             }
         },
@@ -1194,12 +1071,12 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": -383,
-                "y": 981
+                "x": 388,
+                "y": 1167
             }
         }
     },
-    "LiecauseRecoil_findshopbuttom": {
+    "ArkGuardian_findshopbuttom": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1215,16 +1092,16 @@
             }
         },
         "next": [
-            "LiecauseRecoil_claimshop"
+            "ArkGuardian_claimshop"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2287,
-                "y": 2541
+                "x": 2565,
+                "y": 1832
             }
         }
     },
-    "LiecauseRecoil_finish": {
+    "ArkGuardian_finish": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1245,10 +1122,9 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_cjeckeventpage",
-            "[JumpBack]LiecauseRecoil_jumpstory",
-            "LiecauseRecoil_newspace",
-            "[JumpBack]LiecauseRecoil_finish_click"
+            "ArkGuardian_cjeckeventpage",
+            "[JumpBack]ArkGuardian_jumpstory",
+            "[JumpBack]ArkGuardian_finish_click"
         ],
         "$__mpe_code": {
             "position": {
@@ -1257,7 +1133,7 @@
             }
         }
     },
-    "LiecauseRecoil_finish_click": {
+    "ArkGuardian_finish_click": {
         "action": {
             "type": "Click",
             "param": {
@@ -1271,12 +1147,12 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 7176,
-                "y": 1290
+                "x": 6996,
+                "y": 1297
             }
         }
     },
-    "LiecauseRecoil_havechalengechance2": {
+    "ArkGuardian_havechalengechance": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1296,25 +1172,26 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_challengefight"
+            "ArkGuardian_havechalengechance",
+            "ArkGuardian_challenge_choose"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1717,
-                "y": 3524
+                "x": 2320,
+                "y": 2937
             }
         }
     },
-    "LiecauseRecoil_havechalengechance2_return": {
+    "ArkGuardian_havechalengechance_return": {
         "max_hit": 10,
         "$__mpe_code": {
             "position": {
-                "x": 1712,
-                "y": 3772
+                "x": 2319,
+                "y": 3215
             }
         }
     },
-    "LiecauseRecoil_inshop": {
+    "ArkGuardian_inshop": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1330,28 +1207,28 @@
             }
         },
         "next": [
-            "[JumpBack]LiecauseRecoil_claimshoprewards",
-            "LiecauseRecoil_endshop"
+            "[JumpBack]ArkGuardian_claimshoprewards",
+            "ArkGuardian_endshop"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1181,
-                "y": 2941
+                "x": 1673,
+                "y": 2241
             }
         }
     },
-    "LiecauseRecoil_into": {
+    "ArkGuardian_into": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    762,
-                    426,
-                    289,
-                    243
+                    756,
+                    506,
+                    268,
+                    167
                 ],
                 "template": [
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil.png"
+                    "limitedevent/ArkGuardian/ArkGuardian_into.png"
                 ]
             }
         },
@@ -1360,34 +1237,63 @@
         },
         "timeout": 180000,
         "next": [
-            "LiecauseRecoil_checkintoevent2",
-            "[JumpBack]LiecauseRecoil_checkintoevent_skip",
-            "[JumpBack]LiecauseRecoil_checkintoevent_touch",
-            "LiecauseRecoil_into"
+            "ArkGuardian_checkeventpage1",
+            "[JumpBack]ArkGuardian_checkintoevent_skip",
+            "ArkGuardian_into"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -397,
-                "y": 188
+                "x": 285,
+                "y": 209
             }
         }
     },
-    "LiecauseRecoil_into11_pic": {
+    "ArkGuardian_into11": {
+        "doc": "待补充 Event 11 专属关卡文字",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    361,
+                    134,
+                    566,
+                    530
+                ],
+                "expected": [
+                    "REPEAT",
+                    "Repeat",
+                    "repeat"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "ArkGuardian_startquickfight"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3441,
+                "y": 1759
+            }
+        }
+    },
+    "ArkGuardian_into11_pic": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    382,
-                    20,
-                    511,
-                    696
+                    440,
+                    217,
+                    419,
+                    412
                 ],
                 "template": [
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story1_replace.png",
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story2_replace.png",
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_story2_hard_replace.png"
+                    "limitedevent/ArkGuardian/ArkGuardian_normal_repeat.png",
+                    "limitedevent/ArkGuardian/ArkGuardian_hard_repeat.png"
                 ],
-                "green_mask": true,
                 "order_by": "Vertical",
                 "index": -1
             }
@@ -1396,24 +1302,36 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_startquickfight"
+            "ArkGuardian_startquickfight"
+        ],
+        "on_error": [
+            "ArkGuardian_into11"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3328,
-                "y": 1066
+                "x": 3444,
+                "y": 1147
             }
         }
     },
-    "LiecauseRecoil_intochallenge": {
+    "ArkGuardian_into11_return": {
+        "max_hit": 5,
+        "$__mpe_code": {
+            "position": {
+                "x": 3444,
+                "y": 1564
+            }
+        }
+    },
+    "ArkGuardian_intochallenge": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    406,
-                    463,
-                    479,
-                    225
+                    331,
+                    1,
+                    579,
+                    717
                 ],
                 "expected": [
                     "挑战"
@@ -1424,25 +1342,25 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_comfirmchallenge",
-            "LiecauseRecoil_intochallenge"
+            "ArkGuardian_comfirmchallenge",
+            "ArkGuardian_intochallenge"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 849,
-                "y": 3625
+                "x": 1568,
+                "y": 2945
             }
         }
     },
-    "LiecauseRecoil_intoerroreventstage": {
+    "ArkGuardian_intoerroreventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    439,
-                    54,
-                    406,
-                    626
+                    461,
+                    96,
+                    358,
+                    539
                 ],
                 "expected": [
                     "帮助",
@@ -1457,47 +1375,21 @@
             "type": "Click",
             "param": {
                 "target": [
-                    39,
-                    670,
-                    37,
-                    20
+                    883,
+                    430,
+                    43,
+                    114
                 ]
             }
         },
         "$__mpe_code": {
             "position": {
-                "x": 1353,
-                "y": 1222
+                "x": 1554,
+                "y": 1230
             }
         }
     },
-    "LiecauseRecoil_intoevent": {
-        "max_hit": 1,
-        "next": [
-            "LiecauseRecoil_intoevent_re"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -91,
-                "y": 645
-            }
-        }
-    },
-    "LiecauseRecoil_intoevent_re": {
-        "anchor": "LiecauseRecoil_intoevent_re_anchor",
-        "next": [
-            "LiecauseRecoil_check_story1",
-            "LiecauseRecoil_storyevent",
-            "[JumpBack]LiecauseRecoil_check_intostory2"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 173,
-                "y": 642
-            }
-        }
-    },
-    "LiecauseRecoil_intoeventstage": {
+    "ArkGuardian_intoeventstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1524,12 +1416,12 @@
         "post_wait_freezes": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 1359,
-                "y": 944
+                "x": 1554,
+                "y": 968
             }
         }
     },
-    "LiecauseRecoil_intofight": {
+    "ArkGuardian_intofight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1549,10 +1441,10 @@
         },
         "timeout": 60000,
         "next": [
-            "[JumpBack]LiecauseRecoil_noteam",
-            "LiecauseRecoil_nochance2",
-            "LiecauseRecoil_intofight",
-            "LiecauseRecoil_stagestart"
+            "[JumpBack]ArkGuardian_noteam",
+            "ArkGuardian_nochance2",
+            "ArkGuardian_intofight",
+            "ArkGuardian_stagestart"
         ],
         "$__mpe_code": {
             "position": {
@@ -1561,7 +1453,7 @@
             }
         }
     },
-    "LiecauseRecoil_intofightpage": {
+    "ArkGuardian_intofightpage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1578,25 +1470,25 @@
         },
         "post_wait_freezes": 500,
         "next": [
-            "LiecauseRecoil_startquickfight",
-            "LiecauseRecoil_no_startquickfight"
+            "ArkGuardian_startquickfight",
+            "ArkGuardian_no_startquickfight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3781,
-                "y": 721
+                "x": 3868,
+                "y": 852
             }
         }
     },
-    "LiecauseRecoil_intoshop": {
+    "ArkGuardian_intoshop": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    406,
-                    463,
-                    479,
-                    225
+                    331,
+                    1,
+                    579,
+                    717
                 ],
                 "expected": [
                     "商店"
@@ -1609,12 +1501,12 @@
         "post_wait_freezes": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 1176,
-                "y": 3252
+                "x": 1613,
+                "y": 2580
             }
         }
     },
-    "LiecauseRecoil_isfighting": {
+    "ArkGuardian_isfighting": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
@@ -1636,7 +1528,7 @@
             }
         }
     },
-    "LiecauseRecoil_isfighting2": {
+    "ArkGuardian_isfighting2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1660,7 +1552,7 @@
             }
         }
     },
-    "LiecauseRecoil_item_count": {
+    "ArkGuardian_item_count": {
         "recognition": {
             "type": "Custom",
             "param": {
@@ -1679,7 +1571,7 @@
         },
         "inverse": true,
         "next": [
-            "LiecauseRecoil_sweipdown"
+            "ArkGuardian_sweipdown"
         ],
         "$__mpe_code": {
             "position": {
@@ -1688,7 +1580,7 @@
             }
         }
     },
-    "LiecauseRecoil_jumpstory": {
+    "ArkGuardian_jumpstory": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1719,36 +1611,20 @@
             }
         }
     },
-    "LiecauseRecoil_newspace": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    374,
-                    193,
-                    543,
-                    260
-                ],
-                "expected": [
-                    "前往区域"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 1000,
+    "ArkGuardian_mission": {
+        "max_hit": 1,
         "next": [
-            "[Anchor]LiecauseRecoil_intoevent_re_anchor"
+            "ArkGuardian_checkmission1",
+            "ArkGuardian_checkmission2"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 7198,
-                "y": 1808
+                "x": 1102,
+                "y": 1588
             }
         }
     },
-    "LiecauseRecoil_nextstage": {
+    "ArkGuardian_nextstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1770,9 +1646,9 @@
         },
         "timeout": 60000,
         "next": [
-            "LiecauseRecoil_nochance1",
-            "LiecauseRecoil_nextstage",
-            "[Anchor]LiecauseRecoil_stagestart_anchor"
+            "ArkGuardian_nochance1",
+            "ArkGuardian_nextstage",
+            "[Anchor]ArkGuardian_stagestart_anchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -1781,7 +1657,7 @@
             }
         }
     },
-    "LiecauseRecoil_nextstage_return": {
+    "ArkGuardian_nextstage_return": {
         "max_hit": 5,
         "$__mpe_code": {
             "position": {
@@ -1790,7 +1666,7 @@
             }
         }
     },
-    "LiecauseRecoil_no_nextstage": {
+    "ArkGuardian_no_nextstage": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1807,7 +1683,7 @@
         },
         "inverse": true,
         "next": [
-            "LiecauseRecoil_finish"
+            "ArkGuardian_finish"
         ],
         "$__mpe_code": {
             "position": {
@@ -1816,7 +1692,7 @@
             }
         }
     },
-    "LiecauseRecoil_no_startquickfight": {
+    "ArkGuardian_no_startquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1833,16 +1709,16 @@
         },
         "inverse": true,
         "next": [
-            "LiecauseRecoil_intofight"
+            "ArkGuardian_intofight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4236,
-                "y": 1045
+                "x": 4314,
+                "y": 1205
             }
         }
     },
-    "LiecauseRecoil_nochance1": {
+    "ArkGuardian_nochance1": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1858,7 +1734,7 @@
             }
         },
         "next": [
-            "LiecauseRecoil_finish"
+            "ArkGuardian_finish"
         ],
         "$__mpe_code": {
             "position": {
@@ -1867,7 +1743,7 @@
             }
         }
     },
-    "LiecauseRecoil_nochance2": {
+    "ArkGuardian_nochance2": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1883,7 +1759,7 @@
             }
         },
         "next": [
-            "[Anchor]LiecauseRecoilanchor"
+            "[Anchor]ArkGuardiananchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -1892,7 +1768,7 @@
             }
         }
     },
-    "LiecauseRecoil_noquickfight": {
+    "ArkGuardian_noquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1909,16 +1785,16 @@
             }
         },
         "next": [
-            "LiecauseRecoil_intofight"
+            "ArkGuardian_intofight"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4549,
-                "y": 813
+                "x": 4633,
+                "y": 864
             }
         }
     },
-    "LiecauseRecoil_noteam": {
+    "ArkGuardian_noteam": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1944,7 +1820,7 @@
             }
         }
     },
-    "LiecauseRecoil_quickfightmax": {
+    "ArkGuardian_quickfightmax": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1965,7 +1841,7 @@
         },
         "repeat": 3,
         "next": [
-            "LiecauseRecoil_startquickfightmax"
+            "ArkGuardian_startquickfightmax"
         ],
         "$__mpe_code": {
             "position": {
@@ -1974,7 +1850,7 @@
             }
         }
     },
-    "LiecauseRecoil_quickfightmaxconfirm": {
+    "ArkGuardian_quickfightmaxconfirm": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1997,7 +1873,7 @@
         },
         "repeat": 5,
         "next": [
-            "[Anchor]LiecauseRecoilanchor"
+            "[Anchor]ArkGuardiananchor"
         ],
         "$__mpe_code": {
             "position": {
@@ -2006,128 +1882,45 @@
             }
         }
     },
-    "LiecauseRecoil_rewards": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1181,
-                    89,
-                    98,
-                    128
-                ],
-                "template": [
-                    "limitedevent/LiecauseRecoil/LiecauseRecoil_mission.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 1000,
+    "ArkGuardian_stage": {
+        "max_hit": 1,
         "next": [
-            "LiecauseRecoil_rewardsdaily",
-            "LiecauseRecoil_rewards"
+            "ArkGuardian_stroy2"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1030,
-                "y": 2196
+                "x": 950,
+                "y": 693
             }
         }
     },
-    "LiecauseRecoil_rewards2": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1191,
-                    112,
-                    86,
-                    168
-                ],
-                "expected": [
-                    "任务"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 1000,
-        "next": [
-            "LiecauseRecoil_rewardsdaily",
-            "LiecauseRecoil_rewards2"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1026,
-                "y": 2587
-            }
-        }
-    },
-    "LiecauseRecoil_rewardsdaily": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    451,
-                    589,
-                    377,
-                    93
-                ],
-                "expected": [
-                    "全部领取",
-                    "全部",
-                    "领取"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "repeat": 8,
-        "repeat_delay": 500,
-        "next": [
-            "LiecauseRecoil_claimrewardsdailypage",
-            "LiecauseRecoil_claimrewardsdaily",
-            "[JumpBack]LiecauseRecoil_claimrewards_juese"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1386,
-                "y": 2345
-            }
-        }
-    },
-    "LiecauseRecoil_stagestart": {
+    "ArkGuardian_stagestart": {
         "recognition": {
             "type": "Or",
             "param": {
                 "any_of": [
-                    "LiecauseRecoil_isfighting",
-                    "LiecauseRecoil_isfighting2",
-                    "LiecauseRecoil_jumpstory"
+                    "ArkGuardian_isfighting",
+                    "ArkGuardian_isfighting2",
+                    "ArkGuardian_jumpstory"
                 ]
             }
         },
-        "anchor": "LiecauseRecoil_stagestart_anchor",
+        "anchor": "ArkGuardian_stagestart_anchor",
         "timeout": 180000,
         "next": [
-            "LiecauseRecoil_checkfinish",
-            "[JumpBack]LiecauseRecoil_isfighting",
-            "[JumpBack]LiecauseRecoil_isfighting2",
-            "[JumpBack]LiecauseRecoil_jumpstory",
-            "LiecauseRecoil_newspace"
+            "ArkGuardian_checkfinish",
+            "[JumpBack]ArkGuardian_isfighting",
+            "[JumpBack]ArkGuardian_isfighting2",
+            "[JumpBack]ArkGuardian_jumpstory"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 5569,
-                "y": 956
+                "y": 952
             }
         }
     },
-    "LiecauseRecoil_startquickfight": {
+    "ArkGuardian_startquickfight": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2145,20 +1938,46 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 0,
         "next": [
-            "LiecauseRecoil_noquickfight",
-            "LiecauseRecoil_quickfightmax",
-            "LiecauseRecoil_nochance2",
-            "LiecauseRecoil_startquickfight"
+            "ArkGuardian_noquickfight",
+            "ArkGuardian_quickfightmax",
+            "ArkGuardian_nochance2",
+            "ArkGuardian_startquickfight_re"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4227,
-                "y": 727
+                "x": 4307,
+                "y": 858
             }
         }
     },
-    "LiecauseRecoil_startquickfightmax": {
+    "ArkGuardian_startquickfight_re": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    651,
+                    343,
+                    215,
+                    132
+                ],
+                "expected": [
+                    "关卡信息"
+                ]
+            }
+        },
+        "next": [
+            "ArkGuardian_startquickfight"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4307,
+                "y": 564
+            }
+        }
+    },
+    "ArkGuardian_startquickfightmax": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2178,8 +1997,8 @@
             "type": "Click"
         },
         "next": [
-            "LiecauseRecoil_quickfightmaxconfirm",
-            "LiecauseRecoil_startquickfightmax"
+            "ArkGuardian_quickfightmaxconfirm",
+            "ArkGuardian_startquickfightmax"
         ],
         "$__mpe_code": {
             "position": {
@@ -2188,7 +2007,7 @@
             }
         }
     },
-    "LiecauseRecoil_storyevent": {
+    "ArkGuardian_storyevent": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2204,20 +2023,42 @@
             }
         },
         "next": [
-            "LiecauseRecoil_eventstage",
-            "[JumpBack]LiecauseRecoil_intoeventstage",
-            "[JumpBack]LiecauseRecoil_intoerroreventstage",
-            "[JumpBack]LiecauseRecoil_eventstage_return_last",
-            "[JumpBack]LiecauseRecoil_eventstage_last"
+            "ArkGuardian_eventstage",
+            "[JumpBack]ArkGuardian_intoeventstage",
+            "[JumpBack]ArkGuardian_intoerroreventstage",
+            "[JumpBack]ArkGuardian_eventstage_return_last",
+            "[JumpBack]ArkGuardian_eventstage_last"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1055,
-                "y": 662
+                "x": 1245,
+                "y": 674
             }
         }
     },
-    "LiecauseRecoil_sweipdown": {
+    "ArkGuardian_stroy2": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    965,
+                    100,
+                    13,
+                    11
+                ]
+            }
+        },
+        "next": [
+            "ArkGuardian_storyevent"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1099,
+                "y": 358
+            }
+        }
+    },
+    "ArkGuardian_sweipdown": {
         "action": {
             "type": "Swipe",
             "param": {
@@ -2242,10 +2083,10 @@
         },
         "repeat": 2,
         "next": [
-            "LiecauseRecoil_into11_pic"
+            "ArkGuardian_into11_pic"
         ],
         "on_error": [
-            "LiecauseRecoil_error"
+            "ArkGuardian_error"
         ],
         "$__mpe_code": {
             "position": {
@@ -2254,7 +2095,7 @@
             }
         }
     },
-    "LiecauseRecoil_swipestage_re": {
+    "ArkGuardian_swipestage_re": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -2270,112 +2111,14 @@
             }
         },
         "next": [
-            "LiecauseRecoil_12_no_end",
-            "[JumpBack]LiecauseRecoil_12_no_end_return",
-            "LiecauseRecoil_12_have_end"
+            "ArkGuardian_12_no_end",
+            "[JumpBack]ArkGuardian_12_no_end_return",
+            "ArkGuardian_12_have_end"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 2202,
                 "y": 723
-            }
-        }
-    },
-    "claimLiecauseRecoil_claimrewards": {
-        "max_hit": 1,
-        "next": [
-            "claimLiecauseRecoil_intoqiandao",
-            "[JumpBack]claimLiecauseRecoil_qiandao_wuchu",
-            "[JumpBack]claimLiecauseRecoil_qiandao"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 560,
-                "y": 1552
-            }
-        }
-    },
-    "claimLiecauseRecoil_intoqiandao": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    280,
-                    9,
-                    730,
-                    706
-                ],
-                "expected": [
-                    "全部领取"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "repeat": 5,
-        "repeat_delay": 500,
-        "next": [
-            "[Anchor]LiecauseRecoilanchor"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1462,
-                "y": 1536
-            }
-        }
-    },
-    "claimLiecauseRecoil_qiandao": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    716,
-                    510,
-                    141,
-                    129
-                ],
-                "expected": [
-                    "签到印章",
-                    "签到印",
-                    "到印章"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 500,
-        "$__mpe_code": {
-            "position": {
-                "x": 855,
-                "y": 1879
-            }
-        }
-    },
-    "claimLiecauseRecoil_qiandao_wuchu": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    406,
-                    339,
-                    503,
-                    365
-                ],
-                "expected": [
-                    "确定",
-                    "确认"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 1183,
-                "y": 1736
             }
         }
     }

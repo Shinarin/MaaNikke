@@ -14,6 +14,21 @@
 
 ## [未发布]
 
+---
+
+## v3.0.6 - 2027-01-01
+
+- 2027-01-01 [新增] 登录活动奖励新增“没有可领取的奖励”处理、每日扭蛋流程与 0/3 分支，调整奖励确认、返回与关闭点击节点（涉及：resource/base/pipeline/task/loginrewards.json）
+- 2027-01-01 [优化] IceDragonSaga 更新 Hard 入口、Story 2 Hard 重复模板并新增 Story 2 Hard 无权限模板，调整成就奖励领取节点与分支（涉及：resource/base/pipeline/task/limitedevent/IceDragonSaga.json、resource/base/image/limitedevent/IceDragonSaga/）
+- 2027-01-01 [优化] ArkGuardian 仿照 IceDragonSaga 增加普通关卡 stagematch 兜底、Event 11 OCR/返回兜底与快速战斗“关卡信息”自循环复检；Event 11 专属关卡文字预留待填（涉及：resource/base/pipeline/task/limitedevent/ArkGuardian.json）
+- 2027-01-01 [优化] ArkGuardian 限时活动改由 newflavor 派生，替换原 IceDragonSaga 派生 Pipeline 与 10 张旧模板，完成 214 处任务名替换并复制 7 张新模板，保留现有 Interface 注册与商店选项（涉及：resource/base/pipeline/task/limitedevent/ArkGuardian.json、resource/base/image/limitedevent/ArkGuardian/）
+- 2026-12-31 [优化] 发版流程改为运行时双模式：tools/pyruntime 或 tools/mfaruntime 有变化时发布并完整同步 Python/MFAA 与三件套，仅 pipeline/custom/interface 业务变化时只更新和同步 agent/resource/interface.json，zip 始终为完整可用包；安装目录或模板基线校验失败会先修复运行时，打包前最终一致性复检失败即停止发版，完整包校验后回写 3.x 模板，附完整 zip 的真实打包契约测试（涉及：.kimi-code/skills/maanikke-release/SKILL.md、tools/pyruntime/test_release_contract.py、docs/dev/embedded-python-plan.md）
+- 2026-12-31 [修复] 独立审查补齐协议 9 发版与运行安全：复用 Python 按当前锁做语义基线校验且旧协议自动重建，所有发版分支完整事务同步；Agent 在 custom 注册与 IPC 前核验原生 DLL 路径和 MaaVersion 并清除外部路径覆盖；锁内 artifact 文件名禁止越界，更新/同步增加目标进程预检与部分删除后的回滚恢复，v3.0.6 之前版本完整包升级提示统一（涉及：agent/、tools/pyruntime/、tools/mfaruntime/、.kimi-code/skills/maanikke-release/SKILL.md、README.md、DEVELOPMENT.md、AGENTS.md、docs/dev/embedded-python-plan.md）
+- 2026-12-31 [优化] MFAA 主程序升级至 2.17.1，内置 Agent 与原生运行时统一至 MaaFramework 6.0.0 / Agent 协议 9，双运行时锁、版本守卫、完整 MFAA 组件及发版同步同步更新；27 项 Python 单测、15 项 MFAA 单测、4 种损坏失败态、真实 IPC 16 action/6 recognition、CheckDate/RotatedOCR/原生 OCR 与 262 个官方组件哈希验收通过；MFAA 启动与资源加载已验证，MPE 官方 2.3.0 已确认支持协议 9，本机旧 MPE 未升级未验收（涉及：agent/main.py、tools/pyruntime/、tools/mfaruntime/、python/、runtimes/、libs/、plugins/、MFAA 主程序文件、docs/、README.md、DEVELOPMENT.md、AGENTS.md、MPEsimple.txt、.kimi-code/skills/maanikke-release/SKILL.md）
+- 2026-12-31 [优化] 移除已过期的 LiecauseRecoil 限时活动残留 Pipeline 与 9 张专属模板图；Interface 原本已无该活动注册，历史更新日志保持归档记录（涉及：resource/base/pipeline/task/limitedevent/LiecauseRecoil.json、resource/base/image/limitedevent/LiecauseRecoil/）
+
+- 2026-12-31 [新增] 由 IceDragonSaga 派生 ArkGuardian 限时活动，完成 285 处任务名替换并复制 10 张模板图，interface 同时保留 IceDragonSaga 与 ArkGuardian 注册（涉及：resource/base/pipeline/task/limitedevent/ArkGuardian.json、resource/base/image/limitedevent/ArkGuardian/、interface.json）
+
 - 2026-12-27 [优化] 移除已过期的 CoinsInRush 限时活动任务注册、Pipeline 与专属模板图，保留共享商店兑换选项供 IceDragonSaga 使用（涉及：interface.json、resource/base/pipeline/task/limitedevent/CoinsInRush.json、resource/base/image/limitedevent/CoinsInRush/）
 
 ---

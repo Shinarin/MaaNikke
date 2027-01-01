@@ -56,9 +56,9 @@ def run() -> dict:
 
         metadata = next((sandbox / "python" / "Lib" / "site-packages").glob("maafw-*.dist-info")) / "METADATA"
         content = metadata.read_text(encoding="utf-8")
-        if "Version: v5.14.3" not in content:
+        if "Version: v6.0.0" not in content:
             raise AssertionError("Unexpected maafw metadata fixture")
-        metadata.write_text(content.replace("Version: v5.14.3", "Version: v5.16.1", 1), encoding="utf-8")
+        metadata.write_text(content.replace("Version: v6.0.0", "Version: v5.16.1", 1), encoding="utf-8")
         result = _launch(sandbox)
         _assert_failed_without_pip(result, "内置 maafw 版本不匹配")
         results["wrong_version"] = "failed offline as expected"

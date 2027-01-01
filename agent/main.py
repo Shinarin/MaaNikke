@@ -62,10 +62,15 @@ configure_initial_runtime_paths(project_root_dir)
 # 阶段2: maafw 环境保障
 # =====================================================================
 
-_MAAFW_REQUIRED_VERSION = "5.14.3"
+_MAAFW_REQUIRED_VERSION = "6.0.0"
 _PIP_INSTALL_TIMEOUT = 300
 _EMBEDDED_PYTHON_HOME = os.path.join(project_root_dir, "python")
 _IS_EMBEDDED_RUNTIME = os.path.normcase(os.path.dirname(sys.executable)) == os.path.normcase(_EMBEDDED_PYTHON_HOME)
+
+
+def _clear_maafw_binary_override() -> None:
+    """Always use the maafw package's own native AgentServer, never an external override."""
+    os.environ.pop("MAAFW_BINARY_PATH", None)
 
 
 def _auto_install_allowed(embedded: bool, environ: dict[str, str]) -> bool:
@@ -81,18 +86,16 @@ def _install_output_matches(output: str, expected: str) -> bool:
 
 
 def _check_installed_version(ver: str) -> tuple[bool, str]:
-    """外部 Python 回滚模式只接受协议 8 的 maafw 5.13~5.16。"""
+    """外部 Python 回滚模式只接受协议 9 的 maafw 6.0.x。"""
     ver = ver.lstrip("vV")
     try:
         parts = tuple(int(p) for p in ver.split(".")[:3])
     except ValueError:
         return False, ""
-    if len(parts) < 2 or parts[0] != 5 or not 13 <= parts[1] <= 16:
+    if len(parts) < 2 or parts[0] != 6 or parts[1] != 0:
         return False, ""
-    if parts[1] == 14:
-        note = "（同 minor，patch 级兼容）" if ver != _MAAFW_REQUIRED_VERSION else ""
-        return True, note
-    return True, "（跨 minor，同为协议 8；如 Agent 行为异常请使用 5.14.3）"
+    note = "（同 minor，patch 级兼容）" if ver != _MAAFW_REQUIRED_VERSION else ""
+    return True, note
 
 
 def _load_embedded_manifest() -> dict | None:
@@ -118,8 +121,8 @@ def _load_embedded_manifest() -> dict | None:
     if any(not isinstance(version, str) or not version for version in dependencies.values()):
         raise ValueError("内置运行时清单无效")
     if (
-        manifest["agent_protocol"] != 8
-        or manifest["gui_maafw_series"] != "5.14"
+        manifest["agent_protocol"] != 9
+        or manifest["gui_maafw_series"] != "6.0"
         or manifest["maafw_version"] != _MAAFW_REQUIRED_VERSION
     ):
         raise ValueError("不支持的 Agent 运行时基线")
@@ -134,6 +137,7 @@ def _ensure_maafw() -> bool:
     import subprocess
 
     python_exe = sys.executable
+    _clear_maafw_binary_override()
     print(f"[maanikke] Python 路径: {python_exe}")
     try:
         embedded_manifest = _load_embedded_manifest()
@@ -141,7 +145,6 @@ def _ensure_maafw() -> bool:
         print(f"[maanikke] ❌ {exc}；请重新下载 v3.0.0 或更高版本的完整安装包", file=sys.stderr)
         return False
     if _IS_EMBEDDED_RUNTIME:
-        os.environ.pop("MAAFW_BINARY_PATH", None)
         print(f"[maanikke] 内置运行时 sys.path = {sys.path}")
 
     # ── 1. 快速检查：模块可导入且版本符合当前运行模式 ──
@@ -172,7 +175,7 @@ def _ensure_maafw() -> bool:
         if acceptable:
             print(f"[maanikke] maafw {installed_ver} 已就绪{note}")
             return True
-        print(f"[maanikke] maafw 版本 {installed_ver or '未知'} 不在协议 8 兼容范围 (5.13~5.16)")
+        print(f"[maanikke] maafw 版本 {installed_ver or '未知'} 不在协议 9 兼容范围 (6.0.x)")
 
     if not _auto_install_allowed(_IS_EMBEDDED_RUNTIME, os.environ):
         print(

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "agent_protocol": 8,
-  "gui_maafw_series": "5.14",
+  "agent_protocol": 9,
+  "gui_maafw_series": "6.0",
   "python": {
     "version": "3.14.7",
     "filename": "python-3.14.7-embed-amd64.zip",
@@ -11,10 +11,10 @@
   "wheels": [
     {
       "name": "maafw",
-      "version": "5.14.3",
-      "filename": "maafw-5.14.3-py3-none-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/63/13/139f635742beb6ae8fc63c9975c0de414905af2022d1174f59e054bf261d/maafw-5.14.3-py3-none-win_amd64.whl",
-      "sha256": "5fcd48d85b2110150f19848da777564abe64e4ca64966704cb8dec948d243ce5"
+      "version": "6.0.0",
+      "filename": "maafw-6.0.0-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/31/4e/efe79be9d6901a1b937e6fef2e998822befd74fc2729eb2f3b36c0ca52c3/maafw-6.0.0-py3-none-win_amd64.whl",
+      "sha256": "47c2665fb2e643020eaedbe0e7794dccbafc8041584696a4f226eb93cf87b3ae"
     },
     {
       "name": "numpy",

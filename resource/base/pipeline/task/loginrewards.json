@@ -3,24 +3,170 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1795605121300,
+            "lastSyncTime": 1798774531836,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\loginrewards.json",
             "savedViewport": {
-                "x": 398,
-                "y": 472,
-                "zoom": 0.34
+                "x": 267,
+                "y": 134,
+                "zoom": 0.49
             },
             "filename": "loginrewards",
-            "version": "v2.1.3"
+            "version": "v2.3.0"
         }
     },
-    "$__mpe_external_backtohomepage_loginrewards": {
+    "clickclaimreward_noreward": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    456,
+                    203,
+                    363,
+                    271
+                ],
+                "expected": [
+                    "没有可领取的奖励",
+                    "没有可领取"
+                ]
+            }
+        },
+        "next": [
+            "goback",
+            "goback2"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": -109,
-                "y": -154
+                "x": 982,
+                "y": 445
+            }
+        }
+    },
+    "$__mpe_external_goback_loginrewards": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1358,
+                "y": 433
+            }
+        }
+    },
+    "$__mpe_external_goback2_loginrewards": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1361,
+                "y": 577
+            }
+        }
+    },
+    "claimlogin_gacha": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    409,
+                    7,
+                    482,
+                    707
+                ],
+                "expected": [
+                    "每日扭蛋",
+                    "进行扭蛋",
+                    "点击扭蛋"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]claimlogin_gacha_click",
+            "新建节点34"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 729,
+                "y": 734
+            }
+        }
+    },
+    "claimlogin_gacha_click": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    409,
+                    7,
+                    482,
+                    707
+                ],
+                "expected": [
+                    "点击进行",
+                    "进行扭蛋",
+                    "点击进行扭蛋"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "claimlogin_gacha_comfirm"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1084,
+                "y": 709
+            }
+        }
+    },
+    "claimlogin_gacha_comfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    437,
+                    129,
+                    406,
+                    488
+                ],
+                "expected": [
+                    "点击领取奖励",
+                    "点击领取",
+                    "领取奖励"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 1390,
+                "y": 740
+            }
+        }
+    },
+    "新建节点34": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    428,
+                    8,
+                    417,
+                    701
+                ],
+                "expected": [
+                    "0/3"
+                ]
+            }
+        },
+        "next": [
+            "click_other"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1085,
+                "y": 1016
             }
         }
     },
@@ -47,16 +193,31 @@
             },
             "color": "purple",
             "childrenLabels": [
+                "clickclaimreward_noreward",
+                "goback",
+                "goback2",
+                "claimlogin_gacha",
+                "claimlogin_gacha_click",
+                "claimlogin_gacha_comfirm",
+                "新建节点34",
                 "claimlogineventreward",
                 "clickclaimreward",
-                "clicktoback",
+                "click_other",
                 "logineventreward",
                 "logineventreward_reset",
                 "logineventreward_return",
                 "loginrewards_claimrewards_juese"
             ],
-            "width": 1617,
-            "height": 1014
+            "width": 1670,
+            "height": 1496
+        }
+    },
+    "$__mpe_external_backtohomepage_loginrewards": {
+        "$__mpe_code": {
+            "position": {
+                "x": -109,
+                "y": -154
+            }
         }
     },
     "claimlogineventreward": {
@@ -73,12 +234,13 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 1000,
+        "post_delay": 400,
         "next": [
             "clickclaimreward",
+            "clickclaimreward_noreward",
             "[JumpBack]loginrewards_claimrewards_juese",
             "[JumpBack]logineventreward_return",
-            "clicktoback"
+            "click_other"
         ],
         "$__mpe_code": {
             "position": {
@@ -103,12 +265,12 @@
         },
         "post_wait_freezes": 1000,
         "next": [
-            "clicktoback"
+            "click_other"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1226,
-                "y": -210
+                "x": 1106,
+                "y": -202
             }
         }
     },
@@ -159,15 +321,15 @@
             }
         }
     },
-    "clicktoback": {
+    "click_other": {
         "action": {
             "type": "Click",
             "param": {
                 "target": [
-                    1059,
-                    433,
-                    41,
-                    79
+                    951,
+                    462,
+                    27,
+                    27
                 ]
             }
         },
@@ -176,8 +338,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1432,
-                "y": 477
+                "x": 1393,
+                "y": 29
             }
         }
     },
@@ -244,8 +406,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 418,
-                "y": 988
+                "x": 398,
+                "y": 1336
             }
         }
     },
@@ -267,8 +429,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 762,
-                "y": 967
+                "x": 742,
+                "y": 1315
             }
         }
     },
@@ -292,12 +454,13 @@
         "next": [
             "claimlogineventreward",
             "[JumpBack]logineventreward_return",
-            "clicktoback"
+            "click_other",
+            "claimlogin_gacha"
         ],
         "$__mpe_code": {
             "position": {
                 "x": 425,
-                "y": -16
+                "y": -23
             }
         }
     },
@@ -319,8 +482,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1726,
-                "y": 479
+                "x": 1678,
+                "y": 3
             }
         }
     },
@@ -328,8 +491,8 @@
         "max_hit": 2,
         "$__mpe_code": {
             "position": {
-                "x": 979,
-                "y": 61
+                "x": 1023,
+                "y": 241
             }
         }
     },
@@ -348,6 +511,25 @@
             "position": {
                 "x": -109,
                 "y": -483
+            }
+        }
+    },
+    "loginrewards_claimrewards_juese": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 1061,
+                "y": 70
             }
         }
     },
@@ -400,8 +582,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 2554,
-                "y": 869
+                "x": 2387,
+                "y": 899
             }
         }
     },
@@ -423,25 +605,6 @@
             "position": {
                 "x": 440,
                 "y": -805
-            }
-        }
-    },
-    "loginrewards_claimrewards_juese": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "expected": [
-                    "确认"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 1294,
-                "y": 41
             }
         }
     }

@@ -8,6 +8,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -15,14 +16,18 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LOCK = Path(__file__).with_name("runtime-lock.json")
 DEFAULT_CACHE = ROOT / "temp" / "mfaruntime_cache"
-SUPPORTED_MFAA_VERSION = "2.16.6"
-SUPPORTED_MAAFW_VERSION = "5.14.3"
-SUPPORTED_AGENT_PROTOCOL = 8
+SUPPORTED_MFAA_VERSION = "2.17.1"
+SUPPORTED_MAAFW_VERSION = "6.0.0"
+SUPPORTED_AGENT_PROTOCOL = 9
 EXPECTED_COMPONENTS = (
     {"source": "runtimes/win-x64/native", "destination": "runtimes/win-x64/native", "type": "directory"},
-    {"source": "libs/MaaAgentBinary", "destination": "libs/MaaAgentBinary", "type": "directory"},
-    {"source": "libs/MaaFramework.Binding.dll", "destination": "libs/MaaFramework.Binding.dll", "type": "file"},
-    {"source": "libs/MaaFramework.Binding.Native.dll", "destination": "libs/MaaFramework.Binding.Native.dll", "type": "file"},
+    {"source": "libs", "destination": "libs", "type": "directory"},
+    {"source": "plugins/win-x64", "destination": "plugins/win-x64", "type": "directory"},
+    {"source": "MFAAvalonia.exe", "destination": "MaaNikke.exe", "type": "file"},
+    {"source": "MFAAvalonia.dll", "destination": "MFAAvalonia.dll", "type": "file"},
+    {"source": "MFAAvalonia.deps.json", "destination": "MFAAvalonia.deps.json", "type": "file"},
+    {"source": "MFAAvalonia.runtimeconfig.json", "destination": "MFAAvalonia.runtimeconfig.json", "type": "file"},
+    {"source": "libloader.dll", "destination": "libloader.dll", "type": "file"},
 )
 
 
@@ -46,6 +51,29 @@ def _relative_path(value: str) -> Path:
     return path
 
 
+def _validate_artifact_filename(filename: str) -> str:
+    if (
+        not isinstance(filename, str)
+        or not filename
+        or filename in {".", ".."}
+        or "/" in filename
+        or "\\" in filename
+        or Path(filename).drive
+        or Path(filename).name != filename
+    ):
+        raise ValueError(f"Invalid artifact filename: {filename!r}")
+    return filename
+
+
+def _cache_target(cache_dir: Path, filename: str) -> Path:
+    _validate_artifact_filename(filename)
+    cache_root = cache_dir.resolve()
+    target = (cache_root / filename).resolve()
+    if target.parent != cache_root:
+        raise ValueError(f"Artifact filename escapes cache directory: {filename!r}")
+    return target
+
+
 def load_lock(lock_path: Path) -> dict:
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     if lock.get("schema_version") != 1:
@@ -59,7 +87,10 @@ def load_lock(lock_path: Path) -> dict:
     artifact = lock.get("artifact")
     if not isinstance(artifact, dict) or not re.fullmatch(r"[0-9a-f]{64}", artifact.get("sha256", "")):
         raise ValueError("Invalid MFAA archive SHA256")
-    if not artifact.get("filename") or not artifact.get("url", "").startswith("https://"):
+    _validate_artifact_filename(artifact.get("filename"))
+    if artifact["filename"] != f"MFAAvalonia-v{lock['mfaa_version']}-win-x64.zip":
+        raise ValueError("MFAA archive filename/version mismatch")
+    if not artifact.get("url", "").startswith("https://"):
         raise ValueError("Invalid MFAA archive definition")
     components = lock.get("components")
     if components != list(EXPECTED_COMPONENTS):
@@ -79,7 +110,7 @@ def load_lock(lock_path: Path) -> dict:
 
 
 def _download(artifact: dict, cache_dir: Path, offline: bool) -> Path:
-    target = cache_dir / artifact["filename"]
+    target = _cache_target(cache_dir, artifact["filename"])
     if target.exists():
         verify_sha256(target, artifact["sha256"])
         print(f"[mfaruntime] cache {target.name}")
@@ -174,14 +205,35 @@ def _replace_path(source: Path, destination: Path) -> None:
 def _copy_path(source: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     if source.is_dir():
-        shutil.copytree(source, destination)
+        shutil.copytree(source, destination, dirs_exist_ok=True)
     else:
         shutil.copy2(source, destination)
+
+
+def _assert_no_running_processes(target: Path) -> None:
+    """Refuse to replace binaries under a running installation; never kill processes."""
+    if os.name != "nt":
+        return
+    command = [
+        "powershell", "-NoProfile", "-Command",
+        "Get-CimInstance Win32_Process -Filter \"Name='MaaNikke.exe' OR Name='python.exe' OR Name='pythonw.exe'\" | Select-Object -ExpandProperty ExecutablePath",
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, check=False)
+    if result.returncode:
+        raise RuntimeError(f"无法检查目标目录进程占用: {result.stderr.strip()}")
+    target_root = target.resolve()
+    for line in result.stdout.splitlines():
+        if not line.strip():
+            continue
+        executable = Path(line.strip()).resolve()
+        if executable.is_relative_to(target_root):
+            raise RuntimeError(f"目标目录程序正在运行，请先关闭后再更新: {executable}")
 
 
 def update_mfa_runtime(lock_path: Path, target: Path, cache_dir: Path, offline: bool, backup_dir: Path) -> dict:
     lock = load_lock(lock_path)
     target = target.resolve()
+    _assert_no_running_processes(target)
     if target.exists() and not target.is_dir():
         raise NotADirectoryError(target)
     target.mkdir(parents=True, exist_ok=True)
@@ -219,14 +271,17 @@ def update_mfa_runtime(lock_path: Path, target: Path, cache_dir: Path, offline: 
         except Exception as install_error:
             rollback_errors = []
             for component in reversed(touched):
+                destination = target / component["destination"]
+                backup = backup_dir / component["destination"]
                 try:
-                    destination = target / component["destination"]
-                    backup = backup_dir / component["destination"]
                     _remove_path(destination)
+                except Exception as rollback_error:
+                    rollback_errors.append(f"{component['destination']} 清理: {rollback_error}")
+                try:
                     if backup.exists():
                         _copy_path(backup, destination)
                 except Exception as rollback_error:
-                    rollback_errors.append(f"{component['destination']}: {rollback_error}")
+                    rollback_errors.append(f"{component['destination']} 恢复: {rollback_error}")
             if rollback_errors:
                 raise RuntimeError(f"MFAA update failed and rollback was incomplete: {'; '.join(rollback_errors)}") from install_error
             raise

@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LOCK = Path(__file__).with_name("runtime-lock.json")
 DEFAULT_CACHE = ROOT / "temp" / "pyruntime_cache"
 EXPECTED_WHEELS = {"maafw", "numpy", "Pillow", "StrEnum"}
-SUPPORTED_AGENT_PROTOCOL = 8
-SUPPORTED_GUI_SERIES = "5.14"
-REQUIRED_MAAFW_VERSION = "5.14.3"
+SUPPORTED_AGENT_PROTOCOL = 9
+SUPPORTED_GUI_SERIES = "6.0"
+REQUIRED_MAAFW_VERSION = "6.0.0"
 
 
 def verify_sha256(path: Path, expected: str) -> None:
@@ -82,11 +82,36 @@ def prune_agent_binaries(site_packages: Path, required_dlls: list[str]) -> None:
     (bin_dir / "plugins").mkdir(exist_ok=True)
 
 
+def _validate_artifact_filename(filename: str) -> str:
+    if (
+        not isinstance(filename, str)
+        or not filename
+        or filename in {".", ".."}
+        or "/" in filename
+        or "\\" in filename
+        or Path(filename).drive
+        or Path(filename).name != filename
+    ):
+        raise ValueError(f"Invalid artifact filename: {filename!r}")
+    return filename
+
+
+def _cache_target(cache_dir: Path, filename: str) -> Path:
+    _validate_artifact_filename(filename)
+    cache_root = cache_dir.resolve()
+    target = (cache_root / filename).resolve()
+    if target.parent != cache_root:
+        raise ValueError(f"Artifact filename escapes cache directory: {filename!r}")
+    return target
+
+
 def load_lock(lock_path: Path) -> dict:
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     if lock.get("schema_version") != 1:
         raise ValueError("Unsupported runtime lock schema")
     python = lock["python"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", python["version"]):
+        raise ValueError("Invalid Python version")
     if python["filename"] != f"python-{python['version']}-embed-amd64.zip":
         raise ValueError("Python filename/version mismatch")
     wheels = lock["wheels"]
@@ -101,6 +126,7 @@ def load_lock(lock_path: Path) -> dict:
     ):
         raise ValueError("不支持的 Agent 运行时基线")
     for artifact in [python, *wheels]:
+        _validate_artifact_filename(artifact["filename"])
         if not re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]):
             raise ValueError(f"Invalid SHA256 for {artifact['filename']}")
     cp_tag = "cp" + "".join(python["version"].split(".")[:2])
@@ -112,8 +138,23 @@ def load_lock(lock_path: Path) -> dict:
     return lock
 
 
+def _validate_manifest_baseline(manifest: dict, lock: dict) -> None:
+    """Compare runtime identity semantically, independent of lock file byte formatting."""
+    expected = {
+        "schema_version": 1,
+        "python_version": lock["python"]["version"],
+        "maafw_version": next(wheel["version"] for wheel in lock["wheels"] if wheel["name"] == "maafw"),
+        "agent_protocol": lock["agent_protocol"],
+        "gui_maafw_series": lock["gui_maafw_series"],
+        "dependencies": {wheel["name"]: wheel["version"] for wheel in lock["wheels"] if wheel["name"] != "maafw"},
+    }
+    actual = {field: manifest.get(field) for field in expected}
+    if actual != expected:
+        raise ValueError(f"内置运行时清单与当前锁文件基线不匹配: expected={expected}, actual={actual}")
+
+
 def _download(artifact: dict, cache_dir: Path, offline: bool) -> Path:
-    target = cache_dir / artifact["filename"]
+    target = _cache_target(cache_dir, artifact["filename"])
     if target.exists():
         verify_sha256(target, artifact["sha256"])
         print(f"[pyruntime] cache {target.name}")
@@ -143,7 +184,11 @@ def _extract_wheel(wheel_path: Path, site_packages: Path) -> None:
         safe_extract(archive, site_packages)
 
 
-def _self_check(python_home: Path) -> None:
+def _self_check(python_home: Path, lock_path: Path = DEFAULT_LOCK) -> None:
+    python_home = python_home.resolve()
+    lock = load_lock(Path(lock_path))
+    manifest = json.loads((python_home / "maanikke-runtime.json").read_text(encoding="utf-8"))
+    _validate_manifest_baseline(manifest, lock)
     code = r"""
 import importlib.metadata as metadata
 import json
@@ -244,7 +289,7 @@ def build_runtime(lock_path: Path, target: Path, cache_dir: Path, offline: bool)
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        _self_check(staging)
+        _self_check(staging, lock_path)
         shutil.move(str(staging), str(final_home))
     except Exception:
         if final_home.exists():

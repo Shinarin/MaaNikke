@@ -10,6 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "pyruntime"))
 
+import build_python_runtime as builder
 from build_python_runtime import (
     load_lock,
     prune_agent_binaries,
@@ -91,37 +92,84 @@ class BuildRuntimeTests(unittest.TestCase):
             self.assertEqual(list((bin_dir / "plugins").iterdir()), [])
 
     @staticmethod
-    def _protocol_8_lock():
+    def _protocol_9_lock():
         lock = json.loads((ROOT / "tools" / "pyruntime" / "runtime-lock.json").read_text(encoding="utf-8"))
-        lock.update(agent_protocol=8, gui_maafw_series="5.14")
+        lock.update(agent_protocol=9, gui_maafw_series="6.0")
         lock["wheels"][0].update(
-            version="5.14.3",
-            filename="maafw-5.14.3-py3-none-win_amd64.whl",
-            sha256="5fcd48d85b2110150f19848da777564abe64e4ca64966704cb8dec948d243ce5",
+            version="6.0.0",
+            filename="maafw-6.0.0-py3-none-win_amd64.whl",
+            sha256="47c2665fb2e643020eaedbe0e7794dccbafc8041584696a4f226eb93cf87b3ae",
         )
         return lock
 
-    def test_lock_accepts_protocol_8_baseline(self):
+    def test_lock_accepts_protocol_9_baseline(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
             path = Path(tmp) / "lock.json"
-            path.write_text(json.dumps(self._protocol_8_lock()), encoding="utf-8")
+            path.write_text(json.dumps(self._protocol_9_lock()), encoding="utf-8")
             loaded = load_lock(path)
-            self.assertEqual(loaded["agent_protocol"], 8)
-            self.assertEqual(loaded["wheels"][0]["version"], "5.14.3")
+            self.assertEqual(loaded["agent_protocol"], 9)
+            self.assertEqual(loaded["wheels"][0]["version"], "6.0.0")
 
-    def test_lock_rejects_protocol_7_and_wrong_maafw_baseline(self):
+    def test_lock_rejects_protocol_8_and_wrong_maafw_baseline(self):
         for label, mutate in (
-            ("protocol", lambda lock: lock.update(agent_protocol=7)),
-            ("gui", lambda lock: lock.update(gui_maafw_series="5.12")),
+            ("protocol", lambda lock: lock.update(agent_protocol=8)),
+            ("gui", lambda lock: lock.update(gui_maafw_series="5.14")),
             ("maafw", lambda lock: lock["wheels"][0].update(version="5.16.1")),
         ):
             with self.subTest(label=label), tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
-                lock = self._protocol_8_lock()
+                lock = self._protocol_9_lock()
                 mutate(lock)
                 path = Path(tmp) / "lock.json"
                 path.write_text(json.dumps(lock), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "基线"):
                     load_lock(path)
+
+    def test_manifest_baseline_is_semantic_not_lock_byte_hash(self):
+        lock = self._protocol_9_lock()
+        manifest = {
+            "schema_version": 1,
+            "python_version": lock["python"]["version"],
+            "maafw_version": "6.0.0",
+            "agent_protocol": 9,
+            "gui_maafw_series": "6.0",
+            "dependencies": {"numpy": "2.5.3", "Pillow": "12.3.0", "StrEnum": "0.4.15"},
+            "lock_sha256": "different-line-endings-or-formatting",
+        }
+        builder._validate_manifest_baseline(manifest, lock)
+
+    def test_manifest_baseline_rejects_protocol_8_and_wrong_dependencies(self):
+        lock = self._protocol_9_lock()
+        base = {
+            "schema_version": 1,
+            "python_version": lock["python"]["version"],
+            "maafw_version": "5.14.3",
+            "agent_protocol": 8,
+            "gui_maafw_series": "5.14",
+            "dependencies": {"numpy": "2.5.3", "Pillow": "12.3.0", "StrEnum": "0.4.15"},
+        }
+        with self.assertRaisesRegex(ValueError, "基线"):
+            builder._validate_manifest_baseline(base, lock)
+        base.update(maafw_version="6.0.0", agent_protocol=9, gui_maafw_series="6.0")
+        base["dependencies"]["numpy"] = "0.0.0"
+        with self.assertRaisesRegex(ValueError, "基线"):
+            builder._validate_manifest_baseline(base, lock)
+
+    def test_lock_and_download_reject_artifact_filename_escape(self):
+        for filename in ("../escape.whl", "sub/../../escape.whl", "/tmp/escape.whl", "..\\escape.whl", "C:\\escape.whl"):
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
+                lock = self._protocol_9_lock()
+                lock["wheels"][0]["filename"] = filename
+                path = Path(tmp) / "lock.json"
+                path.write_text(json.dumps(lock), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_lock(path)
+        with tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
+            with self.assertRaises(ValueError):
+                builder._download(
+                    {"filename": "../outside.whl", "url": "https://example.invalid", "sha256": "0" * 64},
+                    Path(tmp) / "cache",
+                    offline=True,
+                )
 
     def test_sha256_verification_rejects_corrupt_cache(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "temp") as tmp:
