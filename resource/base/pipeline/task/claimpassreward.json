@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1790892397261,
+            "lastSyncTime": 1798860100271,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\claimpassreward.json",
             "savedViewport": {
-                "x": 456,
-                "y": 548,
-                "zoom": 0.99
+                "x": 49,
+                "y": 895,
+                "zoom": 0.57
             },
             "filename": "claimpassreward",
-            "version": "v2.0.6"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_anchor_claimpassreward_anchor_claimpassreward": {
@@ -74,13 +74,14 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1145,
-                    70,
-                    133,
-                    77
+                    1257,
+                    82,
+                    23,
+                    49
                 ],
                 "template": [
-                    "redpoint2.png"
+                    "redpoint2.png",
+                    "redpoint.png"
                 ],
                 "threshold": [
                     0.9
@@ -146,7 +147,8 @@
                     67
                 ],
                 "template": [
-                    "3pass.png"
+                    "3pass.png",
+                    "3pass2.png"
                 ],
                 "threshold": [
                     0.9
@@ -175,17 +177,17 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1227,
+                    1259,
                     64,
-                    53,
-                    197
+                    21,
+                    303
                 ],
                 "template": [
                     "redpoint2.png",
                     "redpoint.png"
                 ],
                 "threshold": [
-                    0.9
+                    0.8
                 ]
             }
         },
@@ -253,7 +255,8 @@
                     54
                 ],
                 "template": [
-                    "3pass.png"
+                    "3pass.png",
+                    "3pass2.png"
                 ],
                 "threshold": [
                     0.8
@@ -307,10 +310,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1263,
+                    1261,
                     86,
-                    17,
-                    22
+                    19,
+                    95
                 ],
                 "template": [
                     "redpoint.png",
@@ -334,9 +337,9 @@
             "param": {
                 "roi": [
                     1132,
-                    98,
-                    28,
-                    26
+                    97,
+                    32,
+                    99
                 ],
                 "template": [
                     "redpoint.png",
@@ -392,8 +395,8 @@
         "max_hit": 5,
         "$__mpe_code": {
             "position": {
-                "x": -249,
-                "y": -588
+                "x": -238,
+                "y": -567
             }
         }
     },
@@ -439,10 +442,10 @@
         "action": {
             "type": "Click"
         },
-        "repeat": 5,
+        "repeat": 3,
         "repeat_delay": 500,
         "next": [
-            "clickpassrewards"
+            "clickpassreward_rewards"
         ],
         "$__mpe_code": {
             "position": {
@@ -495,7 +498,7 @@
             }
         }
     },
-    "clickpassrewards": {
+    "clickpassreward_rewards": {
         "recognition": {
             "type": "OCR",
             "param": {

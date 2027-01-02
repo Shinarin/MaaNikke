@@ -306,6 +306,7 @@
         "anchor": "liangmengzhan_fight_anchor",
         "timeout": 180000,
         "next": [
+            "liangmengzhan_nofighttimes_zero",
             "liangmengzhan_nofighttimes",
             "lianmengzhan_cantfight",
             "liangmengzhan_havenotopen",
@@ -372,7 +373,8 @@
             "type": "OCR",
             "param": {
                 "expected": [
-                    "已结束"
+                    "已结束",
+                    "已超过进入次数"
                 ]
             }
         },
@@ -383,6 +385,32 @@
             "position": {
                 "x": 2041,
                 "y": -375
+            }
+        }
+    },
+    "liangmengzhan_nofighttimes_zero": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    690,
+                    670,
+                    110,
+                    35
+                ],
+                "expected": [
+                    "剩余进入次数0/3",
+                    "0/3"
+                ]
+            }
+        },
+        "next": [
+            "backtohomepage"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2041,
+                "y": -535
             }
         }
     },
@@ -510,6 +538,7 @@
         },
         "post_wait_freezes": 1000,
         "next": [
+            "liangmengzhan_nofighttimes_zero",
             "lianmengzhan_claimrewards",
             "[JumpBack]tuxirewards",
             "otherbutton",

@@ -3,65 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1798778211972,
+            "lastSyncTime": 1798856901642,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "C:\\other\\MaaNikke_dev\\resource\\base\\pipeline\\task\\limitedevent\\ArkGuardian.json",
             "savedViewport": {
-                "x": -355,
-                "y": 11,
-                "zoom": 0.39
+                "x": -462,
+                "y": -275,
+                "zoom": 0.46
             },
             "filename": "ArkGuardian",
             "version": "v2.3.0"
-        }
-    },
-    "$__mpe_anchor_ArkGuardian_stagestart_anchor_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 6513,
-                "y": 850
-            }
-        }
-    },
-    "$__mpe_anchor_ArkGuardiananchor_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 7753,
-                "y": 405
-            }
-        }
-    },
-    "$__mpe_external_backtohomepage_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 972,
-                "y": 3350
-            }
-        }
-    },
-    "$__mpe_external_claimpassreward_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 2253,
-                "y": 3615
-            }
-        }
-    },
-    "$__mpe_external_event_noteam_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 5672,
-                "y": 1941
-            }
-        }
-    },
-    "$__mpe_external_limitedeventshop_claim_ArkGuardian": {
-        "$__mpe_code": {
-            "position": {
-                "x": 2307,
-                "y": 2296
-            }
         }
     },
     "$__mpe_group_event11_ArkGuardian": {
@@ -77,7 +29,7 @@
                 "ArkGuardian_into11_return"
             ],
             "width": 400,
-            "height": 976
+            "height": 1139
         }
     },
     "$__mpe_group_兜底_ArkGuardian": {
@@ -109,7 +61,7 @@
                 "ArkGuardian_12_no_end_pic"
             ],
             "width": 657,
-            "height": 617
+            "height": 685
         }
     },
     "$__mpe_group_适配_ArkGuardian": {
@@ -168,6 +120,54 @@
             "height": 300
         }
     },
+    "$__mpe_anchor_ArkGuardian_stagestart_anchor_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 6513,
+                "y": 850
+            }
+        }
+    },
+    "$__mpe_anchor_ArkGuardiananchor_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 7753,
+                "y": 405
+            }
+        }
+    },
+    "$__mpe_external_backtohomepage_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 972,
+                "y": 3350
+            }
+        }
+    },
+    "$__mpe_external_claimpassreward_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2253,
+                "y": 3615
+            }
+        }
+    },
+    "$__mpe_external_event_noteam_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 5672,
+                "y": 1941
+            }
+        }
+    },
+    "$__mpe_external_limitedeventshop_claim_ArkGuardian": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2307,
+                "y": 2296
+            }
+        }
+    },
     "ArkGuardian": {
         "doc": "",
         "enabled": true,
@@ -223,7 +223,7 @@
         "inverse": true,
         "next": [
             "ArkGuardian_into11_pic",
-            "ArkGuardian_into11_return",
+            "[JumpBack]ArkGuardian_into11_return",
             "ArkGuardian_into11"
         ],
         "on_error": [
@@ -246,6 +246,7 @@
                 ]
             }
         },
+        "timeout": 200000,
         "next": [
             "ArkGuardian_canintoevent",
             "[JumpBack]ArkGuardian_canintoevent_return",
@@ -256,8 +257,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2794,
-                "y": 542
+                "x": 2670,
+                "y": 515
             }
         }
     },
@@ -282,14 +283,14 @@
                     "None",
                     "none",
                     "\\?",
-                    "NO SIGNAL"
+                    "NOSIGNAL"
                 ]
             }
         },
         "$__mpe_code": {
             "position": {
-                "x": 2634,
-                "y": 298
+                "x": 2666,
+                "y": 249
             }
         }
     },
@@ -314,17 +315,17 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 2964,
-                "y": 258
+                "x": 2942,
+                "y": 271
             }
         }
     },
     "ArkGuardian_12_no_end_return": {
-        "max_hit": 2,
+        "max_hit": 5,
         "$__mpe_code": {
             "position": {
-                "x": 2794,
-                "y": 879
+                "x": 2698,
+                "y": 920
             }
         }
     },
@@ -664,8 +665,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1537,
-                "y": 1469
+                "x": 1534,
+                "y": 1521
             }
         }
     },
@@ -689,8 +690,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1543,
-                "y": 1747
+                "x": 1533,
+                "y": 1804
             }
         }
     },
@@ -974,8 +975,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3133,
-                "y": 1773
+                "x": 3094,
+                "y": 1771
             }
         }
     },
@@ -1262,7 +1263,8 @@
                 "expected": [
                     "REPEAT",
                     "Repeat",
-                    "repeat"
+                    "repeat",
+                    "1-11"
                 ]
             }
         },

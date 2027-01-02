@@ -16,6 +16,16 @@
 
 ---
 
+## v3.0.7 - 2027-01-02
+
+- 2027-01-02 [优化] ArkGuardian 与 IceDragonSaga 调整 Event 11 返回分支和活动入口等待；ArkGuardian 补充 1-11 重复关卡与 NOSIGNAL 识别变体，并调整兜底节点重试次数（涉及：resource/base/pipeline/task/limitedevent/ArkGuardian.json、resource/base/pipeline/task/limitedevent/IceDragonSaga.json）
+- 2027-01-02 [优化] 每日免费商店扩大刷新按钮识别范围，增加非刷新确认弹窗的反向判断并调整领取入口 JumpBack 分支（涉及：resource/base/pipeline/task/freeshopdaily.json）
+- 2027-01-02 [优化] Pass 奖励领取更新 3pass 模板并新增 3pass2 识别变体，调整红点 ROI、阈值和重复点击次数（涉及：resource/base/image/3pass.png、resource/base/image/3pass2.png、resource/base/pipeline/task/claimpassreward.json）
+- 2027-01-02 [优化] redpoint 与 redpoint2 模板保留中心红点和外围白圈、透明化外部背景并移除杂色，保持原始像素尺寸及文件字节大小不变（涉及：resource/base/image/redpoint.png、resource/base/image/redpoint2.png）
+- 2027-01-02 [修复] 联盟突袭补充“已超过进入次数”和常驻 0/3 识别，在选 Boss 后及战斗节点自循环前优先返回主页，避免次数耗尽后重复点击直至超时（涉及：resource/base/pipeline/task/lianmengtuxi.json）
+
+---
+
 ## v3.0.6 - 2027-01-01
 
 - 2027-01-01 [新增] 登录活动奖励新增“没有可领取的奖励”处理、每日扭蛋流程与 0/3 分支，调整奖励确认、返回与关闭点击节点（涉及：resource/base/pipeline/task/loginrewards.json）
